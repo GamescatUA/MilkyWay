@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "copyright": "Nova Sector",
+  "size": {
+    "x": 64,
+    "y": 64
+  },
+  "states": [
+    {
+      "name": "glitch",
+      "delays": [
+        [
+          0.15,
+          0.1,
+          0.05,
+          0.15,
+          0.1,
+          0.05,
+          0.15,
+          0.1,
+          0.05
+        ]
+      ]
+    },
+    {
+      "name": "redshift"
+    }
+  ]
+}
