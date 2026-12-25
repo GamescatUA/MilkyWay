@@ -16,7 +16,7 @@ public sealed partial class PirateCVars
     ///     Texture path of the "before" frame for the round-start wipe.
     /// </summary>
     public static readonly CVarDef<string> PirateRoundWipeArt =
-        CVarDef.Create("pirate.roundwipe_art", "/Textures/LobbyScreens/chumatskyi_shliakh.png", CVar.CLIENT);
+        CVarDef.Create("pirate.roundwipe_art", "/Textures/LobbyScreens/milky_way_space.png", CVar.CLIENT);
 
     /// <summary>
     ///     Mask variant for the wipe: -1 = random, 0 = dither cells, 1 = staggered
