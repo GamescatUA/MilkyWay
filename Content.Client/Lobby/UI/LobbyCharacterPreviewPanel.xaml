@@ -19,10 +19,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                             StyleClasses="HullPlate" />
                     <Button Name="PatronPerks" Access="Public" Text="{Loc 'pirate-ui-player-cosmetics'}"
                             StyleClasses="HullPlate" Visible="False" />
-                    <cc:CommandButton Name="Currency"
-                        Command="balanceui"
-                        Text="{Loc 'gs-balanceui-shop-label'}"
-                        StyleClasses="HullPlate" />
+                    <!-- MilkyWay: ServerCurrency / Goobcoins shop button removed -->
                 </BoxContainer>
             </BoxContainer>
         </BoxContainer>

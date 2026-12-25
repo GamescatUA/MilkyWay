@@ -33,17 +33,7 @@ public sealed class PirateGoobcoinRewardSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-
-        SubscribeLocalEvent<PlayerSpawnCompleteEvent>(OnPlayerSpawnComplete);
-        SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestartCleanup);
-        // CryostorageSystem owns the direct insertion and mind-removal events.
-        // This component starts on pod entry and is available when the mind is removed.
-        SubscribeLocalEvent<CryostorageContainedComponent, ComponentStartup>(OnCryoContainedStartup);
-        SubscribeLocalEvent<PirateCryoEntryTimeComponent, MindRemovedMessage>(OnCryoMindRemoved);
-
-        Subs.CVar(_cfg, PirateGoobcoinCVars.RoundStartBonus, value => _roundStartBonus = value, true);
-        Subs.CVar(_cfg, PirateGoobcoinCVars.EarlyCryoPenalty, value => _earlyCryoPenalty = value, true);
-        Subs.CVar(_cfg, PirateGoobcoinCVars.EarlyCryoWindowMinutes, value => _earlyCryoWindowMinutes = value, true);
+        // MilkyWay: Goobcoins roundstart bonus & early-cryo penalties disabled
     }
 
     public int GetRoundStartBonus(NetUserId userId) => _signedOn.Contains(userId) ? _roundStartBonus : 0;

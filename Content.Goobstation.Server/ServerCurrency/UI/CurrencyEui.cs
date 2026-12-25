@@ -45,19 +45,9 @@ namespace Content.Goobstation.Server.ServerCurrency.UI
             }
         }
 
-        private async void BuyToken(ProtoId<TokenListingPrototype> tokenId, ICommonSession playerName)
+        private void BuyToken(ProtoId<TokenListingPrototype> tokenId, ICommonSession playerName)
         {
-            var balance = _currencyMan.GetBalance(Player.UserId);
-
-            if (!_protoMan.TryIndex<TokenListingPrototype>(tokenId, out var token))
-                return;
-
-            if (balance < token.Price)
-                return;
-
-            await _notesMan.AddAdminRemark(Player, Player.UserId, 0,
-                Loc.GetString(token.AdminNote), 0, false, null);
-            _currencyMan.RemoveCurrency(Player.UserId, token.Price);
+            // MilkyWay: Token shop disabled
         }
     }
 }

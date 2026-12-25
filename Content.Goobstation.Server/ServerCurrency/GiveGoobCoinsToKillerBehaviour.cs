@@ -15,21 +15,6 @@ public sealed partial class GiveGoobcoinsToKillerBehaviour : IThresholdBehavior
 
     public void Execute(EntityUid owner, DestructibleSystem system, EntityUid? cause = null)
     {
-        if (cause is not {} killer || killer == owner)
-            return;
-
-        if (!system.EntityManager.TryGetComponent(killer, out ActorComponent? actor))
-            return;
-
-        var userId = actor.PlayerSession.UserId;
-        try
-        {
-            IoCManager.Resolve<ICommonCurrencyManager>().AddCurrency(userId, Amount);
-        }
-        catch (Exception ex)
-        {
-            // Pirate: a failed reward must not interrupt the remaining destruction behaviors.
-            Logger.GetSawmill("server_currency").Error($"Could not award {Amount} currency to {userId} for destroying {owner}: {ex}");
-        }
+        // MilkyWay: Goobcoins / ServerCurrency disabled
     }
 }

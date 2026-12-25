@@ -294,8 +294,9 @@ public sealed class ObjectivesSystem : SharedObjectivesSystem
             result.AppendLine(summary);
         }
 
-        foreach (var (key, currency) in currencyStorage)
-            _currencyMan.AddCurrency(key, (int)Math.Round( currency * _goobcoinsServerMultiplier));
+        // MilkyWay: Goobcoins / ServerCurrency objective payouts disabled
+        // foreach (var (key, currency) in currencyStorage)
+        //     _currencyMan.AddCurrency(key, (int)Math.Round( currency * _goobcoinsServerMultiplier));
     }
 
     // Pirate: contract generation calls this shared API.
