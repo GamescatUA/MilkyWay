@@ -4,7 +4,7 @@
   id: WingsDragon
   bodyPart: Wings
   markingCategory: Wings
-  speciesRestriction: [Reptilian]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_SimpleStation/Mobs/Customization/wings64x34.rsi
     state: dragon
@@ -13,7 +13,7 @@
   id: WingsHarpyBionic
   bodyPart: Wings
   markingCategory: Wings
-  speciesRestriction: [Harpy]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/wings64-32.rsi
     state: bionic_wings_tone_1
@@ -24,7 +24,7 @@
   id: WingsSkeleton
   bodyPart: Wings
   markingCategory: Wings
-  speciesRestriction: [Plasmaman]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/SimpleStation14/Mobs/Customization/wings96x34.rsi
     state: skeleton

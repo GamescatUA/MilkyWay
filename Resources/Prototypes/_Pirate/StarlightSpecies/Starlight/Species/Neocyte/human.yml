@@ -60,7 +60,7 @@
 - type: species
   id: NeoHuman
   name: subspecies-name-neohuman
-  roundStart: true
+  roundStart: false # MilkyWay: disabled
   prototype: MobNeoHuman
   sprites: MobNeoHumanSprites
   defaultSkinTone: '#ffda93'

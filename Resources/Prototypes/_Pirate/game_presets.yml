@@ -8,7 +8,7 @@
     - spacejourney
   name: journey-title
   description: journey-description
-  showInVote: true
+  showInVote: false
   rules:
     # The mode itself: starts in a quiet sector, jumps on warp-drive commitment.
     - JourneyRule
@@ -28,7 +28,7 @@
     - stp
   name: secrettp-title
   description: secrettp-description
-  showInVote: true
+  showInVote: false
   rules:
     - SecretTP
     - GlimmerEventScheduler
@@ -40,7 +40,7 @@
     - saltsecret
   name: secretsalt-title
   description: secretsalt-description
-  showInVote: true
+  showInVote: false
   minPlayers: 20
   rules:
     - SecretSalt
@@ -131,7 +131,7 @@
   - relax
   - розслаблений
   name: "Розслаблений"
-  showInVote: true
+  showInVote: false
   description: "Спокійний режим з некритичними подіями."
   rules:
   - PirateRelaxedEventScheduler

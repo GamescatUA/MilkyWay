@@ -68,7 +68,7 @@
 - type: species
   id: NeoAvali
   name: subspecies-name-neoavali
-  roundStart: true
+  roundStart: false # MilkyWay: disabled
   prototype: MobNeoAvali
   sprites: MobNeoAvaliSprites
   markingLimits: MobNeoAvaliMarkingLimits

@@ -145,7 +145,7 @@
   id: WFMeridianFluffWitchWing
   bodyPart: HeadSide
   markingCategory: HeadSide
-  speciesRestriction: [Moth]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   coloring:
     default:
       type:
@@ -159,7 +159,7 @@
   id: WFMeridianFrillsHorns
   bodyPart: HeadSide
   markingCategory: HeadSide
-  speciesRestriction: [Hydrakin, Reptilian]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/frills.rsi
     state: horns

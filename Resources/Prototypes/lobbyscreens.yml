@@ -2,6 +2,12 @@
 
 
 - type: lobbyBackground
+  id: chumatskyi-shliakh
+  background: /Textures/LobbyScreens/chumatskyi_shliakh.png
+  name: Чумацький Шлях
+  artist: MilkyWay Team
+
+- type: lobbyBackground
   id: cqcm
   background: /Textures/LobbyScreens/cqcm.webp
   name: CQCM
@@ -242,12 +248,6 @@
   artist: theninetails_
 
 - type: lobbyBackground
-  id: Bingle
-  background: /Textures/LobbyScreens/Bingle.webp
-  name: Bingle
-  artist: yellownes
-
-- type: lobbyBackground
   id: CEMoneyStack
   background: /Textures/LobbyScreens/CEMoneyStack.webp
   name: CE Money Stack
@@ -266,10 +266,22 @@
   artist: zymshok
 
 - type: lobbyBackground
+  id: chumatskyi-shliakh
+  background: /Textures/LobbyScreens/chumatskyi_shliakh.png
+  name: Чумацький Шлях
+  artist: MilkyWay Team
+
+- type: lobbyBackground
   id: cqcm1
   background: /Textures/LobbyScreens/cqcm1.webp
   name: CQCM 1
   artist: blooodyspy
+
+- type: lobbyBackground
+  id: chumatskyi-shliakh
+  background: /Textures/LobbyScreens/chumatskyi_shliakh.png
+  name: Чумацький Шлях
+  artist: MilkyWay Team
 
 - type: lobbyBackground
   id: cqcm2
@@ -278,28 +290,16 @@
   artist: blooodyspy
 
 - type: lobbyBackground
+  id: chumatskyi-shliakh
+  background: /Textures/LobbyScreens/chumatskyi_shliakh.png
+  name: Чумацький Шлях
+  artist: MilkyWay Team
+
+- type: lobbyBackground
   id: cqcm3
   background: /Textures/LobbyScreens/cqcm3.webp
   name: CQCM 3
   artist: blooodyspy
-
-- type: lobbyBackground
-  id: goob
-  background: /Textures/LobbyScreens/goob.webp
-  name: Goob
-  artist: Diebeck
-
-- type: lobbyBackground
-  id: GoobNukie
-  background: /Textures/LobbyScreens/GoobNukie.webp
-  name: Goob Nukie
-  artist: Cheeki
-
-- type: lobbyBackground
-  id: grandtheftgoob
-  background: /Textures/LobbyScreens/grandtheftgoob.webp
-  name: Grand Theft Goob
-  artist: Piras314
 
 - type: lobbyBackground
   id: greytideworldwide
@@ -324,18 +324,6 @@
   background: /Textures/LobbyScreens/tideractivities.webp
   name: Tider Activities
   artist: asardonicsailor
-
-- type: lobbyBackground
-  id: moneyspread-bingle
-  background: /Textures/LobbyScreens/binglemoneyspread.webp
-  name: Bingle Flex
-  artist: LFMoth
-
-- type: lobbyBackground
-  id: stargoob
-  background: /Textures/LobbyScreens/StarGoob.webp
-  name: GoobWars
-  artist: Jvne
 
 - type: lobbyBackground
   id: ling-in-my-vents
@@ -411,14 +399,4 @@
   name: Ideal Nuclear Plan
   artist: Redmon
 
-- type: lobbyBackground
-  id: topped-pirates1
-  background: /Textures/LobbyScreens/toppirates1.webp
-  name: Пірати
-  artist: SpaceStationUA
 
-- type: lobbyBackground
-  id: topped-pirates2
-  background: /Textures/LobbyScreens/toppirates2.webp
-  name: Пірати II
-  artist: SpaceStationUA

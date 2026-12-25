@@ -127,7 +127,7 @@
 - type: species
   id: Elf
   name: species-name-elf
-  roundStart: true
+  roundStart: false # MilkyWay: disabled
   prototype: MobElf
   sprites: MobElfSprites
   markingLimits: MobElfMarkingLimits

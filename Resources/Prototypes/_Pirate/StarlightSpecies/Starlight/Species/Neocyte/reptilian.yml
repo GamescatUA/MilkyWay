@@ -62,7 +62,7 @@
 - type: species
   id: NeoReptilian
   name: subspecies-name-neoreptilian
-  roundStart: true
+  roundStart: false # MilkyWay: disabled
   prototype: MobNeoReptilian
   sprites: MobNeoReptilianSprites
   defaultSkinTone: '#faf7f7'

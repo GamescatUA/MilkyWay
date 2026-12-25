@@ -580,44 +580,12 @@
   - PirateWardrobeFreshStarlightBigTophatWhite
   - PirateWardrobeFreshStarlightBrassTophat
   - PirateWardrobeFreshStarlightWideStrawHat
-  - PirateWardrobeFreshStarlightWitchyHat
-  - PirateWardrobeFreshStarlightYellowWizardHat
-  - PirateWardrobeFreshStarlightGreenWizardHat
-  - PirateWardrobeFreshStarlightPurpleWizardHat
-  - PirateWardrobeFreshStarlightOrangeWizardHat
-  - PirateWardrobeFreshStarlightPeachWizardHat
-  - PirateWardrobeFreshStarlightBunnyGangHat
-  - PirateWardrobeFreshFrontierFoxEarsOrange
-  - PirateWardrobeFreshFrontierFoxEarsWhite
-  - PirateWardrobeFreshFrontierFoxEarsBlack
-  - PirateWardrobeFreshFrontierFoxEarsBlue
 
 - type: loadoutGroup
   id: PiratePassengerFreshNeck
   name: loadout-group-pirate-fresh-neck
   minLimit: 0
-  loadouts:
-  - PirateWardrobeFreshStarlightEyeAmulet
-  - PirateWardrobeFreshStarlightMoonAmulet
-  - PirateWardrobeFreshStarlightStarAmulet
-  - PirateWardrobeFreshStarlightSunAmulet
-  - PirateWardrobeFreshStarlightBunnyScarf
-  - PirateWardrobeFreshStarlightFoxfire
-  - PirateWardrobeFreshFrontierCapeCrystal
-  - PirateWardrobeFreshFrontierCapeNeon
-  - PirateWardrobeFreshFrontierCapeViolet
-  - PirateWardrobeFreshFrontierCapeGalaxy
-  - PirateWardrobeFreshFrontierCapeSirius
-  - PirateWardrobeFreshFrontierCapeLua
-  - PirateWardrobeFreshFrontierFlameCape
-  - PirateWardrobeFreshFrontierVampireWings
-  - PirateWardrobeFreshFrontierMageWings
-  - PirateWardrobeFreshFrontierPegasusWings
-  - PirateWardrobeFreshFrontierSkeletonWings
-  - PirateWardrobeFreshFrontierBlackSkeletonWings
-  - PirateWardrobeFreshFrontierRedSkeletonWings
-  - PirateWardrobeFreshFrontierVioletWings
-  - PirateWardrobeFreshFrontierHorrorWings
+  loadouts: []
 
 - type: loadoutGroup
   id: PiratePassengerFreshUniform
@@ -627,7 +595,6 @@
   - PirateWardrobeFreshStarlightBodysuitJeans
   - PirateWardrobeFreshStarlightDarkTurtleneck
   - PirateWardrobeFreshStarlightCoolTanktop
-  - PirateWardrobeFreshStarlightDruidRobes
   - PirateWardrobeFreshStarlightFlamboyant
   - PirateWardrobeFreshStarlightFlamenco
   - PirateWardrobeFreshStarlightFlyCaptain
@@ -667,7 +634,6 @@
   - PirateWardrobeFreshStarlightGreytiderTrenchcoat
   - PirateWardrobeFreshStarlightFieldJacket
   - PirateWardrobeFreshStarlightSeniorChefJacket
-  - PirateWardrobeFreshStarlightDarkPirateGarb
   - PirateWardrobeFreshFrontierLettermanBrown
   - PirateWardrobeFreshFrontierLettermanBlue
   - PirateWardrobeFreshFrontierLettermanRed
@@ -685,5 +651,3 @@
   - PirateWardrobeFreshStarlightFurBoots
   - PirateWardrobeFreshStarlightSlickShoes
   - PirateWardrobeFreshStarlightSpaceCourierBoots
-  - PirateWardrobeFreshStarlightRatvarBoots
-  - PirateWardrobeFreshStarlightPawBoots

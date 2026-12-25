@@ -180,7 +180,6 @@
   - CaptainHead
   - CaptainCap
   - CaptainCapcapSenior # goob
-  - CaptainBunnyears # Pirate
 
 - type: loadoutGroup
   id: CaptainJumpsuit
@@ -236,7 +235,6 @@
   minLimit: 0
   loadouts:
   - HoPHead
-  - HOPHeadBunnyears # Pirate
 
 - type: loadoutGroup
   id: HoPJumpsuit
@@ -515,8 +513,6 @@
   - ChaplainHead
   - ChaplainNunHood
   - ChaplainPlagueHat
-  - ChaplainWitchHat
-  - ChaplainWitchHatAlt
 
 - type: loadoutGroup
   id: ChaplainMask
@@ -748,7 +744,6 @@
   - MimeMask
   - MimeMaskSad
   - MimeMaskScared
-  - KitsuneMask # starcup #983
 
 - type: loadoutGroup
   id: MimeJumpsuit
@@ -878,7 +873,6 @@
   loadouts:
   - QuartermasterHead
   - QuartermasterBeret
-  - QuartermasterHeadBunnyears # Pirate
 
 - type: loadoutGroup
   id: QuartermasterJumpsuit
@@ -1026,7 +1020,6 @@
   - ChiefEngineerHead
   - ChiefEngineerBeret
   - HatAwaria # Pirate
-  - ChiefEngineerHeadBunnyears # Pirate
 
 - type: loadoutGroup
   id: ChiefEngineerJumpsuit
@@ -1392,7 +1385,6 @@
   - HeadofSecurityHead
   - HeadofSecurityBeret
   - HeadofSecuritySpecialBeret # Goobstation
-  - HeadOfSecurityBunnyears # Pirate
 
 - type: loadoutGroup
   id: HeadofSecurityJumpsuit

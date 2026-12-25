@@ -60,7 +60,7 @@
 - type: species
   id: NeoThaven
   name: subspecies-name-neothaven
-  roundStart: true
+  roundStart: false # MilkyWay: disabled
   prototype: MobNeoThaven
   sprites: MobNeoThavenSprites
   defaultSkinTone: '#ffffff'

@@ -430,11 +430,6 @@
   name: loadout-group-pirate-expansion-head
   minLimit: 0
   loadouts:
-  - PirateWardrobeExpansionFlamingHalo
-  - PirateWardrobeExpansionBlackCatEars
-  - PirateWardrobeExpansionVoidWizardHood
-  - PirateWardrobeExpansionPyromancerHood
-  - PirateWardrobeExpansionCryomancerHood
   - PirateWardrobeExpansionWreathChamomile
   - PirateWardrobeExpansionWreathCornflower
   - PirateWardrobeExpansionWreathGeranium
@@ -448,28 +443,20 @@
   - PirateWardrobeExpansionWreathWhiteRose
   - PirateWardrobeExpansionWreathYellowTulip
   - PirateWardrobeExpansionFlyAgaricHat
-  - PirateWardrobeExpansionCowHorns
-  - PirateWardrobeExpansionDemonHorns
   - PirateWardrobeExpansionTechpriestHood
-  - PirateWardrobeExpansionWitchHunterHat
 
 - type: loadoutGroup
   id: PiratePassengerExpansionNeck
   name: loadout-group-pirate-expansion-neck
   minLimit: 0
   loadouts:
-  - PirateWardrobeExpansionAngelPin
-  - PirateWardrobeExpansionDevilPin
   - PirateWardrobeExpansionHighEndHeadphones
   - PirateWardrobeExpansionPurpleCatHeadphones
   - PirateWardrobeExpansionBloodMantle
-  - PirateWardrobeExpansionBeerWings
-  - PirateWardrobeExpansionDemonWings
   - PirateWardrobeExpansionArcticFoxCape
   - PirateWardrobeExpansionHolocarpCloak
   - PirateWardrobeExpansionFireCloak
   - PirateWardrobeExpansionWhiteholeCloak
-  - PirateWardrobeExpansionAngelWings
   - PirateWardrobeExpansionTsdMantle
 
 - type: loadoutGroup
@@ -481,7 +468,6 @@
   - PirateWardrobeExpansionCatPawsBrown
   - PirateWardrobeExpansionCatPawsBlack
   - PirateWardrobeExpansionCatPawsBlackWhite
-  - PirateWardrobeExpansionElegantMaidGloves
   - PirateWardrobeExpansionRedRegaliaGloves
   - PirateWardrobeExpansionLongBlackGloves
   - PirateWardrobeExpansionLongWhiteGloves
@@ -521,7 +507,6 @@
   - PirateWardrobeExpansionBlueGalaxySuit
   - PirateWardrobeExpansionRedGalaxySuit
   - PirateWardrobeExpansionFloweredBlackDress
-  - PirateWardrobeExpansionFlowerPrincessDress
   - PirateWardrobeExpansionFlyAgaricDress
   - PirateWardrobeExpansionGentleYellowDress
   - PirateWardrobeExpansionSpiderDress
@@ -540,12 +525,7 @@
   name: loadout-group-pirate-expansion-outer
   minLimit: 0
   loadouts:
-  - PirateWardrobeExpansionVoidWizardRobes
-  - PirateWardrobeExpansionPyromancerRobes
-  - PirateWardrobeExpansionCryomancerRobes
   - PirateWardrobeExpansionTechpriestRobes
-  - PirateWardrobeExpansionWitchHunterRobes
   - PirateWardrobeExpansionBrimstoneRobes
-  - PirateWardrobeExpansionRatvarRobes
   - PirateWardrobeExpansionRoughSweater
   - PirateWardrobeExpansionSoftSweater

@@ -4,7 +4,7 @@
   id: ArfelharpyTopWingsBubber
   bodyPart: Tail
   markingCategory: Tail
-  speciesRestriction: [Harpy]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/LoneStar/_Bubber/Mobs/Customization/wings.rsi
     state: m_wings_arfelharpy_top_front
@@ -13,7 +13,7 @@
   id: BatWingsBubber
   bodyPart: Tail
   markingCategory: Tail
-  speciesRestriction: [Hydrakin, Reptilian]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/LoneStar/_Bubber/Mobs/Customization/wings.rsi
     state: m_wings_bat_behind
@@ -22,7 +22,7 @@
   id: BeeWingsBubber
   bodyPart: Tail
   markingCategory: Tail
-  speciesRestriction: [Chitinid]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/LoneStar/_Bubber/Mobs/Customization/wings.rsi
     state: m_wings_bee_behind
@@ -31,7 +31,7 @@
   id: BeetleWingsBubber
   bodyPart: Tail
   markingCategory: Tail
-  speciesRestriction: [Chitinid]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/LoneStar/_Bubber/Mobs/Customization/wings.rsi
     state: m_wings_beetle_behind
@@ -277,7 +277,7 @@
   id: CoyoteWingsDragon
   bodyPart: Tail
   markingCategory: Tail
-  speciesRestriction: [Hydrakin, Reptilian]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   layering:
     m_insect_wings_dragon_alt_BEHIND_A: TailBehind
     m_insect_wings_dragon_alt_BEHIND_B: TailBehind
@@ -300,7 +300,7 @@
   id: CoyoteWingsSepulchre
   bodyPart: Tail
   markingCategory: Tail
-  speciesRestriction: [Chitinid, Moth]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   layering:
     m_insect_wings_sepulchre_BEHIND_B: TailBehind
     m_insect_wings_sepulchre_FRONT_B: TailOversuit
@@ -316,7 +316,7 @@
   id: Dragonalt1WingsBubber
   bodyPart: Tail
   markingCategory: Tail
-  speciesRestriction: [Hydrakin, Reptilian]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/LoneStar/_Bubber/Mobs/Customization/wings.rsi
     state: m_wings_dragonalt1_behind_primary
@@ -327,7 +327,7 @@
   id: Dragonalt2WingsBubber
   bodyPart: Tail
   markingCategory: Tail
-  speciesRestriction: [Hydrakin, Reptilian]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/LoneStar/_Bubber/Mobs/Customization/wings.rsi
     state: m_wings_dragonalt2_behind_primary
@@ -338,7 +338,7 @@
   id: DragonsynthWingsBubber
   bodyPart: Tail
   markingCategory: Tail
-  speciesRestriction: [Hydrakin, Synth]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/LoneStar/_Bubber/Mobs/Customization/wings.rsi
     state: m_wings_dragonsynth_behind_primary
@@ -373,7 +373,7 @@
   id: ExtraSuccubusWingsBubber
   bodyPart: Tail
   markingCategory: Tail
-  speciesRestriction: [Hydrakin]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/LoneStar/_Bubber/Mobs/Customization/wings.rsi
     state: m_wings_extra_succubus_behind
@@ -382,7 +382,7 @@
   id: FairyWings
   bodyPart: Tail
   markingCategory: Tail
-  speciesRestriction: [Chitinid, Moth]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/LoneStar/_CS/Mobs/Customization/wings.rsi
     state: fairy
@@ -391,7 +391,7 @@
   id: FairyWingsBubber
   bodyPart: Tail
   markingCategory: Tail
-  speciesRestriction: [Chitinid, Moth]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/LoneStar/_Bubber/Mobs/Customization/wings.rsi
     state: m_wings_fairy_behind
@@ -400,7 +400,7 @@
   id: FeatheryWingsBubber
   bodyPart: Tail
   markingCategory: Tail
-  speciesRestriction: [Harpy, Resomi]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/LoneStar/_Bubber/Mobs/Customization/wings.rsi
     state: m_wings_feathery_behind_primary
@@ -413,7 +413,7 @@
   id: Featheryalt1WingsBubber
   bodyPart: Tail
   markingCategory: Tail
-  speciesRestriction: [Harpy, Resomi]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/LoneStar/_Bubber/Mobs/Customization/wings.rsi
     state: m_wings_featheryalt1_behind_primary
@@ -426,7 +426,7 @@
   id: Featheryalt2WingsBubber
   bodyPart: Tail
   markingCategory: Tail
-  speciesRestriction: [Harpy, Resomi]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/LoneStar/_Bubber/Mobs/Customization/wings.rsi
     state: m_wings_featheryalt2_behind_primary
@@ -437,7 +437,7 @@
   id: HarpyTopWingsBubber
   bodyPart: Tail
   markingCategory: Tail
-  speciesRestriction: [Harpy]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/LoneStar/_Bubber/Mobs/Customization/wings.rsi
     state: m_wings_harpy_top_front
@@ -446,7 +446,7 @@
   id: HarpyWingsBubber
   bodyPart: Tail
   markingCategory: Tail
-  speciesRestriction: [Harpy]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/LoneStar/_Bubber/Mobs/Customization/wings.rsi
     state: m_wings_harpy_behind
@@ -455,7 +455,7 @@
   id: HarpyaltFlufflessWingsBubber
   bodyPart: Tail
   markingCategory: Tail
-  speciesRestriction: [Harpy]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/LoneStar/_Bubber/Mobs/Customization/wings.rsi
     state: m_wings_harpyalt_fluffless_behind
@@ -464,7 +464,7 @@
   id: HarpyaltWingsBubber
   bodyPart: Tail
   markingCategory: Tail
-  speciesRestriction: [Harpy]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/LoneStar/_Bubber/Mobs/Customization/wings.rsi
     state: m_wings_harpyalt_behind
@@ -473,7 +473,7 @@
   id: HarpybatFlufflessTopWingsBubber
   bodyPart: Tail
   markingCategory: Tail
-  speciesRestriction: [Harpy]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/LoneStar/_Bubber/Mobs/Customization/wings.rsi
     state: m_wings_harpybat_fluffless_top_front_primary
@@ -484,7 +484,7 @@
   id: HarpybatFlufflessWingsBubber
   bodyPart: Tail
   markingCategory: Tail
-  speciesRestriction: [Harpy]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/LoneStar/_Bubber/Mobs/Customization/wings.rsi
     state: m_wings_harpybat_fluffless_behind_primary
@@ -495,7 +495,7 @@
   id: HarpybatTopWingsBubber
   bodyPart: Tail
   markingCategory: Tail
-  speciesRestriction: [Harpy]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/LoneStar/_Bubber/Mobs/Customization/wings.rsi
     state: m_wings_harpybat_top_front
@@ -510,7 +510,7 @@
   id: HarpybatWingsBubber
   bodyPart: Tail
   markingCategory: Tail
-  speciesRestriction: [Harpy]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/LoneStar/_Bubber/Mobs/Customization/wings.rsi
     state: m_wings_harpybat_behind_primary
@@ -534,7 +534,7 @@
   id: InsectWingsBubber
   bodyPart: Tail
   markingCategory: Tail
-  speciesRestriction: [Chitinid, Moth]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/LoneStar/_Bubber/Mobs/Customization/wings.rsi
     state: m_wings_insect_behind
@@ -543,7 +543,7 @@
   id: LowJewelTopWingsBubber
   bodyPart: Tail
   markingCategory: Tail
-  speciesRestriction: [Chitinid, Moth]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/LoneStar/_Bubber/Mobs/Customization/wings.rsi
     state: m_wings_low_jewel_top_front_primary
@@ -556,7 +556,7 @@
   id: LowWingsBubber
   bodyPart: Tail
   markingCategory: Tail
-  speciesRestriction: [Chitinid, Moth]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/LoneStar/_Bubber/Mobs/Customization/wings.rsi
     state: m_wings_low_behind
@@ -565,7 +565,7 @@
   id: MinifeatherWingsBubber
   bodyPart: Tail
   markingCategory: Tail
-  speciesRestriction: [Harpy, Resomi]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/LoneStar/_Bubber/Mobs/Customization/wings.rsi
     state: m_wings_minifeather_behind
@@ -574,7 +574,7 @@
   id: PterodactylWingsBubber
   bodyPart: Tail
   markingCategory: Tail
-  speciesRestriction: [Hydrakin, Reptilian]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/LoneStar/_Bubber/Mobs/Customization/wings.rsi
     state: m_wings_pterodactyl_behind_primary
@@ -585,7 +585,7 @@
   id: RenamonWingsBubber
   bodyPart: Tail
   markingCategory: Tail
-  speciesRestriction: [Hydrakin]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/LoneStar/_Bubber/Mobs/Customization/wings.rsi
     state: m_wings_renamon_behind_primary
@@ -660,7 +660,7 @@
   id: RobowingWingsBubber
   bodyPart: Tail
   markingCategory: Tail
-  speciesRestriction: [IPC, Synth]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/LoneStar/_Bubber/Mobs/Customization/wings.rsi
     state: m_wings_robowing_behind_primary
@@ -671,7 +671,7 @@
   id: SpiderLegsWingsBubber
   bodyPart: Tail
   markingCategory: Tail
-  speciesRestriction: [Arachnid]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/LoneStar/_Bubber/Mobs/Customization/wings.rsi
     state: m_wings_spider_legs_behind
@@ -680,7 +680,7 @@
   id: SuccubusWingsBubber
   bodyPart: Tail
   markingCategory: Tail
-  speciesRestriction: [Hydrakin]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/LoneStar/_Bubber/Mobs/Customization/wings.rsi
     state: m_wings_succubus_behind_primary
@@ -689,7 +689,7 @@
   id: TinyfeatherWingsBubber
   bodyPart: Tail
   markingCategory: Tail
-  speciesRestriction: [Harpy, Resomi]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/LoneStar/_Bubber/Mobs/Customization/wings.rsi
     state: m_wings_tinyfeather_behind
