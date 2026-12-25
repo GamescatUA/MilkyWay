@@ -252,6 +252,40 @@
   interruptable: true
   priority: 5
 
+# MilkyWay: SS13 area ambience for Science, Command, and Cargo departments
+- type: ambientMusic
+  id: ScienceArea
+  sound:
+    params:
+      volume: -10
+    collection: AmbienceScience
+  rules: InScienceArea
+  fadeIn: true
+  interruptable: true
+  priority: 5
+
+- type: ambientMusic
+  id: CommandArea
+  sound:
+    params:
+      volume: -10
+    collection: AmbienceCommand
+  rules: InCommandArea
+  fadeIn: true
+  interruptable: true
+  priority: 5
+
+- type: ambientMusic
+  id: CargoArea
+  sound:
+    params:
+      volume: -10
+    collection: AmbienceCargo
+  rules: InCargoArea
+  fadeIn: true
+  interruptable: true
+  priority: 5
+
 # General areas
 - type: ambientMusic
   id: MaintenanceArea
@@ -307,3 +341,31 @@
   id: AmbienceDojo
   files:
   - /Audio/_Pirate/Ambience/AreaAmbience/dojo/dojoambi.ogg
+
+# MilkyWay: SS13 department collections
+- type: soundCollection
+  id: AmbienceScience
+  files:
+  - /Audio/Ambience/ambitech.ogg
+  - /Audio/Ambience/ambitech2.ogg
+  - /Audio/Ambience/ambitech3.ogg
+  - /Audio/_MilkyWay/Ambience/SS13/ambimystery.ogg
+  - /Audio/_MilkyWay/Ambience/SS13/ambifailure.ogg
+
+- type: soundCollection
+  id: AmbienceCommand
+  files:
+  - /Audio/_MilkyWay/Ambience/SS13/ambispace.ogg
+  - /Audio/_MilkyWay/Ambience/SS13/ambispace3.ogg
+  - /Audio/_MilkyWay/Ambience/SS13/ambigen2.ogg
+  - /Audio/_MilkyWay/Ambience/SS13/ambigen13.ogg
+  - /Audio/Ambience/ambigen1.ogg
+
+- type: soundCollection
+  id: AmbienceCargo
+  files:
+  - /Audio/Ambience/ambimine.ogg
+  - /Audio/Ambience/ambigen4.ogg
+  - /Audio/Ambience/ambigen6.ogg
+  - /Audio/_MilkyWay/Ambience/SS13/ambidanger.ogg
+  - /Audio/_MilkyWay/Ambience/SS13/ambidanger2.ogg

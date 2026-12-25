@@ -126,6 +126,11 @@
     - /Audio/Ambience/ambigen12.ogg
     - /Audio/Ambience/ambigen14.ogg
     - /Audio/Ambience/ambigen15.ogg
+    # MilkyWay: classic SS13 (/tg/station) ambience
+    - /Audio/_MilkyWay/Ambience/SS13/ambigen2.ogg
+    - /Audio/_MilkyWay/Ambience/SS13/ambigen13.ogg
+    - /Audio/_MilkyWay/Ambience/SS13/ambifailure.ogg
+    - /Audio/_MilkyWay/Ambience/SS13/ambimystery.ogg
 
 - type: soundCollection
   id: AmbienceHoly
@@ -236,6 +241,12 @@
     - /Audio/Lobby/title2.ogg
     # Pirate: SS13 area ambience port.
     - /Audio/_Pirate/Ambience/AreaAmbience/space/aurora_caelus.ogg
+    # MilkyWay: classic SS13 (/tg/station) deep-space ambience
+    - /Audio/_MilkyWay/Ambience/SS13/ambispace.ogg
+    - /Audio/_MilkyWay/Ambience/SS13/ambispace3.ogg
+    - /Audio/_MilkyWay/Ambience/SS13/ambispace4.ogg
+    - /Audio/_MilkyWay/Ambience/SS13/ambispace5.ogg
+    - /Audio/_MilkyWay/Ambience/SS13/ambispace6.ogg
 
 - type: soundCollection
   id: AmbienceSpooky

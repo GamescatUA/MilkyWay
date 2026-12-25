@@ -1,0 +1,57 @@
+# SPDX-License-Identifier: CC-BY-SA-3.0
+
+- files: ["ambispace.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from tgstation/tgstation (Space Station 13)"
+  source: "https://github.com/tgstation/tgstation/tree/master/sound/ambience"
+
+- files: ["ambispace3.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from tgstation/tgstation (Space Station 13)"
+  source: "https://github.com/tgstation/tgstation/tree/master/sound/ambience"
+
+- files: ["ambispace4.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from tgstation/tgstation (Space Station 13)"
+  source: "https://github.com/tgstation/tgstation/tree/master/sound/ambience"
+
+- files: ["ambispace5.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from tgstation/tgstation (Space Station 13)"
+  source: "https://github.com/tgstation/tgstation/tree/master/sound/ambience"
+
+- files: ["ambispace6.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from tgstation/tgstation (Space Station 13)"
+  source: "https://github.com/tgstation/tgstation/tree/master/sound/ambience"
+
+- files: ["ambigen2.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from tgstation/tgstation (Space Station 13)"
+  source: "https://github.com/tgstation/tgstation/tree/master/sound/ambience"
+
+- files: ["ambigen13.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from tgstation/tgstation (Space Station 13)"
+  source: "https://github.com/tgstation/tgstation/tree/master/sound/ambience"
+
+- files: ["ambidanger.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from tgstation/tgstation (Space Station 13)"
+  source: "https://github.com/tgstation/tgstation/tree/master/sound/ambience"
+
+- files: ["ambidanger2.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from tgstation/tgstation (Space Station 13)"
+  source: "https://github.com/tgstation/tgstation/tree/master/sound/ambience"
+
+- files: ["ambifailure.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from tgstation/tgstation (Space Station 13)"
+  source: "https://github.com/tgstation/tgstation/tree/master/sound/ambience"
+
+- files: ["ambimystery.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from tgstation/tgstation (Space Station 13)"
+  source: "https://github.com/tgstation/tgstation/tree/master/sound/ambience"
+

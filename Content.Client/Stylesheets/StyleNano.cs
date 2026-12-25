@@ -28,14 +28,23 @@ namespace Content.Client.Stylesheets
             var ds = "";
             var sv = variation.StartsWith("Bold", StringComparison.Ordinal) ? "Bold" : "Regular";
 
-            if (variation == "Mono-Regular")
+            if (variation == "Mono-Regular" || !display)
             {
-                ds = "Mono";
-                sv = "Regular";
+                return resCache.GetFont
+                (
+                    new[]
+                    {
+                        $"/Fonts/RobotoMono/RobotoMono-{sv}.ttf",
+                        $"/Fonts/NotoSans/NotoSansSymbols-{sv}.ttf",
+                        "/Fonts/NotoSans/NotoSansSymbols2-Regular.ttf",
+                        "/Fonts/NotoSans/NotoSansSC-Regular.ttf",
+                    },
+                    size
+                );
             }
             else
             {
-                ds = display ? "Display" : "";
+                ds = "Display";
             }
 
             return resCache.GetFont
