@@ -3,7 +3,7 @@
 - type: species
   id: Experiment
   name: species-name-experiment
-  roundStart: false # MilkyWay: disabled
+  roundStart: true # MilkyWay: disabled
   prototype: MobExperiment
   sprites: MobExperimentSprites
   markingLimits: MobExperimentMarkingLimits

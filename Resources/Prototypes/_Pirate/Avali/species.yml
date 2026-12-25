@@ -1,7 +1,7 @@
 - type: species
   id: Avali
   name: species-name-avali
-  roundStart: false # MilkyWay: disabled
+  roundStart: true # MilkyWay: disabled
   prototype: MobAvali
   sprites: MobAvaliSprites
   defaultSkinTone: "#D2B48C"

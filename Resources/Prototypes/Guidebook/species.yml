@@ -6,21 +6,27 @@
   text: "/ServerInfo/Guidebook/Mobs/Species.xml"
   children:
     # MilkyWay: active roundStart species only
-    - Human
-    - Dwarf
-    - Reptilian
-    - Moth
-    - SlimePerson
-    - Diona
     - Arachnid
-    - IPC
-    - Vox
+    - Avali
+    - Chitinid
+    - Diona
+    - Dwarf
     - Felinid
-    - Tajaran
-    - Rodentia
+    - Feroxi
     - Harpy
+    - Human
     - Hydrakin
-    - Shadowkin
+    - IPC
+    - Moth
+    - Oni
+    - Plasmaman
+    - Reptilian
+    - Resomi
+    - Rodentia
+    - SlimePerson
+    - Tajaran
+    - Vox
+    - Vulpkanin
 
 - type: guideEntry
   id: Arachnid
