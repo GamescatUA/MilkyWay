@@ -15,8 +15,8 @@ public sealed partial class ChatVoiceControls : IChatVoiceControls
 {
     public IEnumerable<Control> CreateControls()
     {
-        yield return new VoiceMicButton();
-        yield return new VoiceDeafenButton();
+        // MilkyWay: VoiceChat buttons removed from chat bar
+        yield break;
     }
 }
 

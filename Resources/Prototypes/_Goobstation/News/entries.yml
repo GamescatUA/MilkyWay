@@ -1,16 +1,17 @@
-- type: newsEntry
-  id: VoiceChat
-  title: news-voice-chat-title
-  summary: news-voice-chat-summary
-  document: /ServerInfo/_Goobstation/News/VoiceChat.xml
-  card: /ServerInfo/_Goobstation/News/VoiceChatCard.xml
-  conditions:
-  - !type:VoiceChatAvailable
-  popup:
-    frequency: EveryConnect
-    allowNeverShow: true
-    conditions:
-    - !type:VoiceMicDisconnected
+# MilkyWay: VoiceChat removed
+# - type: newsEntry
+#   id: VoiceChat
+#   title: news-voice-chat-title
+#   summary: news-voice-chat-summary
+#   document: /ServerInfo/_Goobstation/News/VoiceChat.xml
+#   card: /ServerInfo/_Goobstation/News/VoiceChatCard.xml
+#   conditions:
+#   - !type:VoiceChatAvailable
+#   popup:
+#     frequency: EveryConnect
+#     allowNeverShow: true
+#     conditions:
+#     - !type:VoiceMicDisconnected
 
 # Pirate: upstream-only announcement; Pirate uses ss14bot.
 # - type: newsEntry

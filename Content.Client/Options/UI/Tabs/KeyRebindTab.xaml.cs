@@ -241,8 +241,9 @@ namespace Content.Client.Options.UI.Tabs
             AddButton(ContentKeyFunctions.FocusConsoleChat);
             AddButton(ContentKeyFunctions.CycleChatChannelForward);
             AddButton(ContentKeyFunctions.CycleChatChannelBackward);
-            AddButton(ContentKeyFunctions.VoicePushToTalk); // Goobstation - Voice chat
-            AddButton(ContentKeyFunctions.VoicePushToTalkRadio); // Goobstation - Voice chat
+            // MilkyWay: VoiceChat keybinds removed
+            // AddButton(ContentKeyFunctions.VoicePushToTalk);
+            // AddButton(ContentKeyFunctions.VoicePushToTalkRadio);
             AddButton(ContentKeyFunctions.OpenCharacterMenu);
             AddButton(ContentKeyFunctions.OpenCraftingMenu);
             AddButton(ContentKeyFunctions.OpenGuidebook);
