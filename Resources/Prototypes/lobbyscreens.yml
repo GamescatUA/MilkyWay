@@ -1,11 +1,11 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-
 - type: lobbyBackground
   id: chumatskyi-shliakh
   background: /Textures/LobbyScreens/chumatskyi_shliakh.png
   name: Чумацький Шлях
   artist: MilkyWay Team
+
 
 - type: lobbyBackground
   id: cqcm
@@ -266,34 +266,16 @@
   artist: zymshok
 
 - type: lobbyBackground
-  id: chumatskyi-shliakh
-  background: /Textures/LobbyScreens/chumatskyi_shliakh.png
-  name: Чумацький Шлях
-  artist: MilkyWay Team
-
-- type: lobbyBackground
   id: cqcm1
   background: /Textures/LobbyScreens/cqcm1.webp
   name: CQCM 1
   artist: blooodyspy
 
 - type: lobbyBackground
-  id: chumatskyi-shliakh
-  background: /Textures/LobbyScreens/chumatskyi_shliakh.png
-  name: Чумацький Шлях
-  artist: MilkyWay Team
-
-- type: lobbyBackground
   id: cqcm2
   background: /Textures/LobbyScreens/cqcm2.webp
   name: CQCM 2
   artist: blooodyspy
-
-- type: lobbyBackground
-  id: chumatskyi-shliakh
-  background: /Textures/LobbyScreens/chumatskyi_shliakh.png
-  name: Чумацький Шлях
-  artist: MilkyWay Team
 
 - type: lobbyBackground
   id: cqcm3
