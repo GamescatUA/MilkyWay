@@ -5,45 +5,22 @@
   name: guide-entry-species
   text: "/ServerInfo/Guidebook/Mobs/Species.xml"
   children:
-    - Sawians # Pirate
-    - Arachnid
-    - Diona
-    - Dwarf
+    # MilkyWay: active roundStart species only
     - Human
-    - Moth
+    - Dwarf
     - Reptilian
+    - Moth
     - SlimePerson
-     # Pirate start
-    - Avali
-     # Pirate end
-     # Goobstation
-    - Felinid
-    - Gingerbread
-    - Harpy
-    - Vox
-    - Vulpkanin
-    - Rodentia
-    - Yowie
+    - Diona
+    - Arachnid
     - IPC
-    - Resomi
-    - Oni
+    - Vox
+    - Felinid
     - Tajaran
-    - Chitinid
-    - Plasmaman
-    - Feroxi
+    - Rodentia
+    - Harpy
+    - Hydrakin
     - Shadowkin
-    - Hydrakin # Monolith/Obelisk
-    - Thaven # MACRO
-    - Synth # Goob - Afterlight
-    # Pirate: additional lobby species from Starlight.
-    - Elf
-    - Cyclorite
-    - Lagomorph
-    - Doll
-    - Felionoid
-    - Neocyte
-    - Xelthia # Pirate: Omu species port.
-    - Ovinia # Pirate: Omu species port.
 
 - type: guideEntry
   id: Arachnid

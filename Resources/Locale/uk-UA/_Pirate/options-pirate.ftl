@@ -1,6 +1,6 @@
-## Pirate Options Tab
+## MilkyWay Options Tab
 
-ui-options-tab-pirate = Пірати
+ui-options-tab-pirate = Чумацький Шлях
 
 ## Name Highlighting Section
 ui-options-pirate-ping-name-title = Підсвічування ім'я

@@ -25,12 +25,12 @@
     - id: SlimesSpawn
     - id: SolarFlare
     - id: SnakeSpawn
-    - id: SpiderClownSpawn
+    # - id: SpiderClownSpawn # MilkyWay: disabled meme event
     - id: SpiderSpawn
     - id: VentClog
-    - id: TidemindDevelop # Goobstation - Tidemind
+    # - id: TidemindDevelop # MilkyWay: disabled Goobstation Tidemind event
     - id: MothroachSpawn # DeltaV
-    - id: DerelictCyborgSyndicateSpawn # Goobstation - usually calm
+    # - id: DerelictCyborgSyndicateSpawn # MilkyWay: hostile syndicate borg removed from calm events
     # - id: SantaClausSpawn # Goobstation, remove after new year
 
 - type: entityTable

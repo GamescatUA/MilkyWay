@@ -5,41 +5,16 @@
   name: guide-entry-antagonists
   text: "/ServerInfo/Guidebook/Antagonist/Antagonists.xml"
   children:
+  # MilkyWay: classic active antagonists only
   - Traitors
-  - BloodBrothers # Pirate
-  - BloodCult # Pirate
-  - CorporateAgents # Goobstation - Corporate Agents
-  - Changelings # Goobstation - changelings
-  - Heretics # Goobstation - heretics
-  - Blob # Goobstation - Blob
-  - Wizard # Goobstation - Wizard
-  - CosmicCult # DeltaV - Cosmic Cult
-  - CosmicColossus # DeltaV - Entropic Colossus
+  - Changelings
+  - Blob
   - NuclearOperatives
   - Zombies
   - Revolutionaries
-  - Xenoborgs
-  - Eeeps # Harmony Eeep Port - imp
-  - CorticalBorerGuide # Pirate
-  - Letoferol # Pirate: Chimera
   - MinorAntagonists
-  - SpaceNinja
   - Thieves
-  - Hitman # Pirate
-  - SELFAgent # Pirate: SELF
-  - BountyHunter # Pirate
-  - Abductors # Shitmed - Abductors
-  - Bingle # Goob content
-  - Devil # Goob content
-  - Shadowlings # Einstein Engines - Shadowlings
-  - SlaughterDemon # Goob content
-  - Xenomorphs # WD - Xenomorphs
-  - Wraith
-  - Slasher # Goob content
-  - Conspirators # Harmony
-  - GangWars # Goob content
-  - MalfunctioningAI # Pirate
-  - Voidwalker # Pirate
+  - MalfunctioningAI
 
 - type: guideEntry
   id: Traitors
