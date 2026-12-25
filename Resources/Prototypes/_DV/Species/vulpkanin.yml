@@ -3,7 +3,7 @@
 - type: species
   id: Vulpkanin
   name: species-name-vulpkanin
-  roundStart: true
+  roundStart: false # MilkyWay: disabled
   prototype: MobVulpkanin
   sprites: MobVulpkaninSprites
   clothingSpeciesFallback: # Pirate clothing fallback
