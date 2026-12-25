@@ -5,6 +5,6 @@
   id: CorporateAgent
   name: roles-antag-corporate-agent-name
   antagonist: true
-  setPreference: true
+  setPreference: false # MilkyWay: disabled
   objective: roles-antag-corporate-agent-description
   guides: [ CorporateAgents ]
