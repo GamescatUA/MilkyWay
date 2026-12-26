@@ -76,4 +76,4 @@ inspect_windows = true
 rp_notes = true
 
 [voice]
-enabled = true
+enabled = false

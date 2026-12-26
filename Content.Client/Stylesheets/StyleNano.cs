@@ -28,14 +28,23 @@ namespace Content.Client.Stylesheets
             var ds = "";
             var sv = variation.StartsWith("Bold", StringComparison.Ordinal) ? "Bold" : "Regular";
 
-            if (variation == "Mono-Regular")
+            if (variation == "Mono-Regular" || !display)
             {
-                ds = "Mono";
-                sv = "Regular";
+                return resCache.GetFont
+                (
+                    new[]
+                    {
+                        $"/Fonts/RobotoMono/RobotoMono-{sv}.ttf",
+                        $"/Fonts/NotoSans/NotoSansSymbols-{sv}.ttf",
+                        "/Fonts/NotoSans/NotoSansSymbols2-Regular.ttf",
+                        "/Fonts/NotoSans/NotoSansSC-Regular.ttf",
+                    },
+                    size
+                );
             }
             else
             {
-                ds = display ? "Display" : "";
+                ds = "Display";
             }
 
             return resCache.GetFont
@@ -122,20 +131,20 @@ namespace Content.Client.Stylesheets
         public const string StyleClassPopupMessageLarge = "PopupMessageLarge";
         public const string StyleClassPopupMessageLargeCaution = "PopupMessageLargeCaution";
 
-        public static readonly Color PanelDark = Color.FromHex("#1E1E22");
+        public static readonly Color PanelDark = Color.FromHex("#161920");
 
-        public static readonly Color NanoGold = Color.FromHex("#A88B5E");
+        public static readonly Color NanoGold = Color.FromHex("#C49C52");
         public static readonly Color GoodGreenFore = Color.FromHex("#31843E");
         public static readonly Color ConcerningOrangeFore = Color.FromHex("#A5762F");
         public static readonly Color DangerousRedFore = Color.FromHex("#BB3232");
         public static readonly Color DisabledFore = Color.FromHex("#5A5A5A");
 
-        public static readonly Color ButtonColorDefault = Color.FromHex("#464966");
-        public static readonly Color ButtonColorDefaultRed = Color.FromHex("#D43B3B");
-        public static readonly Color ButtonColorHovered = Color.FromHex("#575b7f");
-        public static readonly Color ButtonColorHoveredRed = Color.FromHex("#DF6B6B");
-        public static readonly Color ButtonColorPressed = Color.FromHex("#3e6c45");
-        public static readonly Color ButtonColorDisabled = Color.FromHex("#30313c");
+        public static readonly Color ButtonColorDefault = Color.FromHex("#333E4F");
+        public static readonly Color ButtonColorDefaultRed = Color.FromHex("#B5353B");
+        public static readonly Color ButtonColorHovered = Color.FromHex("#425169");
+        public static readonly Color ButtonColorHoveredRed = Color.FromHex("#CC4B52");
+        public static readonly Color ButtonColorPressed = Color.FromHex("#346644");
+        public static readonly Color ButtonColorDisabled = Color.FromHex("#232833");
 
         public static readonly Color ButtonColorCautionDefault = Color.FromHex("#ab3232");
         public static readonly Color ButtonColorCautionHovered = Color.FromHex("#cf2f2f");
@@ -164,7 +173,7 @@ namespace Content.Client.Stylesheets
         public static readonly Color ExamineButtonColorContextDisabled = Color.FromHex("#5A5A5A");
 
         // Fancy Tree elements
-        public static readonly Color FancyTreeEvenRowColor = Color.FromHex("#25252A");
+        public static readonly Color FancyTreeEvenRowColor = Color.FromHex("#1C2029");
         public static readonly Color FancyTreeOddRowColor = FancyTreeEvenRowColor * new Color(0.8f, 0.8f, 0.8f);
         public static readonly Color FancyTreeSelectedRowColor = new Color(55, 55, 68);
 
@@ -186,7 +195,7 @@ namespace Content.Client.Stylesheets
         public const string StyleClassButtonColorRed = "ButtonColorRed";
         public const string StyleClassButtonColorGreen = "ButtonColorGreen";
 
-        public static readonly Color ChatBackgroundColor = Color.FromHex("#25252ADD");
+        public static readonly Color ChatBackgroundColor = Color.FromHex("#141820E6");
 
         // i'm not sure what the missing symbols were referencing, and this is getting obseleted anyway so:
         public const string ButtonOpenRight = "OpenRight";

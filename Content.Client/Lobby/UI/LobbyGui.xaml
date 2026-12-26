@@ -113,7 +113,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                     <PanelContainer StyleClasses="HullCard">
                         <BoxContainer Orientation="Vertical" Margin="6">
                             <lobbyUi:LobbyCharacterPreviewPanel Name="CharacterPreview" Access="Public" />
-                            <Label Name="Balance" Access="Public" StyleClasses="HullMuted" HorizontalAlignment="Right" />
+                            <Label Name="Balance" Access="Public" StyleClasses="HullMuted" HorizontalAlignment="Right" Visible="False" />
                         </BoxContainer>
                     </PanelContainer>
 

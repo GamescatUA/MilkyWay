@@ -79,10 +79,7 @@ public sealed partial class AudioTab : Control
             SliderVolumeInterface,
             scale: ContentAudioSystem.InterfaceMultiplier);
 
-        Control.AddOptionPercentSlider(
-            GoobCVars.VoiceChatVolume,
-            SliderVolumeVoiceChat,
-            0, 2); // Goobstation - Voice chat
+        // MilkyWay: VoiceChat volume slider removed
 
         // Goobstation - Highlight Chat Ping/Audio!
         Control.AddOptionPercentSlider(
@@ -108,7 +105,7 @@ public sealed partial class AudioTab : Control
             _cfg.GetCVar(CCVars.MinMaxAmbientSourcesConfigured),
             _cfg.GetCVar(CCVars.MaxMaxAmbientSourcesConfigured));
 
-        Control.AddOptionCheckBox(GoobCVars.VoiceChatHearSelf, HearSelfCheckBox);
+        // MilkyWay: VoiceChat HearSelf checkbox removed
         Control.AddOptionCheckBox(CCVars.LobbyMusicEnabled, LobbyMusicCheckBox);
         Control.AddOptionCheckBox(CCVars.RestartSoundsEnabled, RestartSoundsCheckBox);
         Control.AddOptionCheckBox(CCVars.EventMusicEnabled, EventMusicCheckBox);

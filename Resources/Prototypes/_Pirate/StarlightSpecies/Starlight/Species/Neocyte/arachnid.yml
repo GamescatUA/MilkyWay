@@ -62,7 +62,7 @@
 - type: species
   id: NeoArachnid
   name: subspecies-name-neoarachnid
-  roundStart: true
+  roundStart: false # MilkyWay: disabled
   prototype: MobNeoArachnid
   sprites: MobNeoArachnidSprites
   markingLimits: MobNeoArachnidMarkingLimits

@@ -165,7 +165,7 @@
     - chaoticdynamic
   name: tempest-title
   description: tempest-description
-  showInVote: true
+  showInVote: false
   minPlayers: 40
   roundCooldown: 3
   rules:
@@ -179,7 +179,7 @@
     - classicdynamic
   name: watcher-title
   description: watcher-description
-  showInVote: true
+  showInVote: false
   rules:
     - ClassicDynamic
     - IonStormScheduler
@@ -216,9 +216,11 @@
   id: SecretPlusHigh
   alias:
     - secretplushigh
+    - red
+    - redshift
   name: secretplus-high-title
   description: secretplus-high-description
-  showInVote: false # Pirate: game mode voting
+  showInVote: true # MilkyWay: Redshift mode
   rules:
     - SecretPlusHigh
     - MeteorSwarmScheduler
@@ -290,7 +292,7 @@
     - Bare
   name: secretplus-lowpop-title
   description: secretplus-lowpop-description
-  showInVote: true
+  showInVote: false
   maxPlayers: 40
   rules:
     - SecretPlusLowpop

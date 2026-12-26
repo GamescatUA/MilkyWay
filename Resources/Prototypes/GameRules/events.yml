@@ -25,32 +25,20 @@
     - id: SlimesSpawn
     - id: SolarFlare
     - id: SnakeSpawn
-    - id: SpiderClownSpawn
+    # - id: SpiderClownSpawn # MilkyWay: disabled meme event
     - id: SpiderSpawn
     - id: VentClog
-    - id: TidemindDevelop # Goobstation - Tidemind
+    # - id: TidemindDevelop # MilkyWay: disabled Goobstation Tidemind event
     - id: MothroachSpawn # DeltaV
-    - id: DerelictCyborgSyndicateSpawn # Goobstation - usually calm
-    - id: MalignRiftSpawn # DeltaV
-    - id: FloorGoblinMidRound # Goobstation
-    - id: ClownGoblinMigration # Goobstation - New Midrounds
+    # - id: DerelictCyborgSyndicateSpawn # MilkyWay: hostile syndicate borg removed from calm events
     # - id: SantaClausSpawn # Goobstation, remove after new year
 
 - type: entityTable
   id: BasicAntagEventsTable
   table: !type:AllSelector # we need to pass a list of rules, since rules have further restrictions to consider via StationEventComp
     children:
+    # MilkyWay: cleaned midround antag events
     - id: ClosetSkeleton
-    - id: KingRatMigration
-    - id: Fugitive # Pirate
-    - id: BorerSpawn # Pirate
-    # - id: RevenantSpawn # Goob
-    - id: EeepEvent # Harmony Eeep Port - imp
-    # - id: SyndicateDeadDrop # Pirate: syndicate drop console - replaced by the always-on SyndicateDropDispatcher
-    - id: BountyHunterSpawn # Pirate
-      conditions:
-      - !type:BountyHunterTargetCondition
-    - id: SkiaSpawn # Pirate
     - !type:NestedSelector
       tableId: DerelictBorgEventTable
 
@@ -58,38 +46,14 @@
   id: ModerateAntagEventsTable
   table: !type:AllSelector # we need to pass a list of rules, since rules have further restrictions to consider via StationEventComp
     children:
-    - id: DragonSpawn
-    - id: ColossusSpawn # DeltaV
-    - id: NinjaSpawn
-    - id: ParadoxCloneSpawn
-    #- id: RevenantSpawn  # GoobStation - removed till rework
+    # MilkyWay: classic midround antags only
     - id: SleeperAgents
-    - id: MalfAiMidround # Pirate - rare, eligible station AI only.
+    - id: MalfAiMidround # rare, eligible station AI only
       conditions:
       - !type:MalfAiAvailableCondition
     - id: ZombieOutbreak
     - id: LoneOpsSpawn
-    - id: BlobSpawn # Goobstation - Blob
-    - id: LoneAbductorSpawn # Shitmed - Starlight Abductors
-    - id: DuoAbductorSpawn # Shitmed - Starlight Abductors
-    - id: BingleSpawn #Goobstation - Bingle
-    - id: ReplicatorSpawn # Pirate - Replicators
-    - id: SlaughterDemonMidround # Goobstation - Slaughter Demon
-    - id: XenomorphsInfestation # WD EDIT
-    # - id: SlasherSpawn # Pirate disable
-    - id: TerrorSpidersSpawn # Pirate - Starlight terror spiders
-    - id: SpacePirates # Goobstation - you probably can read whom this rule spawns
-    - id: SingulothKnightsMidround # Goobstation - New Midrounds
-    #- id: DarkLordMidround # Goobstation - New Midrounds
-    - id: MimeAssassinMidround # Goobstation - New Midrounds
-    - id: DarkPriestMidround # Goobstation - New Midrounds
-    - id: VoxRaidersMidround # Goobstation - New Midrounds
-    - id: TunnelClownMidround # Goobstation
-    #- id: WraithMidround # Goobstation - Wraith
-    #TODO when midrounds are "reviewed" by the chudmins add them back
-    #TODO When Slasher is Ready - id: SlasherSpawn # Goobstation - The Slasher
-    #- id: WizardSpawn # Goob. Unless?
-    - id: VoidwalkerSpawn # Pirate
+    - id: BlobSpawn
     - !type:NestedSelector
       tableId: DerelictBorgEventTable
 

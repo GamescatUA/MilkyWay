@@ -2,7 +2,7 @@
   id: Vampire
   name: roles-antag-vamire-name
   antagonist: true
-  setPreference: true
+  setPreference: false # MilkyWay: disabled
   objective: roles-antag-vampire-description
   requirements:
   - !type:SpeciesRequirement

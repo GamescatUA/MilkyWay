@@ -2132,7 +2132,7 @@
     - ActionMouseCall
     - ActionMouseSwarm
   - type: MouseSwarm
-  - type: LimbGnawer
+  # MilkyWay: disabled LimbGnawer (mice gnawing limbs/butts)
   - type: MobCallSource
     whitelist:
       tags:

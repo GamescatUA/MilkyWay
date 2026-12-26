@@ -159,7 +159,6 @@
   - LoadoutHandsGlovesEvening
   - LoadoutHandsGlovesEnviroglovesEvening
   - LoadoutHandsClothWrap
-  - ClothingHandsTacticalMaidGlovesLoadout
   subgroups: # Pirate: player cosmetics expansion
   - PiratePassengerExpansionHands
 
@@ -259,7 +258,6 @@
   - LoadoutUniformJumpskirtQipao
   - LoadoutUniformJumpskirtQipaoSlim
   - LoadoutUniformJumpskirtDressRedSwept
-  - LoadoutUniformJumpskirtPencilSkirtGymBra
   - LoadoutUniformJumpskirtDressPuffy
   - LoadoutUniformJumpskirtSailor
   - LoadoutUniformJumpskirtDressSariGreen
@@ -292,7 +290,6 @@
   - LoadoutUniformJumpsuitSuitVictorianVest
   - LoadoutUniformJumpsuitWaiter
   - LoadoutUniformJumpsuitWaitstaffFormal
-  - LoadoutUniformJumpsuitYogaGymBra
   - LoadoutUniformJumpsuitBlackTurtleneck
   - LoadoutUniformJumpsuitBlackTurtleneckFlipped
   - LoadoutUniformJumpsuitSuitRolledSleeves
@@ -340,7 +337,6 @@
   loadouts:
   - AdminAssistantJumpsuit
   - AdminAssistantJumpskirt
-  - AdminAssistantHeadMaid
 
 - type: loadoutGroup
   id: AdminAssistantHeadset
@@ -429,7 +425,6 @@
   - WardrobeMNKTracksuitBlack
   - WardrobeMNKBlackShoulder
   - WardrobeMNKDressBlack
-  - WardrobeMNKGymBra
   - WardrobeMNKUnderGarment
   - WardrobeMNKOfficeSkirt
   - ImperatorJumpsuit # Pirate
@@ -487,13 +482,10 @@
   - WardrobeCowboyWhite
   - WardrobeCowboyBrown
   - WardrobeHatBeret
-  - WardrobeBunnyEars
   - WardrobeBlackCatHat
   - WardrobeCakeHat
   - WardrobeHatFez
-  - WardrobeHatMagician
   - WardrobeSolidHeadband
-  - WardrobeShrineMaidenWig
   - WardrobeSantahat
   - WardrobeRichard
   - WardrobeFishCap
@@ -592,8 +584,6 @@
   name: loadout-group-generic-head
   minLimit: 0
   loadouts:
-  - ClothingHeadHatTacticalMaidHeadband
-  - ClothingHeadHatWitch1
   - LoadoutHeadBowlerHat
   - LoadoutHeadGreyFlatcap
   - LoadoutHeadHatCorpsoftFlipped
@@ -638,11 +628,7 @@
   loadouts:
   - LoadoutNeckScarfStripedZebra
   - LoadoutNeckHeadphones
-  - LoadoutNeckBellCollar
-  - LoadoutNeckOldMantle
-  - LoadoutNeckUnathiMantle
   - LoadoutNeckDogtags
-  - LoadoutNeckFurMantle
   - LoadoutNeckTieWhite
   - LoadoutNeckTieShort
   - LoadoutNeckTieBow
@@ -709,7 +695,6 @@
   loadouts:
   - ClothingOuterCoatDetectiveLoadout
   - ClothingOuterCoatExpensive
-  - ClothingOuterSuitWitchRobes
   - LoadoutOuterCoatBomberjacket
   - LoadoutOuterCoatHoodieBlack
   - LoadoutOuterCoatHoodieGrey
@@ -780,9 +765,7 @@
   id: ServiceWorkerHead
   name: loadout-group-service-worker-head
   minLimit: 0
-  loadouts:
-  - Bunnyears
-  - BunnyearsDark
+  loadouts: []
   subgroups:
   - BartenderHead
 

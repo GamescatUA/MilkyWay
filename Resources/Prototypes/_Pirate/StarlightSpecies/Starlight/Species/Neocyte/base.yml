@@ -154,7 +154,7 @@
 - type: species
   id: Neocyte
   name: species-name-neocyte
-  roundStart: true
+  roundStart: false # MilkyWay: disabled
   prototype: MobNeocyte
   sprites: MobNeocyteSprites
   defaultSkinTone: '#ffda93'

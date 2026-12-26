@@ -1,16 +1,17 @@
-- type: newsEntry
-  id: VoiceChat
-  title: news-voice-chat-title
-  summary: news-voice-chat-summary
-  document: /ServerInfo/_Goobstation/News/VoiceChat.xml
-  card: /ServerInfo/_Goobstation/News/VoiceChatCard.xml
-  conditions:
-  - !type:VoiceChatAvailable
-  popup:
-    frequency: EveryConnect
-    allowNeverShow: true
-    conditions:
-    - !type:VoiceMicDisconnected
+# MilkyWay: VoiceChat removed
+# - type: newsEntry
+#   id: VoiceChat
+#   title: news-voice-chat-title
+#   summary: news-voice-chat-summary
+#   document: /ServerInfo/_Goobstation/News/VoiceChat.xml
+#   card: /ServerInfo/_Goobstation/News/VoiceChatCard.xml
+#   conditions:
+#   - !type:VoiceChatAvailable
+#   popup:
+#     frequency: EveryConnect
+#     allowNeverShow: true
+#     conditions:
+#     - !type:VoiceMicDisconnected
 
 # Pirate: upstream-only announcement; Pirate uses ss14bot.
 # - type: newsEntry
@@ -31,25 +32,26 @@
 #   date: 2026-10-26
 #   document: /ServerInfo/_Goobstation/News/SigmaNoTokens.xml
 
-- type: newsEntry
-  id: NewLobby
-  title: news-new-lobby-title
-  summary: news-new-lobby-summary
-  date: 2026-10-27
-  document: /ServerInfo/_Goobstation/News/NewLobby.xml
-
-- type: newsEntry
-  id: NewMarkings
-  title: news-new-markings-title
-  summary: news-new-markings-summary
-  date: 2026-10-28
-  document: /ServerInfo/_Goobstation/News/NewMarkings.xml
-
-- type: newsEntry
-  id: GameDirectorRework
-  title: news-game-director-title
-  summary: news-game-director-summary
-  date: 2026-10-29
-  document: /ServerInfo/_Goobstation/News/GameDirectorRework.xml
-  popup:
-    frequency: Once
+# MilkyWay: disabled Goobstation-specific news popups
+# - type: newsEntry
+#   id: NewLobby
+#   title: news-new-lobby-title
+#   summary: news-new-lobby-summary
+#   date: 2026-10-27
+#   document: /ServerInfo/_Goobstation/News/NewLobby.xml
+#
+# - type: newsEntry
+#   id: NewMarkings
+#   title: news-new-markings-title
+#   summary: news-new-markings-summary
+#   date: 2026-10-28
+#   document: /ServerInfo/_Goobstation/News/NewMarkings.xml
+#
+# - type: newsEntry
+#   id: GameDirectorRework
+#   title: news-game-director-title
+#   summary: news-game-director-summary
+#   date: 2026-10-29
+#   document: /ServerInfo/_Goobstation/News/GameDirectorRework.xml
+#   popup:
+#     frequency: Once

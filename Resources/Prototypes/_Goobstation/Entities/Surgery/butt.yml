@@ -1,6 +1,8 @@
+# MilkyWay: disabled goofy butt removal/reattach surgery
 - type: entity
   parent: BaseSurgeryRemoveOrgan
   id: SurgeryRemoveButt
+  abstract: true
   name: Remove Butt
   components:
   - type: SurgeryPartCondition
@@ -12,6 +14,7 @@
 - type: entity
   parent: BaseSurgeryInsertOrgan
   id: SurgeryInsertButt
+  abstract: true
   name: Reattach Butt
   components:
   - type: Surgery

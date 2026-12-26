@@ -736,23 +736,15 @@
   - PirateWardrobeClothingHeadHatBeretHD
   - PirateWardrobeClothingHeadHatCaptainTricorne
   - PirateWardrobeClothingHeadHatBellhopHD
-  - PirateWardrobeClothingHeadDevilHorns
   - PirateWardrobeClothingHeadDeerstalker
   - PirateWardrobeClothingHeadSailorCap
   - PirateWardrobeClothingHeadHatCMOClip
   - PirateWardrobeClothingHeadHatMusicianShako
-  - PirateWardrobeClothingHeadHatCuteTiara
-  - PirateWardrobeClothingHeadHatSimpleTiara
   - PirateWardrobeClothingHeadHatCircusClown
-  - PirateWardrobeClothingHeadHatPilgrim
   - PirateWardrobeClothingHeadHatWideBrimmed
-  - PirateWardrobeClothingHeadHatCardinal
-  - PirateWardrobeClothingHeadHatWitchhunter
-  - PirateWardrobeClothingHeadHatBishopMitre
   - PirateWardrobeClothingHeadHatKippah
   - PirateWardrobeClothingHeadHatMcCrown
   - PirateWardrobeClothingHeadHatPilot
-  - PirateWardrobeClothingHeadHatPirates
 
 - type: loadoutGroup
   id: PiratePassengerPortedNeck
@@ -760,29 +752,16 @@
   minLimit: 0
   loadouts:
   - PirateWardrobeClothingNeckCloakHd
-  - PirateWardrobeClothingNeckCloakMagicianCape
   - PirateWardrobeClothingNeckCloakCaptainAdmiral
-  - PirateWardrobeClothingNeckAngelWings
-  - PirateWardrobeClothingNeckDevilWings
   - PirateWardrobeClothingNeckSailorAscot
-  - PirateWardrobeClothingNeckImpishAccessories
-  - PirateWardrobeClothingNeckFeatherBoa
   - PirateWardrobeClothingNeckScarfStripedLimeGreen
   - PirateWardrobeClothingNeckScarfWrappedBlack
   - PirateWardrobeClothingNeckScarfWrappedWhite
   - PirateWardrobeClothingNeckScarfAscot
   - PirateWardrobeClothingNeckMantleHD
-  - PirateWardrobeClothingNeckMantleLily
-  - PirateWardrobeClothingNeckCloakMystagogue
-  - PirateWardrobeClothingNeckCloakBoat
   - PirateWardrobeClothingNeckSalvager
-  - PirateWardrobeClothingNeckCloakWitchCloak
-  - PirateWardrobeClothingNeckHosRobe
   - PirateWardrobeClothingNeckCMOOverShoulder
   - PirateWardrobeClothingNeckCMOShawl
-  - PirateWardrobeClothingNeckCentcommCloakBoat
-  - PirateWardrobeClothingNeckHeadOfSecurityCloakBoat
-  - PirateWardrobeClothingNeckMimeCloak
 
 - type: loadoutGroup
   id: PiratePassengerPortedUniform
@@ -804,17 +783,7 @@
   - PirateWardrobeClothingUniformSailorSuit
   - PirateWardrobeClothingUniformJumpsuitTailcoatSuit
   - PirateWardrobeClothingUniformMusicianSingerDress
-  - PirateWardrobeClothingUniformPinkPrincessDress
-  - PirateWardrobeClothingUniformGreenPrincessDress
-  - PirateWardrobeClothingUniformSkirtClayshaper
-  - PirateWardrobeClothingUniformSkirtDruid
-  - PirateWardrobeClothingUniformSkirtMoon
-  - PirateWardrobeClothingUniformSkirtTidal
   - PirateWardrobeClothingUniformJumpsuitSafariPants
-  - PirateWardrobeUniformJabroni
-  - PirateWardrobeUniformMaid
-  - PirateWardrobeClothingCostumeBunnySuit
-  - PirateWardrobeClothingUniformSwimsuitBlue
 
 - type: loadoutGroup
   id: PiratePassengerPortedOuter
@@ -831,11 +800,6 @@
   - PirateWardrobeClothingOuterCoatPufferSilver
   - PirateWardrobeClothingOuterCoatPufferPink
   - PirateWardrobeClothingOuterApronHD
-  - PirateWardrobeClothingOuterChapsBrown
-  - PirateWardrobeClothingOuterChapsWhite
-  - PirateWardrobeClothingOuterChapsBlack
-  - PirateWardrobeClothingOuterChapsFancy
-  - PirateWardrobeClothingOuterRainCape
   - PirateWardrobeClothingOuterWhitePoncho
   - PirateWardrobeClothingOuterQMPoncho
   - PirateWardrobeClothingOuterBlackPoncho
@@ -860,5 +824,3 @@
   - PirateWardrobeClothingShoesKneeHighBoots
   - PirateWardrobeClothingShoesLeatherBoots
   - PirateWardrobeClothingShoesFlipflopsBlack
-  - PirateWardrobeClothingShoesAngelSandals
-  - PirateWardrobeClothingShoesImpishShoes

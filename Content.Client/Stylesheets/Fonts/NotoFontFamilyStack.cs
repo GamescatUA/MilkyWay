@@ -23,7 +23,9 @@ public sealed class NotoFontFamilyStack(IResourceCache resCache, string variant 
     ///     0 is the font kind.
     ///     1 is the font kind with BoldItalic replaced with Bold when it occurs.
     /// </remarks>
-    private string _fontPrimary = $"/Fonts/NotoSans{variant}/NotoSans{variant}-{{0}}.ttf";
+    private string _fontPrimary = string.IsNullOrEmpty(variant)
+        ? "/Fonts/RobotoMono/RobotoMono-{0}.ttf"
+        : $"/Fonts/NotoSans{variant}/NotoSans{variant}-{{0}}.ttf";
 
     /// <summary>
     ///     The symbols font path, with string substitution markers.
@@ -46,7 +48,9 @@ public sealed class NotoFontFamilyStack(IResourceCache resCache, string variant 
         "/Fonts/NotoSans/NotoSansSC-Regular.ttf", // Pirate: fallback for the 电 currency symbol.
     ];
 
-    public HashSet<FontKind> AvailableKinds = [FontKind.Regular, FontKind.Bold, FontKind.Italic, FontKind.BoldItalic];
+    public HashSet<FontKind> AvailableKinds = string.IsNullOrEmpty(variant)
+        ? [FontKind.Regular, FontKind.Bold, FontKind.Italic]
+        : [FontKind.Regular, FontKind.Bold, FontKind.Italic, FontKind.BoldItalic];
 
     /// <summary>
     ///     This should return the paths of every font in this stack given the abstract members.

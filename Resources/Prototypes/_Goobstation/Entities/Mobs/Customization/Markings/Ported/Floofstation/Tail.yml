@@ -4,7 +4,7 @@
   id: BunnyTail
   bodyPart: Tail
   markingCategory: Tail
-  speciesRestriction: [Human, IPC]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   coloring:
     default:
       type:
@@ -22,7 +22,7 @@
   id: BunnyTailAlt
   bodyPart: Tail
   markingCategory: Tail
-  speciesRestriction: [Human, IPC]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   coloring:
     default:
       type:
@@ -1321,7 +1321,7 @@
   id: TailSuccubus
   bodyPart: Tail
   markingCategory: Tail
-  speciesRestriction: [Hydrakin, Reptilian]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/SimpleStation14/Mobs/Customization/tails32x32.rsi
     state: succubus

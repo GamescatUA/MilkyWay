@@ -46,23 +46,12 @@ namespace Content.Goobstation.Server.ServerCurrency
         public override void Initialize()
         {
             base.Initialize();
-            _currencyMan.BalanceChange += OnBalanceChange;
-            SubscribeLocalEvent<RoundEndTextAppendEvent>(OnRoundEndText);
-            SubscribeNetworkEvent<PlayerBalanceRequestEvent>(OnBalanceRequest);
-            Subs.CVar(_cfg, GoobCVars.GoobcoinsPerPlayer, value => _goobcoinsPerPlayer = value, true);
-            Subs.CVar(_cfg, GoobCVars.GoobcoinNonAntagMultiplier, value => _goobcoinsNonAntagMultiplier = value, true);
-            Subs.CVar(_cfg, GoobCVars.GoobcoinServerMultiplier, value => _goobcoinsServerMultiplier = value, true);
-            Subs.CVar(_cfg, GoobCVars.GoobcoinMinPlayers, value => _goobcoinsMinPlayers = value, true);
-            Subs.CVar(_cfg, GoobCVars.GoobcoinUseLowpopMultiplier, value => _goobcoinsUseLowPopMultiplier = value, true);
-            Subs.CVar(_cfg, GoobCVars.GoobcoinLowpopMultiplierStrength, value => _goobcoinsLowPopMultiplierStrength = value, true);
-            Subs.CVar(_cfg, GoobCVars.GoobcoinUseShortRoundPenalty, value => _goobcoinsUseShortRoundPenalty = value, true);
-            Subs.CVar(_cfg, GoobCVars.GoobcoinShortRoundPenaltyTargetMinutes, value => _goobcoinsShortRoundPenaltyTargetMinutes = value, true);
+            // MilkyWay: Goobcoins / ServerCurrency system disabled
         }
 
         public override void Shutdown()
         {
             base.Shutdown();
-            _currencyMan.BalanceChange -= OnBalanceChange;
         }
 
         private void OnRoundEndText(RoundEndTextAppendEvent ev)

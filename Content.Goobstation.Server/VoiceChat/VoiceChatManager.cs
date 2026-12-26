@@ -69,44 +69,21 @@ public sealed partial class VoiceChatManager
     {
         _sawmill = _logManager.GetSawmill("voice");
 
+        // MilkyWay: VoiceChat permanently disabled; keep net message registrations only so serialization stays clean.
         _net.RegisterNetMessage<MsgVoiceFrame>();
         _net.RegisterNetMessage<MsgVoiceLink>();
-        _net.RegisterNetMessage<MsgVoiceLinkRequest>(OnLinkRequest);
-        _net.RegisterNetMessage<MsgVoiceSettings>(OnSettings);
+        _net.RegisterNetMessage<MsgVoiceLinkRequest>();
+        _net.RegisterNetMessage<MsgVoiceSettings>();
         _net.RegisterNetMessage<MsgVoiceStatus>();
         _net.RegisterNetMessage<MsgVoiceAccess>();
         _net.RegisterNetMessage<MsgVoiceSpeakerInfo>();
         _net.RegisterNetMessage<MsgVoiceSelf>();
-        _net.RegisterNetMessage<MsgVoicePushToTalk>(message => PushToTalkReceived?.Invoke(message.MsgChannel.UserId, message.Pressed, message.Radio));
-        _net.RegisterNetMessage<MsgVoiceMicMute>(message => MicMuteReceived?.Invoke(message.MsgChannel.UserId, message.Muted));
-        _net.Disconnect += OnDisconnect;
-        _player.PlayerStatusChanged += OnPlayerStatusChanged;
-        _jobWhitelist.WhitelistChanged += OnWhitelistChanged;
-        _admins.OnPermsChanged += OnAdminPermsChanged;
-
-        LoadWebFiles();
-        _statusHost.AddHandler(HandleHttpRequestAsync);
-
-        _cfg.OnValueChanged(GoobCVars.VoiceChatWebSocketUrl, url => _webSocketUrl = url.Trim(), true);
-        _cfg.OnValueChanged(GoobCVars.VoiceChatTrustedProxies, _ => ApplyLimits());
-        _cfg.OnValueChanged(GoobCVars.VoiceChatMaxConnectionsPerIp, _ => ApplyLimits());
-        _cfg.OnValueChanged(GoobCVars.VoiceChatWebSocketBind, _ => RestartServer());
-        _cfg.OnValueChanged(PirateCVars.VoiceChatForAll, OnAccessCVarChanged);
-        _cfg.OnValueChanged(PirateCVars.VoiceChatAdmins, OnAccessCVarChanged);
-        _cfg.OnValueChanged(PirateCVars.VoiceChatWhitelisted, OnAccessCVarChanged);
-        _cfg.OnValueChanged(GoobCVars.VoiceChatEnabled, OnEnabledChanged, true);
+        _net.RegisterNetMessage<MsgVoicePushToTalk>();
+        _net.RegisterNetMessage<MsgVoiceMicMute>();
     }
 
     public void Shutdown()
     {
-        _cfg.UnsubValueChanged(GoobCVars.VoiceChatEnabled, OnEnabledChanged);
-        _cfg.UnsubValueChanged(PirateCVars.VoiceChatForAll, OnAccessCVarChanged);
-        _cfg.UnsubValueChanged(PirateCVars.VoiceChatAdmins, OnAccessCVarChanged);
-        _cfg.UnsubValueChanged(PirateCVars.VoiceChatWhitelisted, OnAccessCVarChanged);
-        _jobWhitelist.WhitelistChanged -= OnWhitelistChanged;
-        _admins.OnPermsChanged -= OnAdminPermsChanged;
-        _player.PlayerStatusChanged -= OnPlayerStatusChanged;
-        _net.Disconnect -= OnDisconnect;
         StopServer();
     }
 
@@ -130,11 +107,7 @@ public sealed partial class VoiceChatManager
 
     private bool HasVoicePermission(ICommonSession session)
     {
-        return _enabled &&
-               (_cfg.GetCVar(PirateCVars.VoiceChatForAll) ||
-                _cfg.GetCVar(PirateCVars.VoiceChatAdmins) && _admins.IsAdmin(session) ||
-                _cfg.GetCVar(PirateCVars.VoiceChatWhitelisted) &&
-                _jobWhitelist.HasLoadedWhitelist(session.UserId, VoiceWhitelistJob));
+        return false; // MilkyWay: VoiceChat permanently disabled
     }
 
     private void OnPlayerStatusChanged(object? sender, SessionStatusEventArgs args)

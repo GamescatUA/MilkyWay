@@ -60,7 +60,7 @@
 - type: species
   id: NeoSlimePerson
   name: subspecies-name-neoslimeperson
-  roundStart: true
+  roundStart: false # MilkyWay: disabled
   prototype: MobNeoSlimePerson
   sprites: MobNeoSlimePersonSprites
   defaultSkinTone: '#b8b8b8'

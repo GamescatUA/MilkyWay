@@ -47,29 +47,21 @@ public sealed partial class VoiceChatManager
     {
         _sawmill = _logManager.GetSawmill("voice");
 
-        _net.RegisterNetMessage<MsgVoiceFrame>(message => FrameReceived?.Invoke(message));
+        // MilkyWay: VoiceChat permanently disabled; register net messages as no-ops.
+        _net.RegisterNetMessage<MsgVoiceFrame>();
         _net.RegisterNetMessage<MsgVoiceLinkRequest>();
-        _net.RegisterNetMessage<MsgVoiceLink>(OnLink);
+        _net.RegisterNetMessage<MsgVoiceLink>();
         _net.RegisterNetMessage<MsgVoiceSettings>();
-        _net.RegisterNetMessage<MsgVoiceStatus>(OnStatus);
-        _net.RegisterNetMessage<MsgVoiceAccess>(OnAccess);
-        _net.RegisterNetMessage<MsgVoiceSpeakerInfo>(message => SpeakerInfoReceived?.Invoke(message));
-        _net.RegisterNetMessage<MsgVoiceSelf>(message => SelfReceived?.Invoke(message));
+        _net.RegisterNetMessage<MsgVoiceStatus>();
+        _net.RegisterNetMessage<MsgVoiceAccess>();
+        _net.RegisterNetMessage<MsgVoiceSpeakerInfo>();
+        _net.RegisterNetMessage<MsgVoiceSelf>();
         _net.RegisterNetMessage<MsgVoicePushToTalk>();
         _net.RegisterNetMessage<MsgVoiceMicMute>();
-
-        _net.Connected += OnConnected;
-        _cfg.OnValueChanged(GoobCVars.VoiceChatHearSelf, OnHearSelfChanged);
-        _cfg.OnValueChanged(GoobCVars.VoiceChatVolume, OnVolumeChanged);
-        _cfg.OnValueChanged(GoobCVars.VoiceChatRadioMuted, OnRadioMutedChanged);
     }
 
     public void Shutdown()
     {
-        _net.Connected -= OnConnected;
-        _cfg.UnsubValueChanged(GoobCVars.VoiceChatHearSelf, OnHearSelfChanged);
-        _cfg.UnsubValueChanged(GoobCVars.VoiceChatVolume, OnVolumeChanged);
-        _cfg.UnsubValueChanged(GoobCVars.VoiceChatRadioMuted, OnRadioMutedChanged);
     }
 
     public static HashSet<string> ParseMutedChannels(string value)

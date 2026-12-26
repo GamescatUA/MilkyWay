@@ -62,7 +62,7 @@
 - type: species
   id: NeoVox
   name: subspecies-name-neovox
-  roundStart: true
+  roundStart: false # MilkyWay: disabled
   prototype: MobNeoVox
   sprites: MobNeoVoxSprites
   defaultSkinTone: '#6c741d'

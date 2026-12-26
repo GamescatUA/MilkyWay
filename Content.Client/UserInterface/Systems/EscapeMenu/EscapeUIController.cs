@@ -208,10 +208,10 @@ public sealed class EscapeUIController : UIController, IOnStateEntered<GameplayS
         CommandBinds.Unregister<EscapeUIController>();
     }
 
-    private void OnVoiceChatEnabledChanged(bool enabled) // Goobstation - Voice chat
+    private void OnVoiceChatEnabledChanged(bool enabled) // MilkyWay: Voice chat removed
     {
         if (_escapeWindow != null)
-            _escapeWindow.VoiceChatButton.Visible = enabled;
+            _escapeWindow.VoiceChatButton.Visible = false;
     }
 
     private void EscapeButtonOnOnPressed(ButtonEventArgs obj)

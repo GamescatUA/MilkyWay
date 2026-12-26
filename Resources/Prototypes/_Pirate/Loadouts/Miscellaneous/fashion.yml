@@ -481,7 +481,6 @@
   - BlackBeretArtist
   # assorted
   - BlackSunVisor
-  - SimpleTiara
   # starcup #933: bows & ribbons
   - HairBowBlack
   - HairBowRed
@@ -490,9 +489,7 @@
   - HairRibbonLargeBlack
   - HairRibbonLargeRed
   # costume (Pirate: no musician job here, so passenger-accessible per starcup #983 intents)
-  - MagiciansTophat
   - WhiteHalfMask
-  - KitsuneMask
 
 - type: loadoutGroup
   id: PiratePassengerFashionNeck
@@ -500,13 +497,7 @@
   minLimit: 0
   loadouts:
   # chokers & collars (bell collar already exists as LoadoutNeckBellCollar)
-  - LoadoutNeckBellCollar
   - SpikedCollar
-  - BloodredChoker
-  - PinkChoker
-  - BlueChoker
-  - BlackChoker
-  - WhiteChoker
   # neckerchiefs
   - WhiteNeckerchief
   # starcup #933: neck ribbons & jewelry
@@ -519,13 +510,8 @@
   - PinkNeckerchief
   - BrownNeckerchief
   # cloaks & mantles (mantles already exist as LoadoutNeckOldMantle/LoadoutNeckUnathiMantle)
-  - LoadoutNeckOldMantle
-  - LoadoutNeckUnathiMantle
   - WhiteCloak
-  - BlackCloak
-  - GrayCloak
   - RedHoodCloak
-  - BlackFurCloak
 
 ## Starcup #933 (Den cosmetics port) items
 

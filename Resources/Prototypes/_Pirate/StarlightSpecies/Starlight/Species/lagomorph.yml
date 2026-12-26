@@ -129,7 +129,7 @@
 - type: species
   id: Lagomorph
   name: species-name-lagomorph
-  roundStart: true
+  roundStart: false # MilkyWay: disabled
   prototype: MobLagomorph
   sprites: MobLagomorphSprites
   markingLimits: MobLagomorphMarkingLimits
