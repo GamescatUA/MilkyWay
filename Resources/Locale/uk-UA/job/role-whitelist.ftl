@@ -1,1 +1,3 @@
-role-not-whitelisted = Ви повинні мати вайтліст для грі на цій ролі. Детальніше в нашому діскорді: https://discord.gg/CrAaSgnQZR
+# MilkyWay start
+role-not-whitelisted = Ви повинні мати вайтліст для гри на цій ролі. Детальніше у Discord-спільноті серверу «Чумацький Шлях».
+# MilkyWay end

@@ -159,7 +159,9 @@
   - LoadoutHandsGlovesEvening
   - LoadoutHandsGlovesEnviroglovesEvening
   - LoadoutHandsClothWrap
-  - ClothingHandsTacticalMaidGlovesLoadout
+  # MilkyWay start
+  # - ClothingHandsTacticalMaidGlovesLoadout
+  # MilkyWay end
   subgroups: # Pirate: player cosmetics expansion
   - PiratePassengerExpansionHands
 
@@ -259,7 +261,9 @@
   - LoadoutUniformJumpskirtQipao
   - LoadoutUniformJumpskirtQipaoSlim
   - LoadoutUniformJumpskirtDressRedSwept
-  - LoadoutUniformJumpskirtPencilSkirtGymBra
+  # MilkyWay start
+  # - LoadoutUniformJumpskirtPencilSkirtGymBra
+  # MilkyWay end
   - LoadoutUniformJumpskirtDressPuffy
   - LoadoutUniformJumpskirtSailor
   - LoadoutUniformJumpskirtDressSariGreen
@@ -292,7 +296,9 @@
   - LoadoutUniformJumpsuitSuitVictorianVest
   - LoadoutUniformJumpsuitWaiter
   - LoadoutUniformJumpsuitWaitstaffFormal
-  - LoadoutUniformJumpsuitYogaGymBra
+  # MilkyWay start
+  # - LoadoutUniformJumpsuitYogaGymBra
+  # MilkyWay end
   - LoadoutUniformJumpsuitBlackTurtleneck
   - LoadoutUniformJumpsuitBlackTurtleneckFlipped
   - LoadoutUniformJumpsuitSuitRolledSleeves
@@ -340,7 +346,9 @@
   loadouts:
   - AdminAssistantJumpsuit
   - AdminAssistantJumpskirt
-  - AdminAssistantHeadMaid
+  # MilkyWay start
+  # - AdminAssistantHeadMaid
+  # MilkyWay end
 
 - type: loadoutGroup
   id: AdminAssistantHeadset
@@ -429,7 +437,9 @@
   - WardrobeMNKTracksuitBlack
   - WardrobeMNKBlackShoulder
   - WardrobeMNKDressBlack
-  - WardrobeMNKGymBra
+  # MilkyWay start
+  # - WardrobeMNKGymBra
+  # MilkyWay end
   - WardrobeMNKUnderGarment
   - WardrobeMNKOfficeSkirt
   - ImperatorJumpsuit # Pirate
@@ -487,13 +497,19 @@
   - WardrobeCowboyWhite
   - WardrobeCowboyBrown
   - WardrobeHatBeret
-  - WardrobeBunnyEars
+  # MilkyWay start
+  # - WardrobeBunnyEars
+  # MilkyWay end
   - WardrobeBlackCatHat
   - WardrobeCakeHat
   - WardrobeHatFez
-  - WardrobeHatMagician
+  # MilkyWay start
+  # - WardrobeHatMagician
+  # MilkyWay end
   - WardrobeSolidHeadband
-  - WardrobeShrineMaidenWig
+  # MilkyWay start
+  # - WardrobeShrineMaidenWig
+  # MilkyWay end
   - WardrobeSantahat
   - WardrobeRichard
   - WardrobeFishCap
@@ -592,8 +608,10 @@
   name: loadout-group-generic-head
   minLimit: 0
   loadouts:
-  - ClothingHeadHatTacticalMaidHeadband
-  - ClothingHeadHatWitch1
+  # MilkyWay start
+  # - ClothingHeadHatTacticalMaidHeadband
+  # - ClothingHeadHatWitch1
+  # MilkyWay end
   - LoadoutHeadBowlerHat
   - LoadoutHeadGreyFlatcap
   - LoadoutHeadHatCorpsoftFlipped
@@ -638,11 +656,15 @@
   loadouts:
   - LoadoutNeckScarfStripedZebra
   - LoadoutNeckHeadphones
-  - LoadoutNeckBellCollar
-  - LoadoutNeckOldMantle
-  - LoadoutNeckUnathiMantle
+  # MilkyWay start
+  # - LoadoutNeckBellCollar
+  # - LoadoutNeckOldMantle
+  # - LoadoutNeckUnathiMantle
+  # MilkyWay end
   - LoadoutNeckDogtags
-  - LoadoutNeckFurMantle
+  # MilkyWay start
+  # - LoadoutNeckFurMantle
+  # MilkyWay end
   - LoadoutNeckTieWhite
   - LoadoutNeckTieShort
   - LoadoutNeckTieBow
@@ -709,7 +731,9 @@
   loadouts:
   - ClothingOuterCoatDetectiveLoadout
   - ClothingOuterCoatExpensive
-  - ClothingOuterSuitWitchRobes
+  # MilkyWay start
+  # - ClothingOuterSuitWitchRobes
+  # MilkyWay end
   - LoadoutOuterCoatBomberjacket
   - LoadoutOuterCoatHoodieBlack
   - LoadoutOuterCoatHoodieGrey
@@ -780,9 +804,7 @@
   id: ServiceWorkerHead
   name: loadout-group-service-worker-head
   minLimit: 0
-  loadouts:
-  - Bunnyears
-  - BunnyearsDark
+  loadouts: [] # MilkyWay
   subgroups:
   - BartenderHead
 

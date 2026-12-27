@@ -146,7 +146,7 @@
 - type: species
   id: Doll
   name: species-name-doll
-  roundStart: true
+  roundStart: false # MilkyWay: disabled
   prototype: MobDoll
   sprites: MobDollSprites
   markingLimits: MobDollMarkingLimits

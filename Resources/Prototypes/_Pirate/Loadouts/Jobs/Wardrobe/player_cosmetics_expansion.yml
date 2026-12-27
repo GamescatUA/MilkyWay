@@ -430,11 +430,13 @@
   name: loadout-group-pirate-expansion-head
   minLimit: 0
   loadouts:
-  - PirateWardrobeExpansionFlamingHalo
-  - PirateWardrobeExpansionBlackCatEars
-  - PirateWardrobeExpansionVoidWizardHood
-  - PirateWardrobeExpansionPyromancerHood
-  - PirateWardrobeExpansionCryomancerHood
+  # MilkyWay start
+  # - PirateWardrobeExpansionFlamingHalo
+  # - PirateWardrobeExpansionBlackCatEars
+  # - PirateWardrobeExpansionVoidWizardHood
+  # - PirateWardrobeExpansionPyromancerHood
+  # - PirateWardrobeExpansionCryomancerHood
+  # MilkyWay end
   - PirateWardrobeExpansionWreathChamomile
   - PirateWardrobeExpansionWreathCornflower
   - PirateWardrobeExpansionWreathGeranium
@@ -448,28 +450,38 @@
   - PirateWardrobeExpansionWreathWhiteRose
   - PirateWardrobeExpansionWreathYellowTulip
   - PirateWardrobeExpansionFlyAgaricHat
-  - PirateWardrobeExpansionCowHorns
-  - PirateWardrobeExpansionDemonHorns
+  # MilkyWay start
+  # - PirateWardrobeExpansionCowHorns
+  # - PirateWardrobeExpansionDemonHorns
+  # MilkyWay end
   - PirateWardrobeExpansionTechpriestHood
-  - PirateWardrobeExpansionWitchHunterHat
+  # MilkyWay start
+  # - PirateWardrobeExpansionWitchHunterHat
+  # MilkyWay end
 
 - type: loadoutGroup
   id: PiratePassengerExpansionNeck
   name: loadout-group-pirate-expansion-neck
   minLimit: 0
   loadouts:
-  - PirateWardrobeExpansionAngelPin
-  - PirateWardrobeExpansionDevilPin
+  # MilkyWay start
+  # - PirateWardrobeExpansionAngelPin
+  # - PirateWardrobeExpansionDevilPin
+  # MilkyWay end
   - PirateWardrobeExpansionHighEndHeadphones
   - PirateWardrobeExpansionPurpleCatHeadphones
   - PirateWardrobeExpansionBloodMantle
-  - PirateWardrobeExpansionBeerWings
-  - PirateWardrobeExpansionDemonWings
+  # MilkyWay start
+  # - PirateWardrobeExpansionBeerWings
+  # - PirateWardrobeExpansionDemonWings
+  # MilkyWay end
   - PirateWardrobeExpansionArcticFoxCape
   - PirateWardrobeExpansionHolocarpCloak
   - PirateWardrobeExpansionFireCloak
   - PirateWardrobeExpansionWhiteholeCloak
-  - PirateWardrobeExpansionAngelWings
+  # MilkyWay start
+  # - PirateWardrobeExpansionAngelWings
+  # MilkyWay end
   - PirateWardrobeExpansionTsdMantle
 
 - type: loadoutGroup
@@ -481,7 +493,9 @@
   - PirateWardrobeExpansionCatPawsBrown
   - PirateWardrobeExpansionCatPawsBlack
   - PirateWardrobeExpansionCatPawsBlackWhite
-  - PirateWardrobeExpansionElegantMaidGloves
+  # MilkyWay start
+  # - PirateWardrobeExpansionElegantMaidGloves
+  # MilkyWay end
   - PirateWardrobeExpansionRedRegaliaGloves
   - PirateWardrobeExpansionLongBlackGloves
   - PirateWardrobeExpansionLongWhiteGloves
@@ -521,7 +535,9 @@
   - PirateWardrobeExpansionBlueGalaxySuit
   - PirateWardrobeExpansionRedGalaxySuit
   - PirateWardrobeExpansionFloweredBlackDress
-  - PirateWardrobeExpansionFlowerPrincessDress
+  # MilkyWay start
+  # - PirateWardrobeExpansionFlowerPrincessDress
+  # MilkyWay end
   - PirateWardrobeExpansionFlyAgaricDress
   - PirateWardrobeExpansionGentleYellowDress
   - PirateWardrobeExpansionSpiderDress
@@ -540,12 +556,18 @@
   name: loadout-group-pirate-expansion-outer
   minLimit: 0
   loadouts:
-  - PirateWardrobeExpansionVoidWizardRobes
-  - PirateWardrobeExpansionPyromancerRobes
-  - PirateWardrobeExpansionCryomancerRobes
+  # MilkyWay start
+  # - PirateWardrobeExpansionVoidWizardRobes
+  # - PirateWardrobeExpansionPyromancerRobes
+  # - PirateWardrobeExpansionCryomancerRobes
+  # MilkyWay end
   - PirateWardrobeExpansionTechpriestRobes
-  - PirateWardrobeExpansionWitchHunterRobes
+  # MilkyWay start
+  # - PirateWardrobeExpansionWitchHunterRobes
+  # MilkyWay end
   - PirateWardrobeExpansionBrimstoneRobes
-  - PirateWardrobeExpansionRatvarRobes
+  # MilkyWay start
+  # - PirateWardrobeExpansionRatvarRobes
+  # MilkyWay end
   - PirateWardrobeExpansionRoughSweater
   - PirateWardrobeExpansionSoftSweater

@@ -4,7 +4,7 @@
   id: WingsRoboticRGB
   bodyPart: Wings
   markingCategory: Wings
-  speciesRestriction: [IPC]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   shader: unshaded
   coloring:
     default:

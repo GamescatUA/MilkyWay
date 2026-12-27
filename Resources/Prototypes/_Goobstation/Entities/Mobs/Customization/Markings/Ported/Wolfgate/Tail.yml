@@ -77,7 +77,7 @@
   id: SynthWingsDragon
   bodyPart: Tail
   markingCategory: Tail
-  speciesRestriction: [Synth]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   layering:
     dragon_BEHIND: TailBehind
   colorLinks:
@@ -92,7 +92,7 @@
   id: SynthWingsDragonLight
   bodyPart: Tail
   markingCategory: Tail
-  speciesRestriction: [Synth]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   layering:
     dragon_light_BEHIND: TailBehind
   colorLinks:
@@ -1096,7 +1096,7 @@
   id: WFMeridianWingsAngel
   bodyPart: Tail
   markingCategory: Tail
-  speciesRestriction: [Harpy]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   coloring:
     default:
       type:
@@ -1116,7 +1116,7 @@
   id: WFMeridianWingsDragon
   bodyPart: Tail
   markingCategory: Tail
-  speciesRestriction: [Hydrakin]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   layering:
     dragon_BEHIND: TailBehind
   colorLinks:
@@ -1131,7 +1131,7 @@
   id: WFMeridianWingsHalfSpiderlegsThick
   bodyPart: Tail
   markingCategory: Tail
-  speciesRestriction: [Arachnid]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   coloring:
     default:
       type:
@@ -1157,7 +1157,7 @@
   id: WFMeridianWingsHarpyFluffyDualTone
   bodyPart: Tail
   markingCategory: Tail
-  speciesRestriction: [Harpy]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   coloring:
     layers:
       harpy_fluffy_dual_tone_secondary:
@@ -1186,7 +1186,7 @@
   id: WFMeridianWingsMantaRay
   bodyPart: Tail
   markingCategory: Tail
-  speciesRestriction: [Feroxi]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   coloring:
     layers:
       manta_ray_secondary:
@@ -1215,7 +1215,7 @@
   id: WFMeridianWingsMantisAltTop
   bodyPart: Tail
   markingCategory: Tail
-  speciesRestriction: [Chitinid]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   coloring:
     layers:
       mantis_alt_top_secondary:
@@ -1244,7 +1244,7 @@
   id: WFMeridianWingsMothBluespace
   bodyPart: Tail
   markingCategory: Tail
-  speciesRestriction: [Moth]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   coloring:
     default:
       type:
@@ -1264,7 +1264,7 @@
   id: WFMeridianWingsMothCitheronia
   bodyPart: Tail
   markingCategory: Tail
-  speciesRestriction: [Moth]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   coloring:
     default:
       type:
@@ -1296,7 +1296,7 @@
   id: WFMeridianWingsMothClockwork
   bodyPart: Tail
   markingCategory: Tail
-  speciesRestriction: [Moth]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   coloring:
     default:
       type:
@@ -1316,7 +1316,7 @@
   id: WFMeridianWingsMothLightbearer
   bodyPart: Tail
   markingCategory: Tail
-  speciesRestriction: [Moth]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   coloring:
     default:
       type:
@@ -1336,7 +1336,7 @@
   id: WFMeridianWingsMothStrawberry
   bodyPart: Tail
   markingCategory: Tail
-  speciesRestriction: [Moth]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   coloring:
     default:
       type:
@@ -1356,7 +1356,7 @@
   id: WFMeridianWingsRobotic
   bodyPart: Tail
   markingCategory: Tail
-  speciesRestriction: [Hydrakin, IPC, Synth]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   coloring:
     default:
       type:
@@ -1376,7 +1376,7 @@
   id: WFMeridianWingsSpiderlegsMechanical
   bodyPart: Tail
   markingCategory: Tail
-  speciesRestriction: [Arachnid, IPC]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   coloring:
     default:
       type:
@@ -1408,7 +1408,7 @@
   id: WFMeridianWingsSpiderlegsSegmented
   bodyPart: Tail
   markingCategory: Tail
-  speciesRestriction: [Arachnid]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   coloring:
     default:
       type:
@@ -1440,7 +1440,7 @@
   id: WFMeridianWingsSpiderlegsStriped
   bodyPart: Tail
   markingCategory: Tail
-  speciesRestriction: [Arachnid]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   coloring:
     default:
       type:
@@ -1466,7 +1466,7 @@
   id: WFMeridianWingsTarantula
   bodyPart: Tail
   markingCategory: Tail
-  speciesRestriction: [Arachnid]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   coloring:
     default:
       type:
@@ -1492,7 +1492,7 @@
   id: WFMeridianWingsTriWings
   bodyPart: Tail
   markingCategory: Tail
-  speciesRestriction: [Chitinid, Moth]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   coloring:
     layers:
       tri_wings_secondary:

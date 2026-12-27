@@ -76,4 +76,6 @@ inspect_windows = true
 rp_notes = true
 
 [voice]
-enabled = true
+# MilkyWay start
+enabled = false
+# MilkyWay end

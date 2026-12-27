@@ -47,6 +47,9 @@ namespace Content.Goobstation.Server.ServerCurrency.UI
 
         private async void BuyToken(ProtoId<TokenListingPrototype> tokenId, ICommonSession playerName)
         {
+            // MilkyWay start: Goobcoins token shop disabled
+            return;
+            // MilkyWay end
             var balance = _currencyMan.GetBalance(Player.UserId);
 
             if (!_protoMan.TryIndex<TokenListingPrototype>(tokenId, out var token))

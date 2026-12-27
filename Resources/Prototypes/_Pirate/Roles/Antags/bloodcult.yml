@@ -17,7 +17,7 @@
   id: BloodCultist
   name: roles-antag-cult-name
   antagonist: true
-  setPreference: true
+  setPreference: false # MilkyWay: disabled
   objective: roles-antag-cult-objective
   guides: [ BloodCult ]
   requirements:

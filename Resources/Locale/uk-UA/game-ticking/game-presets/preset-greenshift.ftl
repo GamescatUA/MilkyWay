@@ -1,2 +1,4 @@
-greenshift-title = РП Слоп
-greenshift-description = Режим, в якому нічого не відбувається. Хіба що евак через півгодини, ЗНОВУ
+# MilkyWay start
+greenshift-title = Гріншифт
+greenshift-description = Спокійна зміна без антагоністів для рольової гри, досліджень та будівництва.
+# MilkyWay end

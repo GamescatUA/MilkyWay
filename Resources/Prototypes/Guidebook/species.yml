@@ -5,45 +5,64 @@
   name: guide-entry-species
   text: "/ServerInfo/Guidebook/Mobs/Species.xml"
   children:
-    - Sawians # Pirate
+    # MilkyWay: active roundStart species only
     - Arachnid
+    # MilkyWay start
+    - Avali
+    - Chitinid
+    # MilkyWay end
     - Diona
     - Dwarf
-    - Human
-    - Moth
-    - Reptilian
-    - SlimePerson
-     # Pirate start
-    - Avali
-     # Pirate end
-     # Goobstation
+    # MilkyWay start
     - Felinid
-    - Gingerbread
+    - Feroxi
     - Harpy
+    # MilkyWay end
+    - Human
+    # MilkyWay start
+    - Hydrakin
+    - IPC
+    # MilkyWay end
+    - Moth
+    # MilkyWay start
+    - Oni
+    - Plasmaman
+    # MilkyWay end
+    - Reptilian
+    # MilkyWay start
+    - Resomi
+    - Rodentia
+    # MilkyWay end
+    - SlimePerson
+    # MilkyWay start
+    - Tajaran
+    # MilkyWay end
     - Vox
     - Vulpkanin
-    - Rodentia
-    - Yowie
-    - IPC
-    - Resomi
-    - Oni
-    - Tajaran
-    - Chitinid
-    - Plasmaman
-    - Feroxi
-    - Shadowkin
-    - Hydrakin # Monolith/Obelisk
-    - Thaven # MACRO
-    - Synth # Goob - Afterlight
+    # MilkyWay start
+    # - Rodentia
+    # - Yowie
+    # - IPC
+    # - Resomi
+    # - Oni
+    # - Tajaran
+    # - Chitinid
+    # - Plasmaman
+    # - Feroxi
+    # - Shadowkin
+    # - Hydrakin # Monolith/Obelisk
+    # - Thaven # MACRO
+    # - Synth # Goob - Afterlight
     # Pirate: additional lobby species from Starlight.
-    - Elf
-    - Cyclorite
-    - Lagomorph
-    - Doll
-    - Felionoid
-    - Neocyte
-    - Xelthia # Pirate: Omu species port.
-    - Ovinia # Pirate: Omu species port.
+    # - Elf
+    # - Cyclorite
+    # - Lagomorph
+    # - Doll
+    # - Felionoid
+    # - Neocyte
+    # - Xelthia # Pirate: Omu species port.
+    # - Ovinia # Pirate: Omu species port.
+    # MilkyWay end
 
 - type: guideEntry
   id: Arachnid
