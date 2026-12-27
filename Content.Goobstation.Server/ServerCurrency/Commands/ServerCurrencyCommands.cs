@@ -10,6 +10,8 @@ using Robust.Shared.Console;
 
 namespace Content.Goobstation.Server.ServerCurrency.Commands
 {
+// MilkyWay start: Goobcoins / ServerCurrency disabled
+#if false
     [AnyCommand]
     public sealed partial class BalanceServerCurrencyCommand : IConsoleCommand
     {
@@ -286,4 +288,6 @@ namespace Content.Goobstation.Server.ServerCurrency.Commands
             };
         }
     }
+#endif
+// MilkyWay end
 }

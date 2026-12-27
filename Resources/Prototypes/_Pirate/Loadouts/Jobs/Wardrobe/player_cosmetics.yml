@@ -736,23 +736,33 @@
   - PirateWardrobeClothingHeadHatBeretHD
   - PirateWardrobeClothingHeadHatCaptainTricorne
   - PirateWardrobeClothingHeadHatBellhopHD
-  - PirateWardrobeClothingHeadDevilHorns
+  # MilkyWay start
+  # - PirateWardrobeClothingHeadDevilHorns
+  # MilkyWay end
   - PirateWardrobeClothingHeadDeerstalker
   - PirateWardrobeClothingHeadSailorCap
   - PirateWardrobeClothingHeadHatCMOClip
   - PirateWardrobeClothingHeadHatMusicianShako
-  - PirateWardrobeClothingHeadHatCuteTiara
-  - PirateWardrobeClothingHeadHatSimpleTiara
+  # MilkyWay start
+  # - PirateWardrobeClothingHeadHatCuteTiara
+  # - PirateWardrobeClothingHeadHatSimpleTiara
+  # MilkyWay end
   - PirateWardrobeClothingHeadHatCircusClown
-  - PirateWardrobeClothingHeadHatPilgrim
+  # MilkyWay start
+  # - PirateWardrobeClothingHeadHatPilgrim
+  # MilkyWay end
   - PirateWardrobeClothingHeadHatWideBrimmed
-  - PirateWardrobeClothingHeadHatCardinal
-  - PirateWardrobeClothingHeadHatWitchhunter
-  - PirateWardrobeClothingHeadHatBishopMitre
+  # MilkyWay start
+  # - PirateWardrobeClothingHeadHatCardinal
+  # - PirateWardrobeClothingHeadHatWitchhunter
+  # - PirateWardrobeClothingHeadHatBishopMitre
+  # MilkyWay end
   - PirateWardrobeClothingHeadHatKippah
   - PirateWardrobeClothingHeadHatMcCrown
   - PirateWardrobeClothingHeadHatPilot
-  - PirateWardrobeClothingHeadHatPirates
+  # MilkyWay start
+  # - PirateWardrobeClothingHeadHatPirates
+  # MilkyWay end
 
 - type: loadoutGroup
   id: PiratePassengerPortedNeck
@@ -760,29 +770,41 @@
   minLimit: 0
   loadouts:
   - PirateWardrobeClothingNeckCloakHd
-  - PirateWardrobeClothingNeckCloakMagicianCape
+  # MilkyWay start
+  # - PirateWardrobeClothingNeckCloakMagicianCape
+  # MilkyWay end
   - PirateWardrobeClothingNeckCloakCaptainAdmiral
-  - PirateWardrobeClothingNeckAngelWings
-  - PirateWardrobeClothingNeckDevilWings
+  # MilkyWay start
+  # - PirateWardrobeClothingNeckAngelWings
+  # - PirateWardrobeClothingNeckDevilWings
+  # MilkyWay end
   - PirateWardrobeClothingNeckSailorAscot
-  - PirateWardrobeClothingNeckImpishAccessories
-  - PirateWardrobeClothingNeckFeatherBoa
+  # MilkyWay start
+  # - PirateWardrobeClothingNeckImpishAccessories
+  # - PirateWardrobeClothingNeckFeatherBoa
+  # MilkyWay end
   - PirateWardrobeClothingNeckScarfStripedLimeGreen
   - PirateWardrobeClothingNeckScarfWrappedBlack
   - PirateWardrobeClothingNeckScarfWrappedWhite
   - PirateWardrobeClothingNeckScarfAscot
   - PirateWardrobeClothingNeckMantleHD
-  - PirateWardrobeClothingNeckMantleLily
-  - PirateWardrobeClothingNeckCloakMystagogue
-  - PirateWardrobeClothingNeckCloakBoat
+  # MilkyWay start
+  # - PirateWardrobeClothingNeckMantleLily
+  # - PirateWardrobeClothingNeckCloakMystagogue
+  # - PirateWardrobeClothingNeckCloakBoat
+  # MilkyWay end
   - PirateWardrobeClothingNeckSalvager
-  - PirateWardrobeClothingNeckCloakWitchCloak
-  - PirateWardrobeClothingNeckHosRobe
+  # MilkyWay start
+  # - PirateWardrobeClothingNeckCloakWitchCloak
+  # - PirateWardrobeClothingNeckHosRobe
+  # MilkyWay end
   - PirateWardrobeClothingNeckCMOOverShoulder
   - PirateWardrobeClothingNeckCMOShawl
-  - PirateWardrobeClothingNeckCentcommCloakBoat
-  - PirateWardrobeClothingNeckHeadOfSecurityCloakBoat
-  - PirateWardrobeClothingNeckMimeCloak
+  # MilkyWay start
+  # - PirateWardrobeClothingNeckCentcommCloakBoat
+  # - PirateWardrobeClothingNeckHeadOfSecurityCloakBoat
+  # - PirateWardrobeClothingNeckMimeCloak
+  # MilkyWay end
 
 - type: loadoutGroup
   id: PiratePassengerPortedUniform
@@ -804,17 +826,21 @@
   - PirateWardrobeClothingUniformSailorSuit
   - PirateWardrobeClothingUniformJumpsuitTailcoatSuit
   - PirateWardrobeClothingUniformMusicianSingerDress
-  - PirateWardrobeClothingUniformPinkPrincessDress
-  - PirateWardrobeClothingUniformGreenPrincessDress
-  - PirateWardrobeClothingUniformSkirtClayshaper
-  - PirateWardrobeClothingUniformSkirtDruid
-  - PirateWardrobeClothingUniformSkirtMoon
-  - PirateWardrobeClothingUniformSkirtTidal
+  # MilkyWay start
+  # - PirateWardrobeClothingUniformPinkPrincessDress
+  # - PirateWardrobeClothingUniformGreenPrincessDress
+  # - PirateWardrobeClothingUniformSkirtClayshaper
+  # - PirateWardrobeClothingUniformSkirtDruid
+  # - PirateWardrobeClothingUniformSkirtMoon
+  # - PirateWardrobeClothingUniformSkirtTidal
+  # MilkyWay end
   - PirateWardrobeClothingUniformJumpsuitSafariPants
-  - PirateWardrobeUniformJabroni
-  - PirateWardrobeUniformMaid
-  - PirateWardrobeClothingCostumeBunnySuit
-  - PirateWardrobeClothingUniformSwimsuitBlue
+  # MilkyWay start
+  # - PirateWardrobeUniformJabroni
+  # - PirateWardrobeUniformMaid
+  # - PirateWardrobeClothingCostumeBunnySuit
+  # - PirateWardrobeClothingUniformSwimsuitBlue
+  # MilkyWay end
 
 - type: loadoutGroup
   id: PiratePassengerPortedOuter
@@ -831,11 +857,13 @@
   - PirateWardrobeClothingOuterCoatPufferSilver
   - PirateWardrobeClothingOuterCoatPufferPink
   - PirateWardrobeClothingOuterApronHD
-  - PirateWardrobeClothingOuterChapsBrown
-  - PirateWardrobeClothingOuterChapsWhite
-  - PirateWardrobeClothingOuterChapsBlack
-  - PirateWardrobeClothingOuterChapsFancy
-  - PirateWardrobeClothingOuterRainCape
+  # MilkyWay start
+  # - PirateWardrobeClothingOuterChapsBrown
+  # - PirateWardrobeClothingOuterChapsWhite
+  # - PirateWardrobeClothingOuterChapsBlack
+  # - PirateWardrobeClothingOuterChapsFancy
+  # - PirateWardrobeClothingOuterRainCape
+  # MilkyWay end
   - PirateWardrobeClothingOuterWhitePoncho
   - PirateWardrobeClothingOuterQMPoncho
   - PirateWardrobeClothingOuterBlackPoncho
@@ -860,5 +888,7 @@
   - PirateWardrobeClothingShoesKneeHighBoots
   - PirateWardrobeClothingShoesLeatherBoots
   - PirateWardrobeClothingShoesFlipflopsBlack
-  - PirateWardrobeClothingShoesAngelSandals
-  - PirateWardrobeClothingShoesImpishShoes
+  # MilkyWay start
+  # - PirateWardrobeClothingShoesAngelSandals
+  # - PirateWardrobeClothingShoesImpishShoes
+  # MilkyWay end

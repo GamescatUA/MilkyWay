@@ -7,6 +7,8 @@ using Robust.Shared.Console;
 
 namespace Content.Goobstation.Server.ServerCurrency.Commands
 {
+// MilkyWay start: Goobcoins / ServerCurrency disabled
+#if false
     [AnyCommand]
     public sealed class CurrencyUiCommand : IConsoleCommand
     {
@@ -30,4 +32,6 @@ namespace Content.Goobstation.Server.ServerCurrency.Commands
             eui.OpenEui(ui, player);
         }
     }
+#endif
+// MilkyWay end
 }

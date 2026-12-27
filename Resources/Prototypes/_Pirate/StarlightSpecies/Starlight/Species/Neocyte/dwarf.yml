@@ -60,7 +60,7 @@
 - type: species
   id: NeoDwarf
   name: subspecies-name-neodwarf
-  roundStart: true
+  roundStart: false # MilkyWay: disabled
   prototype: MobNeoDwarf
   sprites: MobNeoDwarfSprites
   markingLimits: MobNeoDwarfMarkingLimits

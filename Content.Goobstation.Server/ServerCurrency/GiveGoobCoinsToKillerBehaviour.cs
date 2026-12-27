@@ -15,6 +15,9 @@ public sealed partial class GiveGoobcoinsToKillerBehaviour : IThresholdBehavior
 
     public void Execute(EntityUid owner, DestructibleSystem system, EntityUid? cause = null)
     {
+        // MilkyWay start: Goobcoins / ServerCurrency disabled
+        return;
+        // MilkyWay end
         if (cause is not {} killer || killer == owner)
             return;
 

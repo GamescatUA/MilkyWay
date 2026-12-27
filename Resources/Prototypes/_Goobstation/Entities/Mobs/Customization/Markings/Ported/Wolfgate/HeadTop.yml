@@ -708,7 +708,7 @@
   id: WFMeridianHeadDoubleHalo
   bodyPart: HeadTop
   markingCategory: HeadTop
-  speciesRestriction: [Dwarf, Felinid, Human, IPC, Oni]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   layering:
     double_halo_BEHIND: TailBehind
   colorLinks:
@@ -723,7 +723,7 @@
   id: WFMeridianHeadHalo
   bodyPart: HeadTop
   markingCategory: HeadTop
-  speciesRestriction: [Dwarf, Felinid, Human, IPC, Oni]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   layering:
     halo_BEHIND: TailBehind
   colorLinks:
@@ -738,7 +738,7 @@
   id: WFMeridianHornsAntlers
   bodyPart: HeadTop
   markingCategory: HeadTop
-  speciesRestriction: [Hydrakin, Reptilian]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   coloring:
     default:
       type:
@@ -758,7 +758,7 @@
   id: WFMeridianHornsAntlersPalmated
   bodyPart: HeadTop
   markingCategory: HeadTop
-  speciesRestriction: [Hydrakin, Reptilian]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   coloring:
     default:
       type:
@@ -772,7 +772,7 @@
   id: WFMeridianHornsBroadCurls
   bodyPart: HeadTop
   markingCategory: HeadTop
-  speciesRestriction: [Hydrakin, Oni, Reptilian]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   coloring:
     default:
       type:
@@ -792,7 +792,7 @@
   id: WFMeridianHornsBroken
   bodyPart: HeadTop
   markingCategory: HeadTop
-  speciesRestriction: [Hydrakin, Oni, Reptilian]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   coloring:
     default:
       type:
@@ -806,7 +806,7 @@
   id: WFMeridianHornsBrokenLeft
   bodyPart: HeadTop
   markingCategory: HeadTop
-  speciesRestriction: [Hydrakin, Oni, Reptilian]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   coloring:
     default:
       type:
@@ -820,7 +820,7 @@
   id: WFMeridianHornsBrokenRight
   bodyPart: HeadTop
   markingCategory: HeadTop
-  speciesRestriction: [Hydrakin, Oni, Reptilian]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   coloring:
     default:
       type:
@@ -834,7 +834,7 @@
   id: WFMeridianHornsCrippledBull
   bodyPart: HeadTop
   markingCategory: HeadTop
-  speciesRestriction: [Hydrakin, Oni, Reptilian]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   coloring:
     default:
       type:
@@ -854,7 +854,7 @@
   id: WFMeridianHornsCurly
   bodyPart: HeadTop
   markingCategory: HeadTop
-  speciesRestriction: [Hydrakin, Oni, Reptilian]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   coloring:
     default:
       type:
@@ -868,7 +868,7 @@
   id: WFMeridianHornsDragon
   bodyPart: HeadTop
   markingCategory: HeadTop
-  speciesRestriction: [Hydrakin, Oni, Reptilian]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   coloring:
     default:
       type:
@@ -882,7 +882,7 @@
   id: WFMeridianHornsDrake
   bodyPart: HeadTop
   markingCategory: HeadTop
-  speciesRestriction: [Hydrakin, Reptilian]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   coloring:
     default:
       type:
@@ -896,7 +896,7 @@
   id: WFMeridianHornsHighRiseHorns
   bodyPart: HeadTop
   markingCategory: HeadTop
-  speciesRestriction: [Hydrakin, Oni, Reptilian]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   coloring:
     default:
       type:
@@ -916,7 +916,7 @@
   id: WFMeridianHornsHopefulHorns
   bodyPart: HeadTop
   markingCategory: HeadTop
-  speciesRestriction: [Hydrakin, Oni, Reptilian]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   coloring:
     default:
       type:
@@ -936,7 +936,7 @@
   id: WFMeridianHornsImpala
   bodyPart: HeadTop
   markingCategory: HeadTop
-  speciesRestriction: [Hydrakin, Reptilian]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   coloring:
     default:
       type:
@@ -956,7 +956,7 @@
   id: WFMeridianHornsImpalaBig
   bodyPart: HeadTop
   markingCategory: HeadTop
-  speciesRestriction: [Hydrakin, Reptilian]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   coloring:
     default:
       type:
@@ -976,7 +976,7 @@
   id: WFMeridianHornsKnight
   bodyPart: HeadTop
   markingCategory: HeadTop
-  speciesRestriction: [Hydrakin, Oni, Reptilian]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   coloring:
     default:
       type:
@@ -990,7 +990,7 @@
   id: WFMeridianHornsLifted
   bodyPart: HeadTop
   markingCategory: HeadTop
-  speciesRestriction: [Hydrakin, Oni, Reptilian]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   coloring:
     default:
       type:
@@ -1004,7 +1004,7 @@
   id: WFMeridianHornsOni
   bodyPart: HeadTop
   markingCategory: HeadTop
-  speciesRestriction: [Oni]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   coloring:
     default:
       type:
@@ -1024,7 +1024,7 @@
   id: WFMeridianHornsOniLarge
   bodyPart: HeadTop
   markingCategory: HeadTop
-  speciesRestriction: [Oni]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   coloring:
     default:
       type:
@@ -1044,7 +1044,7 @@
   id: WFMeridianHornsPaintedPoints
   bodyPart: HeadTop
   markingCategory: HeadTop
-  speciesRestriction: [Hydrakin, Oni, Reptilian]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   coloring:
     default:
       type:
@@ -1064,7 +1064,7 @@
   id: WFMeridianHornsSideSweptBack
   bodyPart: HeadTop
   markingCategory: HeadTop
-  speciesRestriction: [Hydrakin, Oni, Reptilian]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   coloring:
     default:
       type:
@@ -1078,7 +1078,7 @@
   id: WFMeridianHornsTicketRack
   bodyPart: HeadTop
   markingCategory: HeadTop
-  speciesRestriction: [Hydrakin, Reptilian]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   coloring:
     default:
       type:
@@ -1098,7 +1098,7 @@
   id: WFMeridianHornsUni
   bodyPart: HeadTop
   markingCategory: HeadTop
-  speciesRestriction: [Hydrakin, Oni, Reptilian]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   coloring:
     default:
       type:
@@ -1118,7 +1118,7 @@
   id: WFMeridianHornsUpwards
   bodyPart: HeadTop
   markingCategory: HeadTop
-  speciesRestriction: [Hydrakin, Oni, Reptilian]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   coloring:
     default:
       type:
@@ -1132,7 +1132,7 @@
   id: WFMeridianHornsWhosHorns
   bodyPart: HeadTop
   markingCategory: HeadTop
-  speciesRestriction: [Hydrakin, Oni, Reptilian]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   coloring:
     default:
       type:

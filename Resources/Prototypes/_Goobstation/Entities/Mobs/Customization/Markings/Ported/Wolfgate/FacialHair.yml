@@ -11,6 +11,7 @@
 
 - type: marking
   id: WFMeridianFacialHairChinHorns
+  speciesRestriction: [Doll] # MilkyWay: disabled
   bodyPart: FacialHair
   markingCategory: FacialHair
   sprites:
@@ -27,6 +28,7 @@
 
 - type: marking
   id: WFMeridianFacialHairHornadorns
+  speciesRestriction: [Doll] # MilkyWay: disabled
   bodyPart: FacialHair
   markingCategory: FacialHair
   sprites:

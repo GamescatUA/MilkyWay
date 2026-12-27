@@ -126,7 +126,7 @@
 - type: species
   id: NeoVulpkanin
   name: subspecies-name-neovulpkanin
-  roundStart: true
+  roundStart: false # MilkyWay: disabled
   prototype: MobNeoVulpkanin
   sprites: MobNeoVulpkaninSprites
   defaultSkinTone: '#ffda93'

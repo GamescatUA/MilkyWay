@@ -3,7 +3,7 @@
   name: roles-antag-hitman-name
   objective: roles-antag-hitman-objective
   antagonist: true
-  setPreference: true
+  setPreference: false # MilkyWay: disabled
   requirements:
   - !type:OverallPlaytimeRequirement
     time: 24h

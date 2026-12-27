@@ -90,7 +90,9 @@ namespace Content.Client.Lobby
             _gameTicker.LobbyStatusUpdated += LobbyStatusUpdated;
             _gameTicker.LobbyLateJoinStatusUpdated += LobbyLateJoinStatusUpdated;
 
-            _serverCur.ClientBalanceChange += UpdatePlayerBalance; // Goobstation - Goob Coin
+            // MilkyWay start: Goobcoins / ServerCurrency disabled
+            // _serverCur.ClientBalanceChange += UpdatePlayerBalance; // Goobstation - Goob Coin
+            // MilkyWay end
 
             OnLobbyGuiReady?.Invoke(Lobby!); // Pirate
         }
@@ -103,7 +105,9 @@ namespace Content.Client.Lobby
             _gameTicker.LobbyStatusUpdated -= LobbyStatusUpdated;
             _gameTicker.LobbyLateJoinStatusUpdated -= LobbyLateJoinStatusUpdated;
             _contentAudioSystem.LobbySoundtrackChanged -= UpdateLobbySoundtrackInfo;
-            _serverCur.ClientBalanceChange -= UpdatePlayerBalance; // Goobstation - Goob Coin
+            // MilkyWay start: Goobcoins / ServerCurrency disabled
+            // _serverCur.ClientBalanceChange -= UpdatePlayerBalance; // Goobstation - Goob Coin
+            // MilkyWay end
 
             _voteManager.ClearPopupContainer();
 
@@ -222,7 +226,9 @@ namespace Content.Client.Lobby
 
             Lobby!.UpdateReadyArt(); // Goob
             // Goob
-            UpdatePlayerBalance(); // Goobstation - Goob Coin
+            // MilkyWay start: Goobcoins / ServerCurrency disabled
+            // UpdatePlayerBalance(); // Goobstation - Goob Coin
+            // MilkyWay end
 
             var minutesToday = _playtimeTracking.PlaytimeMinutesToday;
             if (minutesToday > 60)
@@ -316,7 +322,10 @@ namespace Content.Client.Lobby
 
         private void UpdatePlayerBalance() // Goobstation - Goob Coin
         {
-            Lobby!.Balance.Text = _serverCur.Stringify(_serverCur.GetBalance());
+            // MilkyWay start: Goobcoins / ServerCurrency disabled
+            if (Lobby != null)
+                Lobby.Balance.Visible = false;
+            // MilkyWay end
         }
     }
 }

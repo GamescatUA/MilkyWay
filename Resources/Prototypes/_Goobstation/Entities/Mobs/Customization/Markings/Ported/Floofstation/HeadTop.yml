@@ -4,7 +4,7 @@
   id: BullishHorns
   bodyPart: HeadTop
   markingCategory: HeadTop
-  speciesRestriction: [Human, IPC, Oni]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   coloring:
     default:
       type:
@@ -20,7 +20,7 @@
   id: BunnyEars
   bodyPart: HeadTop
   markingCategory: HeadTop
-  speciesRestriction: [Human, IPC]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   coloring:
     default:
       type:
@@ -43,7 +43,7 @@
   id: BunnyEarsAlt
   bodyPart: HeadTop
   markingCategory: HeadTop
-  speciesRestriction: [Human, IPC]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   coloring:
     default:
       type:
@@ -140,7 +140,7 @@
   id: EarsBunny
   bodyPart: HeadTop
   markingCategory: HeadTop
-  speciesRestriction: [Rodentia]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   colorLinks:
     m_ears_bunny_ADJ_primary: m_ears_bunny_FRONT_primary
   sprites:
@@ -155,7 +155,7 @@
   id: EarsBunnyAlt
   bodyPart: HeadTop
   markingCategory: HeadTop
-  speciesRestriction: [Rodentia]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   colorLinks:
     m_ears_bunnyalt_ADJ_primary: m_ears_bunnyalt_FRONT_primary
     m_ears_bunnyalt_ADJ_secondary: m_ears_bunnyalt_FRONT_secondary
@@ -428,7 +428,7 @@
   id: EarsHorn1
   bodyPart: HeadTop
   markingCategory: HeadTop
-  speciesRestriction: [Hydrakin, Oni, Reptilian]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi
     state: m_ears_horn1_FRONT
@@ -761,7 +761,7 @@
   id: EarsVirtuasaurHorns
   bodyPart: HeadTop
   markingCategory: HeadTop
-  speciesRestriction: [Hydrakin, Reptilian]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi
     state: m_horns_virtuasaur
@@ -804,7 +804,7 @@
   id: GoatHorns
   bodyPart: HeadTop
   markingCategory: HeadTop
-  speciesRestriction: [Human, IPC]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   coloring:
     default:
       type:
@@ -838,7 +838,7 @@
   id: ReptilianHornsBaran
   bodyPart: HeadTop
   markingCategory: HeadTop
-  speciesRestriction: [Reptilian]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Reptilian/custom.rsi
     state: horns_baran
@@ -847,7 +847,7 @@
   id: ReptilianHornsBullhorns
   bodyPart: HeadTop
   markingCategory: HeadTop
-  speciesRestriction: [Reptilian]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Reptilian/custom.rsi
     state: horns_bullhorns
@@ -856,7 +856,7 @@
   id: ReptilianHornsCrown
   bodyPart: HeadTop
   markingCategory: HeadTop
-  speciesRestriction: [Reptilian]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Reptilian/custom.rsi
     state: horns_crown
@@ -865,7 +865,7 @@
   id: ReptilianHornsFive
   bodyPart: HeadTop
   markingCategory: HeadTop
-  speciesRestriction: [Reptilian]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Reptilian/custom.rsi
     state: horns_five
@@ -874,7 +874,7 @@
   id: ReptilianHornsHighback
   bodyPart: HeadTop
   markingCategory: HeadTop
-  speciesRestriction: [Reptilian]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Reptilian/custom.rsi
     state: horns_highback
@@ -883,7 +883,7 @@
   id: ReptilianHornsJacksonchameleon
   bodyPart: HeadTop
   markingCategory: HeadTop
-  speciesRestriction: [Reptilian]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Reptilian/custom.rsi
     state: horns_jacksonchameleon
@@ -892,7 +892,7 @@
   id: ReptilianHornsLong
   bodyPart: HeadTop
   markingCategory: HeadTop
-  speciesRestriction: [Reptilian]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Reptilian/custom.rsi
     state: horns_long
@@ -901,7 +901,7 @@
   id: ReptilianHornsStagbeetle
   bodyPart: HeadTop
   markingCategory: HeadTop
-  speciesRestriction: [Reptilian]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Reptilian/custom.rsi
     state: horns_stagbeetle
@@ -910,7 +910,7 @@
   id: ReptilianHornsSuperlong
   bodyPart: HeadTop
   markingCategory: HeadTop
-  speciesRestriction: [Reptilian]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Reptilian/custom.rsi
     state: horns_superlong
@@ -919,7 +919,7 @@
   id: ReptilianHornsTwoago
   bodyPart: HeadTop
   markingCategory: HeadTop
-  speciesRestriction: [Reptilian]
+  speciesRestriction: [Doll] # MilkyWay: disabled
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Reptilian/custom.rsi
     state: horns_twoago

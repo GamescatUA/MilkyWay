@@ -4,7 +4,7 @@
 - type: species
   id: NeoElf
   name: subspecies-name-neoelf
-  roundStart: true
+  roundStart: false # MilkyWay: disabled
   prototype: MobNeoElf
   sprites: MobNeoElfSprites
   defaultSkinTone: '#ffda93'

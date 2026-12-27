@@ -64,7 +64,7 @@
 - type: species
   id: NeoDiona
   name: subspecies-name-neodiona
-  roundStart: true
+  roundStart: false # MilkyWay: disabled
   prototype: MobNeoDiona
   sprites: MobNeoDionaSprites
   markingLimits: MobNeoDionaMarkingLimits
