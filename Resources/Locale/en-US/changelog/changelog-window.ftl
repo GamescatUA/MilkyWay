@@ -29,3 +29,6 @@ changelog-tab-title-Rules = Rules
 
 cmd-changelog-desc = Opens the changelog.
 cmd-changelog-help = Usage: changelog
+
+changelog-tab-title-Pirate = TP
+changelog-tab-title-MilkyWay = Milky Way
