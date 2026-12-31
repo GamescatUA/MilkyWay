@@ -130,7 +130,7 @@ function getChanges(body) {
 
 // Get the highest changelog number from the changelogs file
 function getHighestCLNumber() {
-    const filePath = "../../Resources/Changelog/changelogPirate.yml"; // Pirate
+    const filePath = "../../Resources/Changelog/changelogMilkyWay.yml"; // MW: keep local entries separate from TP
 
     // Read changelogs file
     const file = fs.readFileSync(filePath, "utf8"); // Pirate
@@ -146,7 +146,7 @@ function getHighestCLNumber() {
 
 function writeChangelog(entry) {
     let data = { Entries: [] };
-    const filePath = "../../Resources/Changelog/changelogPirate.yml"; // Pirate
+    const filePath = "../../Resources/Changelog/changelogMilkyWay.yml"; // MW: keep local entries separate from TP
 
     // Create a new changelogs file if it does not exist
     if (fs.existsSync(filePath)) { // Pirate
@@ -162,7 +162,7 @@ function writeChangelog(entry) {
     // Write updated changelogs file
     fs.writeFileSync(
         filePath, // Pirate
-        "Name: Pirate\nOrder: -2\nEntries:\n" + // Pirate
+        "Name: MilkyWay\nOrder: -3\nEntries:\n" + // MW: local changelog
             yaml.dump(data.Entries, { indent: 2 }).replace(/^---/, "")
     );
 }
