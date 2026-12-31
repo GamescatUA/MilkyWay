@@ -137,8 +137,8 @@ def build_pack(sessions):
 
 def call(lib, meta, chunks, contents, data_arrays, pack, out_len):
     data_ptrs = (ctypes.c_uint64 * len(data_arrays))(*[ctypes.addressof(d) for d in data_arrays])
-    pack_buf = (ctypes.c_ubyte * len(pack)).from_buffer_copy(pack)
-    # Offset the buffer by one to exercise the unaligned ABI and guard both ends.
+    # The direct planner accepts byte-aligned input and output.
+    pack_buf = (ctypes.c_ubyte * (len(pack) + 1)).from_buffer_copy(b"\xa5" + pack)
     out = (ctypes.c_ubyte * (out_len + 2))()
     out[0] = out[-1] = 0xA5
     written = lib.pvs_core_plan_direct(
@@ -149,7 +149,7 @@ def call(lib, meta, chunks, contents, data_arrays, pack, out_len):
         CHUNKS,
         ctypes.addressof(contents),
         N,
-        ctypes.addressof(pack_buf),
+        ctypes.addressof(pack_buf) + 1,
         len(pack),
         ctypes.addressof(out) + 1,
         out_len,
@@ -215,6 +215,114 @@ def decode_plan(out):
     return result
 
 
+def check_direct_packet(lib, meta, chunks, contents):
+    # Check exact bytes independently of the planner, including two failed chains,
+    # a failed DFS child, overrides, distant LOD, duplicates and unchanged entities.
+    session = dict(
+        vis_mask=1, from_tick=99, requested_full=0, new_limit=0, enter_limit=0,
+        forced_chains=[[10, N, 11], [13]], expand_mask=1, expand_flat=[[12, 13]],
+        expand_groups=[([N], [(14, 0)]), ([15], [(16, 0), (N, 1), (17, 2), (18, 1), (19, 0)])],
+        session_overrides=[([], [(20, 0), (21, 1)])], chunk_inputs=[(CHUNKS, 1.0), (0, 64.0)],
+    )
+    packet = build_pack([session])
+    initial = struct.pack("<IIII", 99, 0, 99, 0) * N
+    data = (ctypes.c_ubyte * len(initial)).from_buffer_copy(initial)
+    indices = [3, 4, 5, 10, 13, 12, 15, 16, 19, 6, 7, 8, 20, 21, 0, 1, 2]
+    states = [idx for idx in indices if idx % 13]
+    expected = struct.pack(f"<II{len(indices)}II", 1, len(indices), *indices, len(states))
+    expected += b"".join(struct.pack("<III", idx, 3, 99) for idx in states)
+    assert call(lib, meta, chunks, contents, [data], packet, len(expected)) == (len(expected), expected)
+    assert call(lib, meta, chunks, contents, [data], packet, len(expected) - 1)[0] == -2
+
+    # All partial packets must fail without producing partial output or committing history.
+    for end in range(len(packet)):
+        assert call(lib, meta, chunks, contents, [data], packet[:end], 16)[0] == -1, end
+
+    # The first session reaches its budget before scanning any chunks. The next
+    # session must still start at its own header and ignore the full flag's padding.
+    first = dict(session, from_tick=0, requested_full=1, forced_chains=[[], [0xffffffff]],
+                 expand_flat=[], expand_groups=[], session_overrides=[], chunk_inputs=[(0, 1.0)])
+    batch = bytearray(build_pack([first, session]))
+    second = len(build_pack([first]))
+    batch[second + 9:second + 12] = b"\xff\xff\xff"
+    block = struct.pack("<5I", 3, 3, 4, 5, 3)
+    block += b"".join(struct.pack("<III", idx, 1, 0) for idx in (3, 4, 5))
+    both = struct.pack("<I", 2) + block + expected[4:]
+    assert call(lib, meta, chunks, contents, [data, data], batch, len(both)) == (len(both), both)
+
+    # Counts are unsigned words. Even the largest value must fail cleanly when
+    # its payload is missing, including in a later session of a valid batch.
+    chunk_count = len(batch) - 4 - 8 * len(session["chunk_inputs"])
+    for offset in (24, 40, chunk_count):
+        broken = batch.copy()
+        struct.pack_into("<I", broken, offset, 0xffffffff)
+        assert call(lib, meta, chunks, contents, [data, data], broken, len(both))[0] == -1, offset
+    assert bytes(data) == initial
+    print("direct packet exact bytes and all truncations OK")
+
+
+def check_steady_chunk(lib, chunks, contents):
+    # The same chunk twice must still yield one index per eligible entity, even
+    # when the index-only entries share seen words with pending updates.
+    session = dict(
+        vis_mask=1, from_tick=99, requested_full=0, new_limit=1, enter_limit=1,
+        forced_chains=[], expand_mask=1, expand_flat=[], expand_groups=[],
+        session_overrides=[], chunk_inputs=[(1, 1.0), (1, 1.0)],
+    )
+    metadata = bytearray(struct.pack("<IIHBBI", 0, 99, 1, 0, 0, 0) * N)
+    history = bytearray(struct.pack("<IIII", 99, 0, 99, 0) * N)
+    struct.pack_into("<I", metadata, 101 * 16 + 4, 100)  # modified since the last tick
+    struct.pack_into("<I", history, 102 * 16 + 8, 98)  # older acknowledgement
+    struct.pack_into("<I", history, 103 * 16 + 4, 99)  # left view since the last tick
+    struct.pack_into("<III", history, 104 * 16, 98, 0, 0)  # consumes the entry budget
+    struct.pack_into("<I", history, 105 * 16, 98)  # no entry budget left
+    # Entries visible on the previous tick do not need entry budget, even
+    # when no ACK (or an old one) has arrived in this chunk or the next.
+    for idx in (109, 200):
+        struct.pack_into("<I", history, idx * 16 + 8, 0)
+        struct.pack_into("<I", history, (idx + 1) * 16 + 8, 98)
+    metadata[106 * 16 + 10] = 4  # terminating
+    struct.pack_into("<I", history, 107 * 16, 100)  # already seen
+    struct.pack_into("<H", metadata, 108 * 16 + 8, 3)  # invisible
+    meta = (ctypes.c_ubyte * META_BYTES).from_buffer_copy(metadata)
+    data = (ctypes.c_ubyte * DATA_BYTES).from_buffer_copy(history)
+    indices = [3, 4, 5, 6, 7, 8, 2, 1, *range(100, 105), *range(109, 200)]
+    states = [(101, 3, 99), (102, 2, 98), (103, 2, 99), (104, 2, 0), (109, 2, 0), (110, 2, 98)]
+    expected = struct.pack(f"<II{len(indices)}II", 1, len(indices), *indices, len(states))
+    expected += b"".join(struct.pack("<III", *state) for state in states)
+    result = call(lib, meta, chunks, contents, [data], build_pack([session]), len(expected))
+    assert result == (len(expected), expected)
+
+    # After the first entry budget is spent, a new chunk can still contain
+    # already-visible indices. This is different from a plan starting at tick zero.
+    later = dict(session, chunk_inputs=[(1, 1.0), (2, 1.0)])
+    continued = [*indices, 0, *range(200, 300)]
+    later_states = [*states, (200, 2, 0), (201, 2, 98)]
+    expected = struct.pack(f"<II{len(continued)}II", 1, len(continued), *continued, len(later_states))
+    expected += b"".join(struct.pack("<III", *state) for state in later_states)
+    for new_limit, enter_limit in ((1, 1), (1, 10), (10, 1)):
+        limited = dict(later, new_limit=new_limit, enter_limit=enter_limit)
+        result = call(lib, meta, chunks, contents, [data], build_pack([limited]), len(expected))
+        assert result == (len(expected), expected)
+
+    # Even previously acknowledged indices count as entering at tick zero.
+    first = [3, 4, 5, 6, 7, 8, 2, 1, 100]
+    for full in (0, 1):
+        initial = dict(later, from_tick=0, requested_full=full, enter_limit=len(first))
+        expected = struct.pack(f"<II{len(first)}II", 1, len(first), *first, len(first))
+        expected += b"".join(struct.pack("<III", idx, 1 if full else 2, 0 if full else 99) for idx in first)
+        result = call(lib, meta, chunks, contents, [data], build_pack([initial]), len(expected))
+        assert result == (len(expected), expected)
+
+    # Empty index and state blocks must not shift the following session.
+    empty = (ctypes.c_ubyte * DATA_BYTES).from_buffer_copy(struct.pack("<IIII", 100, 0, 99, 0) * N)
+    quiet = dict(session, chunk_inputs=[])
+    expected = struct.pack("<11I", 2, 0, 0, 6, 3, 4, 5, 6, 7, 8, 0)
+    result = call(lib, meta, chunks, contents, [empty, data], build_pack([session, quiet]), len(expected))
+    assert result == (len(expected), expected)
+    assert bytes(meta) == metadata and bytes(data) == history
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("lib", nargs="?", default=os.environ.get("PVS_CORE_LIB", "libpvs_core.dylib"))
@@ -266,6 +374,8 @@ def main():
     meta = (ctypes.c_ubyte * len(meta_buf)).from_buffer_copy(meta_buf)
     chunks = (ctypes.c_ubyte * len(chunks_buf)).from_buffer_copy(chunks_buf)
     contents = (ctypes.c_uint32 * len(contents_values))(*contents_values)
+    check_direct_packet(lib, meta, chunks, contents)
+    check_steady_chunk(lib, chunks, contents)
 
     initial = initial_data()
     initial_buf = (ctypes.c_ubyte * DATA_BYTES).from_buffer_copy(initial)
