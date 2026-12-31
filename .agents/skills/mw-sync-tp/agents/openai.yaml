@@ -1,0 +1,4 @@
+interface:
+  display_name: "MilkyWay weekly TP sync"
+  short_description: "Merge TP master and review MilkyWay gameplay changes"
+  default_prompt: "Use $mw-sync-tp to prepare the weekly TP merge into MilkyWay and summarize the review."
