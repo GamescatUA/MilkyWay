@@ -62,6 +62,8 @@ jobs:
         oggenc --version | head -1
 
     - name: Audit
+      env:
+        BEFORE_SHA: ${{ github.event.before }}
       run: |
         set -euo pipefail
         event="${{ github.event_name }}"
@@ -70,9 +72,10 @@ jobs:
           python3 Tools/audio_optimize.py --changed --base "origin/${{ github.base_ref }}"
         elif [ "$event" = "merge_group" ] || [ "${{ inputs.full-audit }}" = "true" ]; then
           python3 Tools/audio_optimize.py
+        elif [ -n "$BEFORE_SHA" ] && git cat-file -e "$BEFORE_SHA^{commit}" 2>/dev/null; then
+          python3 Tools/audio_optimize.py --changed --base "$BEFORE_SHA"
         else
-          # Direct push: the checkout is already at the new tip, so diff against
-          # the commit that was there before rather than against origin/<branch>,
-          # which now points at the same commit and would yield nothing.
-          python3 Tools/audio_optimize.py --changed --base "${{ github.event.before }}"
+          # MW: a new branch or history rewrite can leave the push base outside the checkout.
+          echo "::notice::Missing push base, auditing all audio."
+          python3 Tools/audio_optimize.py
         fi

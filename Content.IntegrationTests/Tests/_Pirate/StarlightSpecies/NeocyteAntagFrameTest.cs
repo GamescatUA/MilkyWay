@@ -34,7 +34,7 @@ public sealed class NeocyteAntagFrameTest
     [TestCase("NeoKin", "profile")]
     [TestCase("Neocyte", "startingGear")]
     [TestCase("Neocyte", "roleLoadout")]
-    public async Task AntagSpawnUsesSelectedFrameUnlessItsEquipmentOverridesIt(string species, string equipment)
+    public async Task AntagSpawnUsesDefaultFrameUnlessItsEquipmentOverridesIt(string species, string equipment)
     {
         await using var pair = await PoolManager.GetServerClient(new PoolSettings
         {
@@ -61,7 +61,10 @@ public sealed class NeocyteAntagFrameTest
             Assert.That(session.AttachedEntity, Is.Null, "Exercise the direct antagonist spawn path.");
             var rule = em.SpawnEntity(null, MapCoordinates.Nullspace);
             var selection = em.AddComponent<AntagSelectionComponent>(rule);
-            em.AddComponent<AntagLoadProfileRuleComponent>(rule);
+            // MW: unavailable lobby species fall back to human. Only the rule may force a Neocyte.
+            var saved = (HumanoidCharacterProfile) preferences.GetPreferences(session.UserId).SelectedCharacter!;
+            Assert.That(saved.Species, Is.EqualTo(SharedHumanoidAppearanceSystem.DefaultSpecies));
+            em.AddComponent<AntagLoadProfileRuleComponent>(rule).SpeciesHardOverride = species;
             var definition = new AntagSelectionDefinition { PrefRoles = ["Nukeops"] };
             if (equipment == "startingGear")
                 definition.StartingGear = "PirateNeocyteAntagFrameGear";
@@ -75,7 +78,7 @@ public sealed class NeocyteAntagFrameTest
             Assert.That(em.GetComponent<HumanoidAppearanceComponent>(mob).Species.Id, Is.EqualTo(species));
             if (equipment == "profile")
                 Assert.That(em.GetComponent<NeocyteComponent>(mob).LastFramePrototype?.Id,
-                    Is.EqualTo("ClothingOuterArmorNeocyteLightSpeedUnremovable"), "The saved choice must precede the random fallback.");
+                    Is.EqualTo("ClothingOuterArmorNeocyteLightBasicUnremovable"), "MW: the rejected species' frame must fall back to the default.");
         });
         await pair.RunTicksSync(2);
         await server.WaitAssertion(() =>
@@ -83,7 +86,7 @@ public sealed class NeocyteAntagFrameTest
             var em = server.EntMan;
             Assert.That(em.System<InventorySystem>().TryGetSlotEntity(mob, "outerClothing2", out var frame), Is.True);
             var expected = equipment == "profile"
-                ? "ClothingOuterArmorNeocyteLightSpeedUnremovable"
+                ? "ClothingOuterArmorNeocyteLightBasicUnremovable" // MW: first frame in the default loadout group.
                 : "ClothingOuterArmorNeocyteHeavySpaceUnremovable";
             Assert.That(em.GetComponent<MetaDataComponent>(frame!.Value).EntityPrototype!.ID, Is.EqualTo(expected));
         });

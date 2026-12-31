@@ -42,7 +42,7 @@ public sealed class GreySpeciesTest
         await server.WaitAssertion(() =>
         {
             var species = server.ProtoMan.Index<SpeciesPrototype>("Abductor");
-            Assert.That(species.RoundStart, Is.True);
+            Assert.That(species.RoundStart, Is.False, "MW: abductors are unavailable in character creation.");
             Assert.That(species.Sexes, Is.EquivalentTo(new[] { Sex.Unsexed }));
             var profile = HumanoidCharacterProfile.DefaultWithSpecies(species.ID).WithSex(Sex.Unsexed);
             var spawning = server.System<StationSpawningSystem>();

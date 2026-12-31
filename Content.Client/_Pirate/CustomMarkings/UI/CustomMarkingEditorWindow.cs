@@ -489,7 +489,7 @@ public sealed partial class CustomMarkingEditorWindow : CustomMarkingWindow, IWi
         Contents.AddChild(new BoxContainer
         {
             Orientation = BoxContainer.LayoutOrientation.Vertical,
-            SeparationOverride = 8,
+            SeparationOverride = 4, // MW: keep the editor below 768 px with the Roboto Mono font.
             SetWidth = ContentWidth,
             Children =
             {

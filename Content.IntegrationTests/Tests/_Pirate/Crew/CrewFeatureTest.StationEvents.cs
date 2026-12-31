@@ -63,7 +63,10 @@ public sealed partial class CrewFeatureTest
             var calm = Draw("BasicGameRulesTableNoAntag");
             Assert.That(calm, Is.SupersetOf(common));
             Assert.That(calm, Does.Not.Contain("ButlerSpawn"));
-            Assert.That(Draw("BasicAntagEventsTable"), Does.Contain("ButlerSpawn"));
+            // MW: keep the classic midround rotation and exclude TP's butler.
+            var antags = Draw("BasicAntagEventsTable");
+            Assert.That(antags, Does.Contain("ClosetSkeleton"));
+            Assert.That(antags, Does.Not.Contain("ButlerSpawn"));
             Assert.That(Draw("UnknownShuttlesFriendlyTable"), Does.Contain("UnknownShuttleSkeletonMafia"));
             Assert.That(Draw("GlimmerEventsTable"), Does.Contain("GlimmerRandomAnimation"));
         });

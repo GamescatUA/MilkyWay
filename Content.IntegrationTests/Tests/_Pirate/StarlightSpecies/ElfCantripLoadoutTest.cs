@@ -42,6 +42,8 @@ public sealed class ElfCantripLoadoutTest
         await server.WaitAssertion(() =>
         {
             var em = server.EntMan;
+            // MW: saved elf profiles fall back to human. Only an explicit spawn may grant the book.
+            Assert.That(profile.Species, Is.EqualTo(SharedHumanoidAppearanceSystem.DefaultSpecies));
             EntityUid? crew = null;
             EntityUid[] originalBooks = [];
             Assert.That(session.AttachedEntity, Is.Null);
@@ -59,7 +61,9 @@ public sealed class ElfCantripLoadoutTest
 
             var rule = em.Spawn(null, MapCoordinates.Nullspace);
             var selection = em.AddComponent<AntagSelectionComponent>(rule);
-            em.AddComponent<AntagLoadProfileRuleComponent>(rule);
+            var spawn = em.AddComponent<AntagLoadProfileRuleComponent>(rule);
+            if (!existingCrew && species != "Human")
+                spawn.SpeciesHardOverride = species; // MW: exercise a rule-assigned elf.
             var definition = new AntagSelectionDefinition { PrefRoles = ["Nukeops"] };
             Assert.That(em.System<AntagSelectionSystem>().MakeAntag((rule, selection), session, definition), Is.True);
             Assert.That(session.AttachedEntity, Is.Not.Null);

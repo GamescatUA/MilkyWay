@@ -56,16 +56,10 @@ public sealed class UkrainianMenusTest
     {
         using var shop = new CurrencyWindow();
         var listings = shop.FindControl<BoxContainer>("TokenListingsContainer");
-        var buttons = listings.Children.OfType<Button>().ToArray();
-        Assert.That(buttons, Is.Not.Empty);
+        Assert.That(listings.Children.OfType<Button>(), Is.Empty, "MW: the token shop is disabled.");
         // Headless fonts have no glyph advances. Reserve the measured price width plus button padding.
         shop.FindControl<Button>("GiftButton").MinWidth = 132;
         Layout(shop, shop.SetSize);
-        foreach (var button in buttons)
-        {
-            Assert.That(button.Text, Does.Contain("войдкоїнів"));
-            Assert.That(button.Width, Is.GreaterThanOrEqualTo(375));
-        }
 
         Assert.That(shop.FindControl<Button>("GiftButton").Rect.Right, Is.LessThanOrEqualTo(shop.Contents.Width));
     }

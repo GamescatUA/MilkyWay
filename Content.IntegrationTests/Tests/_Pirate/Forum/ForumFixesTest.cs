@@ -4,6 +4,7 @@ using System.Linq;
 using System.Numerics;
 using Content.Client.Lobby;
 using Content.Goobstation.Shared.Clothing.Components;
+using Content.Goobstation.Shared.LimbGnawing; // MW: test the gnawing capability independently of the mouse prototype.
 using Content.Pirate.Shared.Clothing.Accessories;
 using Content.Server._Pirate.Cargo.Components;
 using Content.Server.Cargo.Systems;
@@ -163,6 +164,9 @@ public sealed class ForumFixesTest
             bool CanGnaw() => verbs.GetLocalVerbs(corpse, mouse, typeof(AlternativeVerb), force: true)
                 .Any(verb => verb.Text == Loc.GetString("limb-gnaw-verb"));
 
+            // MW: ordinary mice lack the verb. Grant it only to this mouse to exercise fixation.
+            Assert.That(CanGnaw(), Is.False);
+            server.EntMan.EnsureComponent<LimbGnawerComponent>(mouse);
             Assert.That(CanGnaw(), Is.True);
             server.EntMan.EnsureComponent<LimbFixationComponent>(corpse);
             Assert.That(CanGnaw(), Is.False);
