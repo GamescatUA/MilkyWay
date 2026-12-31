@@ -9,3 +9,9 @@ Entries:
         невеликих екранах.
   id: 1
   time: '2026-12-31T10:42:12.0000000+00:00'
+- author: CyberLanos
+  changes:
+    - type: Tweak
+      message: Журнали Milky Way та TP розділено на окремі вкладки.
+  id: 2
+  time: '2026-12-31T21:13:19.0000000+00:00'
