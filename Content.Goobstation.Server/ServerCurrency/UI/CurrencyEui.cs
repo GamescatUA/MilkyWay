@@ -35,9 +35,8 @@ namespace Content.Goobstation.Server.ServerCurrency.UI
             base.HandleMessage(msg);
             switch (msg)
             {
-                case CurrencyEuiMsg.Buy Buy:
-
-                    BuyToken(Buy.TokenId, Player);
+                case CurrencyEuiMsg.Buy:
+                    // MW: refresh the balance without processing token purchases.
                     StateDirty();
                     break; //grrr fix formatting
             }

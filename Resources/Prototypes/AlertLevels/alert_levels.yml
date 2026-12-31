@@ -68,7 +68,7 @@
     epsilon:
       announcement: alert-level-epsilon-announcement
       selectable: false
-      sound: /Audio/_Pirate/Announcements/Alerts/code_epsilon.ogg # Pirate
+      sound: /Audio/Announcements/war.ogg # MilkyWay: replaced exclusive Troieshchyna track
       disableSelection: true
       color: DarkViolet
       emergencyLightColor: DarkViolet

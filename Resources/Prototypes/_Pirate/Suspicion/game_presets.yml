@@ -6,7 +6,7 @@
   - suspicion
   minPlayers: 2
   maxPlayers: 25
-  showInVote: true
+  showInVote: false # MW: keep the four-mode vote
   name: suspicion-title
   description: suspicion-description
   supportedMaps: SuspicionMapPool

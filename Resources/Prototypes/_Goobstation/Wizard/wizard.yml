@@ -26,7 +26,7 @@
   id: Wizard
   name: roles-antag-wizard-name
   antagonist: true
-  setPreference: true
+  setPreference: false # MilkyWay: disabled
   objective: roles-antag-wizard-description
   requirements:
   - !type:OverallPlaytimeRequirement

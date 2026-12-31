@@ -46,6 +46,9 @@ namespace Content.Goobstation.Server.ServerCurrency
         public override void Initialize()
         {
             base.Initialize();
+            // MilkyWay start: Goobcoins / ServerCurrency disabled
+            return;
+            // MilkyWay end
             _currencyMan.BalanceChange += OnBalanceChange;
             SubscribeLocalEvent<RoundEndTextAppendEvent>(OnRoundEndText);
             SubscribeNetworkEvent<PlayerBalanceRequestEvent>(OnBalanceRequest);
@@ -62,6 +65,9 @@ namespace Content.Goobstation.Server.ServerCurrency
         public override void Shutdown()
         {
             base.Shutdown();
+            // MilkyWay start: Goobcoins / ServerCurrency disabled
+            return;
+            // MilkyWay end
             _currencyMan.BalanceChange -= OnBalanceChange;
         }
 

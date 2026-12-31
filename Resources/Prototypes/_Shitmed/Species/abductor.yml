@@ -3,7 +3,7 @@
 - type: species
   id: Abductor
   name: species-name-abductor
-  roundStart: true # Pirate
+  roundStart: false # MW: keep abductors out of character creation
   prototype: MobAbductor
   sprites: MobAbductorSprites
   markingLimits: MobAbductorMarkingLimits # Pirate

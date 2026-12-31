@@ -2,7 +2,7 @@
 - type: species
   id: Xelthia
   name: species-name-xelthia
-  roundStart: true
+  roundStart: false # MilkyWay: disabled
   prototype: MobXelthia
   sprites: MobXelthiaSprites
   defaultSkinTone: "#56a2de"

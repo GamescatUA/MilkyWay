@@ -61,7 +61,7 @@
 - type: species
   id: NeoResomi
   name: subspecies-name-neoresomi
-  roundStart: true
+  roundStart: false # MilkyWay: disabled
   prototype: MobNeoResomi
   sprites: MobNeoResomiSprites
   defaultSkinTone: '#faf7f7'

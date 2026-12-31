@@ -165,7 +165,7 @@
     - chaoticdynamic
   name: tempest-title
   description: tempest-description
-  showInVote: true
+  showInVote: false # MilkyWay
   minPlayers: 40
   roundCooldown: 3
   rules:
@@ -179,7 +179,7 @@
     - classicdynamic
   name: watcher-title
   description: watcher-description
-  showInVote: true
+  showInVote: false # MilkyWay
   rules:
     - ClassicDynamic
     - IonStormScheduler
@@ -216,9 +216,13 @@
   id: SecretPlusHigh
   alias:
     - secretplushigh
+    # MilkyWay start
+    - red
+    - redshift
+    # MilkyWay end
   name: secretplus-high-title
   description: secretplus-high-description
-  showInVote: false # Pirate: game mode voting
+  showInVote: true # MilkyWay: Redshift mode
   rules:
     - SecretPlusHigh
     - MeteorSwarmScheduler
@@ -290,7 +294,7 @@
     - Bare
   name: secretplus-lowpop-title
   description: secretplus-lowpop-description
-  showInVote: true
+  showInVote: false # MilkyWay
   maxPlayers: 40
   rules:
     - SecretPlusLowpop

@@ -2,7 +2,7 @@
 - type: species
   id: Ovinia
   name: species-name-ovinia
-  roundStart: true
+  roundStart: false # MilkyWay: disabled
   prototype: MobOvinia
   sprites: MobOviniaSprites
   defaultSkinTone: "#ffffff"

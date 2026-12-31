@@ -180,7 +180,9 @@
   - CaptainHead
   - CaptainCap
   - CaptainCapcapSenior # goob
-  - CaptainBunnyears # Pirate
+  # MilkyWay start
+  # - CaptainBunnyears # Pirate
+  # MilkyWay end
 
 - type: loadoutGroup
   id: CaptainJumpsuit
@@ -236,7 +238,9 @@
   minLimit: 0
   loadouts:
   - HoPHead
-  - HOPHeadBunnyears # Pirate
+  # MilkyWay start
+  # - HOPHeadBunnyears # Pirate
+  # MilkyWay end
 
 - type: loadoutGroup
   id: HoPJumpsuit
@@ -518,8 +522,10 @@
   - ChaplainHead
   - ChaplainNunHood
   - ChaplainPlagueHat
-  - ChaplainWitchHat
-  - ChaplainWitchHatAlt
+  # MilkyWay start
+  # - ChaplainWitchHat
+  # - ChaplainWitchHatAlt
+  # MilkyWay end
 
 - type: loadoutGroup
   id: ChaplainMask
@@ -754,7 +760,9 @@
   - MimeMask
   - MimeMaskSad
   - MimeMaskScared
-  - KitsuneMask # starcup #983
+  # MilkyWay start
+  # - KitsuneMask # starcup #983
+  # MilkyWay end
 
 - type: loadoutGroup
   id: MimeJumpsuit
@@ -885,7 +893,9 @@
   loadouts:
   - QuartermasterHead
   - QuartermasterBeret
-  - QuartermasterHeadBunnyears # Pirate
+  # MilkyWay start
+  # - QuartermasterHeadBunnyears # Pirate
+  # MilkyWay end
 
 - type: loadoutGroup
   id: QuartermasterJumpsuit
@@ -1039,7 +1049,9 @@
   - ChiefEngineerHead
   - ChiefEngineerBeret
   - HatAwaria # Pirate
-  - ChiefEngineerHeadBunnyears # Pirate
+  # MilkyWay start
+  # - ChiefEngineerHeadBunnyears # Pirate
+  # MilkyWay end
 
 - type: loadoutGroup
   id: ChiefEngineerJumpsuit
@@ -1414,7 +1426,9 @@
   - HeadofSecurityHead
   - HeadofSecurityBeret
   - HeadofSecuritySpecialBeret # Goobstation
-  - HeadOfSecurityBunnyears # Pirate
+  # MilkyWay start
+  # - HeadOfSecurityBunnyears # Pirate
+  # MilkyWay end
   - HeadOfSecuritySheriffHat # Pirate: sheriff outfit
 
 - type: loadoutGroup

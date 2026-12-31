@@ -481,7 +481,9 @@
   - BlackBeretArtist
   # assorted
   - BlackSunVisor
-  - SimpleTiara
+  # MilkyWay start
+  # - SimpleTiara
+  # MilkyWay end
   # starcup #933: bows & ribbons
   - HairBowBlack
   - HairBowRed
@@ -490,9 +492,13 @@
   - HairRibbonLargeBlack
   - HairRibbonLargeRed
   # costume (Pirate: no musician job here, so passenger-accessible per starcup #983 intents)
-  - MagiciansTophat
+  # MilkyWay start
+  # - MagiciansTophat
+  # MilkyWay end
   - WhiteHalfMask
-  - KitsuneMask
+  # MilkyWay start
+  # - KitsuneMask
+  # MilkyWay end
 
 - type: loadoutGroup
   id: PiratePassengerFashionNeck
@@ -500,13 +506,17 @@
   minLimit: 0
   loadouts:
   # chokers & collars (bell collar already exists as LoadoutNeckBellCollar)
-  - LoadoutNeckBellCollar
+  # MilkyWay start
+  # - LoadoutNeckBellCollar
+  # MilkyWay end
   - SpikedCollar
-  - BloodredChoker
-  - PinkChoker
-  - BlueChoker
-  - BlackChoker
-  - WhiteChoker
+  # MilkyWay start
+  # - BloodredChoker
+  # - PinkChoker
+  # - BlueChoker
+  # - BlackChoker
+  # - WhiteChoker
+  # MilkyWay end
   # neckerchiefs
   - WhiteNeckerchief
   # starcup #933: neck ribbons & jewelry
@@ -519,13 +529,19 @@
   - PinkNeckerchief
   - BrownNeckerchief
   # cloaks & mantles (mantles already exist as LoadoutNeckOldMantle/LoadoutNeckUnathiMantle)
-  - LoadoutNeckOldMantle
-  - LoadoutNeckUnathiMantle
+  # MilkyWay start
+  # - LoadoutNeckOldMantle
+  # - LoadoutNeckUnathiMantle
+  # MilkyWay end
   - WhiteCloak
-  - BlackCloak
-  - GrayCloak
+  # MilkyWay start
+  # - BlackCloak
+  # - GrayCloak
+  # MilkyWay end
   - RedHoodCloak
-  - BlackFurCloak
+  # MilkyWay start
+  # - BlackFurCloak
+  # MilkyWay end
 
 ## Starcup #933 (Den cosmetics port) items
 

@@ -8,7 +8,7 @@
   description: ctf-description
   minPlayers: 2
   maxPlayers: 20
-  showInVote: true
+  showInVote: false # MW: keep the four-mode vote
   allowOocDuringRound: true
   supportedMaps: CaptureTheFlagMapPool
   arenaFallbackMap: CaptureTheFlagArena

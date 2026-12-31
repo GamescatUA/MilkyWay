@@ -1,6 +1,8 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-defaultWindowTitle: Space Station 14
+# MilkyWay start
+defaultWindowTitle: Чумацький Шлях — Space Station 14
+# MilkyWay end
 windowIconSet: /Textures/Logo/icon
 splashLogo: /Textures/Logo/splashlogo.png
 

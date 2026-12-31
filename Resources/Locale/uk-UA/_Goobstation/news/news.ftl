@@ -10,10 +10,12 @@ news-voice-chat-title = Голосовий чат
 news-voice-chat-summary = Розмовляйте власним голосом із тими, хто поруч із вашим персонажем.
 news-voice-connect = Підключитися
 news-voice-guide = Довідник
-news-patreon-title = Підтримати Ґуб Стейшн
-news-patreon-summary = Ваша підтримка допомагає утримувати сервери, фінансувати розробку й покращувати гру.
-news-patreon-visit = Відвідати наш Патреон
-news-patreon-perks = Переглянути переваги
+# MilkyWay start
+news-patreon-title = Підтримати «Чумацький Шлях»
+news-patreon-summary = Ваша підтримка допомагає утримувати сервери, розвивати спільноту й покращувати гру.
+news-patreon-visit = Підтримати проєкт
+news-patreon-perks = Детальніше
+# MilkyWay end
 news-sigma-no-tokens-title = БІЛЬШЕ ЖОДНИХ ЖЕТОНІВ У РЕЖИМІ ПОВОДИРЯ!
 news-sigma-no-tokens-summary = Адміністратори тимчасово не активують жетони в режимі «Поводир».
 news-new-lobby-title = Нове лобі

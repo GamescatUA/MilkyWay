@@ -34,6 +34,9 @@ public sealed class PirateGoobcoinRewardSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
+        // MilkyWay start: Goobcoins roundstart bonus & early-cryo penalties disabled
+        return;
+        // MilkyWay end
 
         SubscribeLocalEvent<PlayerSpawnCompleteEvent>(OnPlayerSpawnComplete);
         SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestartCleanup);

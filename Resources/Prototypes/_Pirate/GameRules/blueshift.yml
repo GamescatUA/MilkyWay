@@ -8,7 +8,9 @@
       tableId: CalmPestEventsTable
     - !type:NestedSelector
       tableId: CargoGiftsTable
-    - id: BlueshiftParadoxCloneSpawn
+    # MilkyWay start
+    # - id: BlueshiftParadoxCloneSpawn
+    # MilkyWay end
     - id: BlueshiftSpaceDustMinor
     - id: BlueshiftSpaceDustMajor
     - id: BlueshiftMeteorSwarmSmall
@@ -65,17 +67,18 @@
     - id: VentClog
     - id: TidemindDevelop
     - id: MothroachSpawn
-    - id: BlueshiftMalignRiftSpawn
-    - id: BlueshiftFloorGoblinMidRound
     - id: RailroadingMinor
-    - id: BlueshiftClownGoblinMigration
+    # MilkyWay start
+    # - id: BlueshiftMalignRiftSpawn
+    # - id: BlueshiftFloorGoblinMidRound
+    # - id: BlueshiftClownGoblinMigration
+    # MilkyWay end
     - id: EeepEvent
     - id: SnailMigration
 
 # The timer rolls at the same rate at every headcount, so lower pop skips some rolls: a skipped roll gives no
 # event and the timer starts again. The player count is the connected players at the roll.
-# Below 25 players a skipped roll falls back to a bounty hunter or a paradox clone.
-# The clone chooses its side after the raffle, just like in other modes.
+# MW: low-pop rounds skip the fallback antagonist spawns.
 - type: entityTable
   id: BlueshiftAntagEventsTable
   table: !type:AllSelector
@@ -88,10 +91,12 @@
       - !type:NestedSelector
         tableId: BlueshiftAntagEventsPool
         prob: 0.6
-      - id: BlueshiftBountyHunterSpawn
-        conditions:
-        - !type:BountyHunterTargetCondition
-      - id: BlueshiftParadoxCloneSpawn
+      # MilkyWay start
+      # - id: BlueshiftBountyHunterSpawn
+        # conditions:
+        # - !type:BountyHunterTargetCondition
+      # - id: BlueshiftParadoxCloneSpawn
+      # MilkyWay end
     - !type:NestedSelector
       tableId: BlueshiftAntagEventsPool
       prob: 0.8
@@ -105,47 +110,58 @@
       - !type:PlayerCountCondition
         min: 35
 
-# Target rounds: traitor/bounty ~70%, vampire ~50%, extras ~30%, pirates ~25%, clown/mime/priest ~20%.
 # Use TraitorMidround rather than SleeperAgents to respect the Traitor preference and ban.
 - type: entityTable
   id: BlueshiftAntagEventsPool
   table: !type:AllSelector
     children:
+    # MilkyWay: classic midround antags only
     - id: BlueshiftTraitorMidround
-    - id: BlueshiftVampireMidround
-    - id: BlueshiftBountyHunterSpawn
-      conditions:
-      - !type:BountyHunterTargetCondition
-    - id: BlueshiftHitmanShuttle
-    - id: ButlerSpawn
+    # MilkyWay start
+    # - id: BlueshiftVampireMidround
+    # - id: BlueshiftBountyHunterSpawn
+      # conditions:
+      # - !type:BountyHunterTargetCondition
+    # - id: BlueshiftHitmanShuttle
 # Major rounds exclude pirates and Malf AI.
+    # MilkyWay end
     - !type:AllSelector
       conditions:
       - !type:MaxRuleOccurenceCondition
         ruleOverride: Revolutionary
       - !type:MaxRuleOccurenceCondition
-        ruleOverride: BloodCult
-      - !type:MaxRuleOccurenceCondition
-        ruleOverride: BlueshiftCosmicCult
-      - !type:MaxRuleOccurenceCondition
+        # MilkyWay start
+        # ruleOverride: BloodCult
+      # - !type:MaxRuleOccurenceCondition
+        # ruleOverride: BlueshiftCosmicCult
+      # - !type:MaxRuleOccurenceCondition
+        # MilkyWay end
         ruleOverride: Nukeops
       - !type:MaxRuleOccurenceCondition
-        ruleOverride: Wizard
+        # MilkyWay start
+        ruleOverride: Zombie
+      - !type:MaxRuleOccurenceCondition
+        ruleOverride: BlobGameMode
+        # MilkyWay end
       children:
-      - id: BlueshiftSpacePirates
+      # MilkyWay start
+      # - id: BlueshiftSpacePirates
       # Keep both Malf AI copies under the same exclusion.
+      # MilkyWay end
       - id: BlueshiftMalfAiMidround
         conditions:
         - !type:MalfAiAvailableCondition
       - id: BlueshiftMalfAiDoomsdayMidround
         conditions:
         - !type:MalfAiAvailableCondition
-    - id: BlueshiftTunnelClownMidround
-    - id: BlueshiftMimeAssassinMidround
-    - id: BlueshiftDarkPriestMidround
-    - id: BorerSpawn
+    # MilkyWay start
+    # - id: BlueshiftTunnelClownMidround
+    # - id: BlueshiftMimeAssassinMidround
+    # - id: BlueshiftDarkPriestMidround
+    # - id: BorerSpawn
     # VentCrittersRule ignores specialEntry probability.
-    - id: BlueshiftKingRatMigration
+    # - id: BlueshiftKingRatMigration
+    # MilkyWay end
 
 # Rules with duration: null stay active and cannot be picked again.
 - type: entity
@@ -703,55 +719,53 @@
   - type: AntagDraft
     playersPerAntagMin: 10
     playersPerAntagMax: 12
+    # MilkyWay: classic antag pool only
     firstPick:
     - rule: BlueshiftTraitor
-      weight: 0.33
+      weight: 0.45 # MilkyWay
       maxPicks: 3
-    - rule: BlueshiftVampire
-      weight: 0.15
-      antags: 2
-    - rule: BloodBrothers
-      weight: 0.16
-    # Majors use their rule's count and end the draft.
-    - rule: SpyRuleRoundstart
-      weight: 0.04
-      major: true
+    # MilkyWay start
+    - rule: BlueshiftChangeling
+      weight: 0.25
+      maxPicks: 2
+    # MilkyWay end
     - rule: Revolutionary
-      weight: 0.0427
-      major: true
-    - rule: BloodCult
-      weight: 0.0427
-      major: true
-    - rule: BlueshiftCosmicCult
-      weight: 0.0427
+      weight: 0.08 # MilkyWay
       major: true
     - rule: Nukeops
-      weight: 0.0427
+      weight: 0.08 # MilkyWay
       minPlayers: 30
       major: true
-    - rule: Wizard
-      weight: 0.0427
+    # MilkyWay start
+    - rule: BlobGameMode
+      weight: 0.07
+      minPlayers: 25
+      major: true
+    - rule: Zombie
+      weight: 0.07
+      minPlayers: 25
+    # MilkyWay end
       major: true
     picks:
     - rule: BlueshiftTraitor
-      weight: 0.15
+      weight: 0.45 # MilkyWay
       maxPicks: 3
-    - rule: BlueshiftVampire
-      weight: 0.065
-      antags: 2
-    - rule: BloodBrothers
-      weight: 0.07
+    # MilkyWay start
+    # - rule: BlueshiftVampire
+      # weight: 0.065
+      # antags: 2
+    # - rule: BloodBrothers
+      # weight: 0.07
+    # MilkyWay end
     - rule: BlueshiftChangeling
-      weight: 0.08
+      weight: 0.30 # MilkyWay
       maxPicks: 2
-    - rule: BlueshiftHeretic
-      weight: 0.045
+    # MilkyWay start
+    # - rule: BlueshiftHeretic
+      # weight: 0.045
+    # MilkyWay end
     - rule: BlueshiftThief
-      weight: 0.013
-    - rule: BlueshiftDevil
-      weight: 0.014
-    - rule: BlueshiftSiliconLiberation
-      weight: 0.015
+      weight: 0.25 # MilkyWay
 
 - type: entity
   id: BlueshiftDirector

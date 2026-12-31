@@ -119,7 +119,7 @@
 - type: species
   id: Cyclorite
   name: species-name-cyclorite
-  roundStart: true
+  roundStart: false # MilkyWay: disabled
   prototype: MobCyclorite
   sprites: MobCycloriteSprites
   markingLimits: MobCycloriteMarkingLimits

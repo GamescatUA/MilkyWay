@@ -2,7 +2,9 @@ queue-title = Черга на вхід
 queue-quit = Від'єднатися
 queue-position = Позиція в черзі:
 queue-total = Усього в черзі:
-queue-patreon = Дякуємо за підтримку на Patreon! Вашу позицію в черзі підвищено.
+# MilkyWay start
+queue-patreon = Дякуємо за підтримку спільноти! Ваша позиція в черзі була підвищена.
+# MilkyWay end
 queue-position-label = Позиція
 queue-total-label = У черзі
 queue-estimated-wait = Чекати близько {$minutes} хв
