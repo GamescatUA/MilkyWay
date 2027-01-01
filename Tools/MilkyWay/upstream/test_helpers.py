@@ -161,11 +161,11 @@ class SyncTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as repo:
             remote = Path(repo) / "origin.git"
             self.git("init", "--bare", str(remote))
-            self.git("remote", "set-url", "origin", str(remote))
-            self.git("push", "origin", f"{mw}:refs/heads/master")
             with contextlib.chdir(self.root):
                 self.assertEqual(sync.prepare(mw, tp), 0)
                 sync.finish(mw, tp)
+                self.git("remote", "set-url", "origin", str(remote))
+                self.git("push", "origin", f"{mw}:refs/heads/master")
                 head = self.git("rev-parse", "HEAD")
                 branch = self.git("branch", "--show-current")
                 url = "https://github.com/MilkyWaySS14/MilkyWay/pull/42"
