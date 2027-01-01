@@ -1,0 +1,4 @@
+interface:
+  display_name: "MilkyWay upstream update"
+  short_description: "Check upstream changes and prepare an update for MilkyWay"
+  default_prompt: "Use $mw-sync-upstream to prepare the weekly update for MilkyWay. Report conflicts and changes to gameplay."

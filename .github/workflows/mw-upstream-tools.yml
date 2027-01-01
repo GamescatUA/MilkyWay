@@ -1,0 +1,65 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+name: MW upstream tools
+on:
+  pull_request:
+    paths:
+      - 'Tools/MilkyWay/**'
+      - '.agents/skills/mw-sync-upstream/**'
+      - '.github/workflows/mw-upstream-tools.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  helpers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4.2.2
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            Tools/MilkyWay
+            Resources/Prototypes
+            Resources/Locale
+            Resources/Changelog
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: Tools/MilkyWay/go.mod
+          cache-dependency-path: Tools/MilkyWay/go.sum
+      - name: Check formatting and test the CLI
+        working-directory: Tools/MilkyWay
+        run: |
+          set -euo pipefail
+          go mod tidy -diff
+          go mod verify
+          files=$(gofmt -l cmd)
+          if [[ -n "$files" ]]; then
+            echo "$files"
+            exit 1
+          fi
+          go vet ./...
+          go test -v ./...
+      - name: Check MW resources
+        run: |
+          go -C Tools/MilkyWay build -o "$RUNNER_TEMP/mw" ./cmd/mw
+          "$RUNNER_TEMP/mw" upstream review HEAD HEAD HEAD
+          "$RUNNER_TEMP/mw" upstream digest HEAD HEAD HEAD
+      - name: Build the CLI for Linux, Windows and macOS
+        working-directory: Tools/MilkyWay
+        env:
+          CGO_ENABLED: '0'
+        run: |
+          set -euo pipefail
+          for os in linux windows darwin; do
+            for arch in amd64 arm64; do
+              file="mw-$os-$arch"
+              if [[ "$os" == windows ]]; then file="$file.exe"; fi
+              GOOS="$os" GOARCH="$arch" go build -trimpath -o "$RUNNER_TEMP/bin/$file" ./cmd/mw
+            done
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mw-cli
+          path: ${{ runner.temp }}/bin/mw-*
+          if-no-files-found: error

@@ -1,0 +1,4 @@
+interface:
+  display_name: "MilkyWay PR cleanup"
+  short_description: "Clean comments, fork prefixes and MW markers"
+  default_prompt: "Use $mw-clean-pr to clean the current branch. Report any workarounds that need a separate fix."
