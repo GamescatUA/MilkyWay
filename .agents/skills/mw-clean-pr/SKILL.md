@@ -1,6 +1,6 @@
 ---
 name: mw-clean-pr
-description: Clean comments and MW feature markers in a MilkyWay pull request or branch. Use for a final cleanup pass or a review of specified commits. Preserve behavior, tests, credits and upstream history.
+description: Clean comments, fork prefixes and MW markers in a MilkyWay PR or branch. Use for a final cleanup pass or a review of specified commits. Preserve behavior, tests, credits and upstream history.
 ---
 
 # Clean a MilkyWay PR
@@ -59,7 +59,7 @@ foreach ($commit in $commits) {
 ```
 
 Use the feature in that commit as context. Track later edits and renames.
-For a normal cleanup, edit only lines from the selected changes that remain in the target tree.
+Edit only surviving changes in scope and references that require an update after a rename.
 Keep later fixes and unrelated lines intact.
 
 ## Decide which comments to keep
@@ -88,8 +88,29 @@ Follow the syntax in AGENTS.md. Keep regions limited to changed lines.
 - In shared files, preserve required MW markers even when no explanation is necessary.
   Correct a wrong feature label only within the selected changes.
 - Preserve upstream markers and attribution. Do not mark unchanged upstream code.
-- Keep tests, identifiers, filenames, prototype IDs and resource paths.
-  Rename or delete them only when the user requests that specific change.
+- Keep tests and their coverage. Preserve unrelated names and paths.
+
+## Remove source fork prefixes
+
+Check new MW files and local identifiers in the selected commits. Apply this rule to every source fork.
+A cleanup request includes these renames when they preserve behavior.
+
+1. Check the original diff and the purpose of each name. Identify prefixes that only name the source fork.
+2. Keep meaningful abbreviations. For example, CE can mean Chief Engineer. Never remove a prefix by pattern alone.
+3. Remove the source prefix from each new MW filename and its matching declarations.
+   Check classes, partial types, components, systems, methods and fields.
+   Use a name that describes the feature. Do not automatically substitute an MW prefix.
+4. Check for collisions in the destination directory, namespace and component registry.
+   If a name conflicts, choose a more specific name that describes the function.
+5. Rename related files together. Include XAML files and their code files.
+   Update all necessary references, including tests, resource paths, registration names and strings.
+6. Search the final tree for the old names. Check case differences and indirect references.
+   Explain any remaining references that must retain the old name.
+
+Keep the names of upstream files, third-party APIs and actual dependencies.
+Preserve existing public or serialized IDs, network contracts and references in saved data.
+If a rename requires a migration or a compatibility change, report the dependency before changing that name.
+Keep all required credit and license information.
 
 ## Protect database migrations
 
