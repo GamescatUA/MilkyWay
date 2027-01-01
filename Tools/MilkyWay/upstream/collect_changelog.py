@@ -12,6 +12,11 @@ ROOT = "Resources/Changelog/"
 LOCAL = ROOT + "changelogMilkyWay.yml"
 TP = ROOT + "changelogPirate.yml"
 URL = "https://github.com/SpaceStationUA/Goob-Station"
+UPSTREAM = {
+    TP: ("TP", URL),
+    ROOT + "GoobChangelog.yml": ("Goob", "https://github.com/Goob-Station/Goob-Station"),
+    ROOT + "Changelog.yml": ("Ваніла", "https://github.com/space-wizards/space-station-14"),
+}
 TYPES = {"Add": "🆕 Нововведення", "Tweak": "🔄 Зміни", "Fix": "🐛 Виправлення",
          "Remove": "🗑️ Видалення"}
 BOT = re.compile(r"Automated changelog - \(#(\d+)\)$")
@@ -48,7 +53,7 @@ def sources(span, path):
     for line in patch.splitlines():
         if line.startswith("@@commit "):
             _, sha, subject = line.split(" ", 2)
-            match = BOT.fullmatch(subject)
+            match = BOT.fullmatch(subject) if path == TP else None
             source = (sha, match[1] if match else None)
         elif match := re.fullmatch(r"\+\s*(?:-\s+)?id:\s*(\d+)\s*", line):
             result[int(match[1])] = source
@@ -89,13 +94,14 @@ def collect(mw, tp, tip=None):
             warnings.append("У базі MW ще немає окремого журналу. Перевірте базову ревізію.")
         if git("diff", "--name-only", mw, tip, "--", LOCAL):
             warnings.append("Змінено власний журнал MW. Звірте з базою MW.")
-        if git("diff", "--name-only", tp, tip, "--", TP):
-            warnings.append("Журнал Pirate відрізняється від TP. Перевірте перенесення записів.")
+        # Compare whole files, including historical records outside this week's delta.
+        for path in git("diff", "--no-renames", "--name-only", tp, tip, "--", *UPSTREAM).splitlines():
+            warnings.append(f"{path} відрізняється від версії в TP. Перевірте перенесення записів.")
     else:
         print("Попередній огляд без перевірки результату злиття.")
 
-    grouped = collections.defaultdict(list)
-    covered, seen = set(), set()
+    grouped = collections.defaultdict(dict)
+    covered = set()
     changed = set(git("diff", "--name-only", "--no-renames", span, "--", ROOT).splitlines())
     for path in sorted(changed & (files(old) | files(tp))):
         if path == LOCAL:
@@ -120,20 +126,27 @@ def collect(mw, tp, tip=None):
             if number:
                 covered.add(number)
             ref = link(sha, number) if sha else f"[{path} #{key}]({URL}/blob/{tp}/{path})"
+            label, repo = UPSTREAM.get(path, (path, URL))
+            # A TP import commit is a fallback when the original PR is unknown.
+            url = entry.get("url") or ""
+            if re.fullmatch(re.escape(repo) + r"/pull/[0-9]+", url, re.IGNORECASE):
+                ref = f"[{label} #{url.rsplit('/', 1)[1]}]({url})"
+            elif path != TP:
+                ref = f"{label} · {ref}"
             for change in entry["changes"]:
                 message = clean(change["message"])
-                identity = (change["type"], message)
-                if identity in seen:
-                    continue
-                seen.add(identity)
                 group = TYPES.get(change["type"], "🔄 Зміни")
-                grouped[group].append(f"- {message} ({clean(entry['author'])}, {ref})")
+                credits = grouped[group].setdefault(message, [])
+                credit = f"{clean(entry['author'])}, {ref}"
+                if credit not in credits:
+                    credits.append(credit)
 
     for group in TYPES.values():
-        if grouped[group]:
+        if grouped.get(group):
             print(f"\n### {group}\n")
-            print(*grouped[group], sep="\n")
-    if not seen:
+            for message, credits in grouped[group].items():
+                print(f"- {message} ({' · '.join(credits)})")
+    if not grouped:
         print("\nНових підтверджених записів журналу немає.")
     if warnings:
         print("\n### Потребує перевірки\n")

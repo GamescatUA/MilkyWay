@@ -12,9 +12,9 @@ Omit HEAD for a preview before integration. The script reads Git objects, compar
 
 ## Journal ownership
 
-- MW PRs write Resources/Changelog/changelogMilkyWay.yml through Tools/changelog/changelog.js. TP owns changelogPirate.yml. IDs are local to each file. Preserve authors, timestamps, IDs and messages. Never renumber MW records to accommodate TP. Preserve existing Goob and vanilla journals when present. Review any new files or deletions independently.
-- For an ordinary sync compare the proposed MW file with the refreshed MW base and the Pirate file with pinned TP. Inspect differences before resolving. Check the generator, localized labels, unread counter and tab order Milky Way → TP → Goob → vanilla. Keep unrelated tabs and skip absent sources.
-- When resuming an existing sync after MW master advances, integrate the refreshed base when authorized and recheck both journals. Remove any copied MW entries from Pirate only after verifying they are present in the MW journal.
+- MW PRs write Resources/Changelog/changelogMilkyWay.yml through Tools/changelog/changelog.js. TP owns changelogPirate.yml. IDs are local to each file. Preserve authors, timestamps, IDs and messages. Never renumber MW records to accommodate TP. Follow vanilla → Goob → TP → MW. Import all three upstream journals through the pinned TP revision, including GoobChangelog.yml and Changelog.yml when present. Never fetch separate Goob or vanilla tips into the sync. Review any new files or deletions independently.
+- For an ordinary sync compare the proposed MW file with the refreshed MW base and all three upstream files with pinned TP. Inspect differences before resolving. Check the generator, localized labels, unread counter and tab order Milky Way → TP → Goob → vanilla. Keep unrelated tabs and skip absent sources.
+- When resuming an existing sync after MW master advances, integrate the refreshed base when authorized and recheck both journals. Remove any copied MW entries from upstream journals only after verifying they are present in the MW journal.
 
 ## Editorial review
 

@@ -70,6 +70,38 @@ class SyncTests(unittest.TestCase):
         self.commit(pirate, "Entries: []")
         self.assertIn("ID 1", self.helper("collect_changelog.py", mw, tp, "HEAD", status=1))
 
+    def test_nested_upstream_journals(self):
+        entry = "Entries:\n- author: Test\n  id: 1\n  changes: [{type: Fix, message: local}]\n"
+        vanilla = "Changelog/Changelog.yml"
+        goob = "Changelog/GoobChangelog.yml"
+        pirate = "Changelog/changelogPirate.yml"
+        local = "Changelog/changelogMilkyWay.yml"
+        base = self.commit(pirate, "Entries: []")
+        mw = self.commit(local, entry)
+        self.git("checkout", "-q", "--detach", base)
+        url = "https://github.com/space-wizards/space-station-14/pull/42"
+        self.commit(vanilla, entry.replace("local", "shared change") + f"  url: {url}\n")
+        self.commit(goob, entry.replace("local", "shared change"), "Automated changelog - (#77)")
+        tp = self.commit(pirate, entry.replace("local", "pirate fix"), "Automated changelog - (#12)")
+        self.git("merge", "-qm", "merge", mw)
+        report = self.helper("collect_changelog.py", mw, tp, "HEAD")
+        self.assertIn(url, report)
+        self.assertIn("Goob", report)
+        self.assertNotIn("pull/77", report)
+        self.assertEqual(report.count("shared change"), 1)
+        self.assertIn("pull/12", report)
+        self.assertNotIn("local", report)
+
+        # Even when TP has no new entries, detect damaged history and MW contamination.
+        merged = self.git("rev-parse", "HEAD")
+        self.commit(goob, "Entries: []")
+        self.commit(vanilla, "Entries: []")
+        self.commit(local, entry.replace("local", "pirate fix"))
+        report = self.helper("collect_changelog.py", merged, tp, "HEAD", status=1)
+        self.assertIn(goob, report)
+        self.assertIn(vanilla, report)
+        self.assertIn("журнал MW", report)
+
     def test_lobby_swap_and_duplicate_translation(self):
         path = "Prototypes/Example/game.yml"
         data = "- {type: gamePreset, id: Vote, showInVote: true}\n- {type: species, id: Old, roundStart: true}\n"
