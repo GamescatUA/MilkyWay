@@ -12,25 +12,37 @@ Read [CONTRIBUTING.md](../../../CONTRIBUTING.md) for the project rules.
 
 1. Use a full clone of MilkyWay (MW).
 2. Run each command from the repository root.
-3. Check that Git, Python 3.11 or later, and PyYAML are available.
+3. Check that Git and the MW command-line tool (CLI) are available.
 4. Check the GitHub CLI account before you search for or publish a pull request (PR).
 5. Check the fetch and push URLs with `git remote -v`.
 
 Use `origin` for MW. Use `upstream` for the source repository.
-The script also accepts the previous remote name if `upstream` is absent.
+The CLI also accepts the previous remote name if `upstream` is absent.
 Set `user.name` and `user.email` in the local Git configuration.
 If the GitHub login differs from `user.name`, use `git config --local mw.githubLogin LOGIN`.
 Replace `LOGIN` with the account name that the author confirms.
 
+## Use the MW CLI
+
+Use the `mw-cli` artifact from the **MW upstream tools** workflow for the revision you trust.
+Select the binary for your operating system and processor.
+Use `darwin` for macOS. Rename the file to `mw.exe` on Windows or `mw` on Linux and macOS.
+Keep the binary outside the worktree in a directory on `PATH`.
+On Linux and macOS, give the binary execute permission.
+
+If the author requests a local build, use Go 1.25 or later.
+Run `go -C Tools/MilkyWay install ./cmd/mw` from the repository root.
+Use the binary in `GOBIN` or the default Go binary directory.
+Run `mw upstream --help` to list the commands.
+
+The CLI reads existing state files in the Git directory.
+Use the original worktree to resume an update.
+Exit code 1 indicates findings, conflicts or an incomplete CI result.
+Exit code 2 indicates a command error. Check the message before you continue.
+
 ## Select the task
 
-Set the script path in PowerShell.
-
-```powershell
-$sync = "Tools/MilkyWay/upstream/sync.py"
-```
-
-- For a preview, run `python -X utf8 $sync check`. Report the results. Stop here.
+- For a preview, run `mw upstream check`. Report the results. Stop here.
 - For an existing PR, use its branch. Do not start a second merge.
 - For a new update, follow the procedure below.
 
@@ -39,13 +51,13 @@ It does not change the working tree.
 
 ## Prepare the merge
 
-1. Run `python -X utf8 $sync prepare`.
+1. Run `mw upstream prepare`.
 2. If MW contains the upstream revision, stop.
-3. If the script reports an existing update, check that update before you continue.
-4. If the script reports local edits to an upstream journal, investigate the edits before the merge.
-5. Check any changes to the scripts before you run them again.
+3. If the CLI reports an existing update, check that update before you continue.
+4. If the CLI reports local edits to an upstream journal, investigate the edits before the merge.
+5. Check any changes to the CLI before you run them again.
 
-The script creates `update/upstream-YYYYMMDD` from `origin/master`. It starts the merge without a commit.
+The CLI creates `update/upstream-YYYYMMDD` from `origin/master`. It starts the merge without a commit.
 It saves the two commit IDs and the conflict paths in the Git directory for this worktree.
 Git can reuse previous conflict resolutions. You must stage each resolution after review.
 
@@ -54,14 +66,14 @@ Git can reuse previous conflict resolutions. You must stage each resolution afte
 1. Follow the [merge procedure](references/conflict-resolution.md).
 2. Check [MW gameplay](references/mw-gameplay.md), even if Git reports no conflicts.
 3. Check the [journals](references/weekly-digest.md).
-4. Run `python -X utf8 $sync finish`.
+4. Run `mw upstream finish`.
 
-The script checks the index, journals and engine revision before it commits the merge.
+The CLI checks the index, journals and engine revision before it commits the merge.
 It then checks the parents and gameplay data. It prints a Ukrainian PR summary.
 
 If a check fails, inspect `HEAD` before you continue.
 If the merge commit exists, correct the problem on the same branch.
-Run `python -X utf8 $sync report` to repeat the checks. Do not repeat the merge.
+Run `mw upstream report` to repeat the checks. Do not repeat the merge.
 
 ## Review an update without local state
 
@@ -70,8 +82,8 @@ Set `$mw` to the MW base commit. Set `$upstream` to the upstream commit from the
 Check that `HEAD` contains both revisions.
 
 ```powershell
-python -X utf8 Tools/MilkyWay/upstream/review.py $mw $upstream HEAD
-python -X utf8 Tools/MilkyWay/upstream/collect_changelog.py $mw $upstream HEAD
+mw upstream review $mw $upstream HEAD
+mw upstream digest $mw $upstream HEAD
 ```
 
 Check each finding. Explain any intentional differences in the PR.
@@ -79,10 +91,10 @@ Check each finding. Explain any intentional differences in the PR.
 ## Publish the update
 
 1. Get the author's permission to publish the PR if necessary.
-2. Run `python -X utf8 $sync publish`.
-3. Run `python -X utf8 $sync watch`.
+2. Run `mw upstream publish`.
+3. Run `mw upstream watch`.
 4. Follow the [CI procedure](references/ci-and-workflows.md).
 
-The script checks the base revision, accounts and open PRs before it pushes the update branch.
+The CLI checks the base revision, accounts and open PRs before it pushes the update branch.
 It creates a PR or updates the existing PR. It never merges a PR.
 Check that the author permits the merge before you merge the PR.

@@ -10,16 +10,16 @@ Do not infer a revision from a date or a journal ID.
 Run this command from the root of MW.
 
 ```powershell
-python -X utf8 Tools/MilkyWay/upstream/collect_changelog.py $mw $upstream HEAD
+mw upstream digest $mw $upstream HEAD
 ```
 
 Omit `HEAD` for a preview before the merge.
-The script compares the common base with upstream. It groups new entries by change type.
+The CLI compares the common base with upstream. It groups new entries by change type.
 It lists commits on the first parent chain that lack a matching journal entry.
 
 Exit code 1 indicates findings. Exit code 2 indicates an incomplete review.
 Investigate either result before publication.
-If the script cannot run, check the Git history and YAML files manually.
+If the CLI cannot run, check the Git history and YAML files manually.
 
 ## Check the journals
 
@@ -44,7 +44,7 @@ Skip absent sources. Keep other tabs.
 
 ## Review the Ukrainian PR description
 
-The script updates only the text between `mw-sync:start` and `mw-sync:end`.
+The CLI updates only the text between `mw-sync:start` and `mw-sync:end`.
 Keep the HTML comments that contain these markers.
 Put manual notes outside this region.
 

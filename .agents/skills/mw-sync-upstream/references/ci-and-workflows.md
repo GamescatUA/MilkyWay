@@ -12,7 +12,7 @@ If the author permits publication, use `publish`.
 For an update without local state, check the author and committer first.
 
 ```powershell
-python -X utf8 Tools/MilkyWay/upstream/preflight.py --publish
+mw upstream preflight --publish
 ```
 
 Check the latest `origin/master`. If the base changed, review the combined result.

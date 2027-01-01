@@ -33,9 +33,9 @@ Ordinary mice cannot gnaw limbs. `ForumFixesTest` gives that ability to a mouse 
 - Check Roboto Mono, the size of the custom marking editor, MW branding and lobby assets.
 - Check Ukrainian rules, Discord links and translation IDs.
 
-## Limits of the script
+## Limits of the CLI
 
-The script compares explicit YAML fields. It detects new duplicate Fluent keys within each file.
+The CLI compares explicit YAML fields. It detects new duplicate Fluent keys within each file.
 Check inherited values, C# defaults, runtime behavior and keys across files separately.
 Review new selectors and prototype IDs even if the counts stay the same.
 
