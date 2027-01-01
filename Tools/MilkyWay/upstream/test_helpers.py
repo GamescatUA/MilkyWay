@@ -8,6 +8,8 @@ import unittest
 from unittest.mock import patch
 
 import preflight
+import sync
+import contextlib
 
 
 class SyncTests(unittest.TestCase):
@@ -112,3 +114,64 @@ class SyncTests(unittest.TestCase):
         self.commit(path, data)
         self.commit("Locale/uk-UA/example.ftl", "key = one\nkey = two\n")
         self.assertIn("duplicate Fluent key", self.helper("review.py", base, base, "HEAD", status=1))
+
+
+    def sync_base(self):
+        self.commit("Prototypes/game.yml",
+                    "- {type: gamePreset, id: Vote, showInVote: true}\n- {type: species, id: Test, roundStart: true}")
+        engine = self.git("rev-parse", "HEAD")
+        (self.root / "RobustToolbox").mkdir()
+        self.git("update-index", "--add", "--cacheinfo", f"160000,{engine},RobustToolbox")
+        pin = self.root / sync.ENGINE[2]
+        pin.parent.mkdir(parents=True)
+        pin.write_text(engine)
+        self.git("add", sync.ENGINE[2])
+        base = self.commit("Changelog/changelogPirate.yml", "Entries: []")
+        mw = self.commit("Changelog/changelogMilkyWay.yml", "Entries: []")
+        self.git("switch", "--detach", base)
+        tp = self.commit("Changelog/changelogPirate.yml",
+                         "Entries:\n- id: 1\n  author: Test\n  changes: [{type: Fix, message: 'fix: item'}]")
+        self.git("switch", "--detach", mw)
+        return mw, tp
+
+    def test_prepare_finish_report_and_publish(self):
+        mw, tp = self.sync_base()
+        with contextlib.chdir(self.root):
+            self.assertEqual(sync.prepare(mw, tp), 0)
+            self.assertEqual(sync.main("finish"), 0)
+            head = self.git("rev-parse", "HEAD")
+            self.assertEqual(self.git("show", "-s", "--format=%P", head), f"{mw} {tp}")
+            status, body = sync.render(mw, tp, head, [])
+            self.assertEqual(status, 0)
+            self.assertIn("item", body)
+            self.assertNotIn("- fix:", body)
+            updated = sync.replace_block("Manual notes", body)
+            self.assertEqual(sync.replace_block(updated, body), updated)
+            self.assertTrue(updated.endswith("Manual notes"))
+            with self.assertRaises(ValueError):
+                sync.replace_block(sync.START, body)
+            with patch.object(sync, "fetch", return_value=tp), patch.object(preflight, "check"):
+                with self.assertRaisesRegex(ValueError, "advanced"):
+                    sync.publish(mw, head, body)
+
+    def test_conflict_requires_resolution(self):
+        mw, tp = self.sync_base()
+        self.git("switch", "--detach", tp)
+        tp = self.commit("shared", "TP")
+        self.git("switch", "--detach", mw)
+        mw = self.commit("shared", "MW")
+        with contextlib.chdir(self.root):
+            self.assertEqual(sync.prepare(mw, tp), 1)
+            with self.assertRaisesRegex(ValueError, "Resolve conflicts"):
+                sync.finish(mw, tp)
+            self.assertEqual(self.git("rev-parse", "HEAD"), mw)
+            self.assertTrue(self.git("ls-files", "-u"))
+
+    def test_unexpected_journal_edit_stops_before_merge(self):
+        mw, tp = self.sync_base()
+        mw = self.commit("Changelog/changelogPirate.yml", "Entries: []\n# local edit")
+        with contextlib.chdir(self.root):
+            with self.assertRaisesRegex(ValueError, "Local edits"):
+                sync.prepare(mw, tp)
+            self.assertEqual(self.git("rev-parse", "HEAD"), mw)
+            self.assertEqual(self.git("status", "--porcelain"), "")

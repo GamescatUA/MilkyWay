@@ -9,13 +9,17 @@ def read(*cmd):
     return subprocess.check_output(cmd, encoding="utf-8").strip()
 
 
-def check(publish):
+def remotes():
     for remote, repo in (("origin", "MilkyWaySS14/MilkyWay"), ("tp", "SpaceStationUA/Goob-Station")):
         for flags in ([], ["--push"]):
             url = read("git", "remote", "get-url", "--all", *flags, remote)
             if not re.fullmatch(r"(?:https://github\.com/|git@github\.com:|ssh://git@github\.com/)"
                                 + re.escape(repo) + r"(?:\.git)?/?", url, re.I):
                 raise ValueError(f"Unexpected or multiple {remote} URLs")
+
+
+def check(publish):
+    remotes()
     name = read("git", "config", "--local", "--get", "user.name")
     email = read("git", "config", "--local", "--get", "user.email")
     if not name or not email:

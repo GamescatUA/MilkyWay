@@ -15,9 +15,15 @@ jobs:
       - uses: actions/checkout@v4.2.2
         with:
           persist-credentials: false
-          sparse-checkout: Tools/MilkyWay/upstream
+          sparse-checkout: |
+            Tools/MilkyWay/upstream
+            Resources/Prototypes
+            Resources/Locale
+            Resources/Changelog
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
       - run: python -m pip install PyYAML==6.0.3
       - run: python -m unittest discover -s Tools/MilkyWay/upstream -v
+      - run: python -X utf8 Tools/MilkyWay/upstream/review.py HEAD HEAD HEAD
+      - run: python -X utf8 Tools/MilkyWay/upstream/collect_changelog.py HEAD HEAD HEAD

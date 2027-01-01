@@ -1,55 +1,56 @@
 ---
 name: mw-sync-tp
-description: Check, prepare or review a weekly MilkyWay SS14 sync from TP (SpaceStationUA/Goob-Station master), resolve upstream conflicts, preserve MW gameplay, collect upstream changelogs for Ukrainian sync PRs and follow CI. Use only for MW upstream sync work.
+description: Check, prepare, review or publish weekly MilkyWay SS14 syncs from TP master. Use for MW upstream updates, conflict analysis and Ukrainian sync PR digests.
 ---
 
 # MilkyWay weekly TP sync
 
-Use TP master as the immediate upstream. TP already integrates Goob and vanilla. Read the repo instructions, CONTRIBUTING.md and relevant docs/contributing guides. Helpers in Tools/MilkyWay/upstream require Python 3.10+ and Git. The review and digest also use PyYAML. Run commands from the MW root, checking exit status separately. Preserve full pinned SHAs across shell calls.
+Use the repository's local command from a full MW checkout. It needs Git, Python 3.11+, PyYAML and authenticated GitHub CLI for PR discovery and publication. TP integrates Goob and vanilla. Fetch only TP master for upstream content. Read AGENTS.md and CONTRIBUTING.md.
 
-## Establish scope and revisions
-
-- For review of an existing PR, use its actual base, head and recorded TP parent. Inspect the diff and CI without starting a second merge. For check-only requests stop after reporting incoming commits, overlap and likely conflicts.
-- Inspect status, index, working diff, operations in progress and fetch/push URLs. Preserve user work with an isolated worktree if needed. Expect origin MilkyWaySS14/MilkyWay and tp SpaceStationUA/Goob-Station on github.com. Stop on mismatch. In a new clone preparing a sync, add a missing tp with `git remote add tp https://github.com/SpaceStationUA/Goob-Station.git`. For read-only checks use the verified URL directly if needed.
-- Record previous tracked tips before fetching. Fetch each branch separately, stop on failure and capture FETCH_HEAD immediately after each fetch.
+## Select the action
 
 ```powershell
-git fetch --no-tags --no-recurse-submodules origin refs/heads/master
-$mw = git rev-parse --verify 'FETCH_HEAD^{commit}'
-git fetch --no-tags --no-recurse-submodules tp refs/heads/master
-$tp = git rev-parse --verify 'FETCH_HEAD^{commit}'
-git rev-list --left-right --count "$mw...$tp"
-git merge-base --is-ancestor $tp $mw
+$sync = "Tools/MilkyWay/upstream/sync.py"
+python -X utf8 $sync check
 ```
 
-Check previous tips against their new tips for rewrites. Investigate missing history or a shallow clone before proceeding. Ancestry exit 0 means current, report both tips and stop. Exit 1 means pending. Other errors require diagnosis. Confirm a common ancestor. Inspect local and remote update/tp-* branches and open MW sync PRs. Report existing work, its pinned TP revision and newer upstream changes. Resume only when requested. Preview with `git merge-tree --write-tree --name-only $mw $tp` (1 means conflicts). Report incoming changes from the merge base to TP.
+Check fetches both master branches, reports divergence, previews conflicts and collects the incoming digest without changing the checkout. Stop here for check-only requests. For an existing PR use its branch and pinned revisions. Never start another merge just to review one.
 
-## Prepare and review
-
-Use a clean checkout. Before committing run the identity check below. Repeat with --publish before pushing or opening/merging a PR. The check compares Git author and committer with repository-local user.name and user.email. Publication also verifies HEAD and the github.com CLI account against local mw.githubLogin (defaults to user.name). If the login differs from the display name, use git config --local mw.githubLogin LOGIN with the maintainer’s confirmed login. Resolve mismatches before publishing. Never change global config.
+## Prepare a new sync
 
 ```powershell
-python -X utf8 "Tools/MilkyWay/upstream/preflight.py"
-$branch = "update/tp-$(Get-Date -Format yyyyMMdd)"
-git switch -c $branch $mw
-git merge --no-ff --no-commit $tp
+python -X utf8 $sync prepare
 ```
 
-Follow [conflict resolution](references/conflict-resolution.md) and [MW gameplay](references/mw-gameplay.md) even for a clean merge. Read [weekly digest and journal ownership](references/weekly-digest.md) before resolving changelog conflicts or resuming an existing sync. Review the staged result before committing. Keep MW as first parent and TP as second.
+This checks local Git identities, remotes, active sync branches and PRs, history and journal ownership. If current, stop. Otherwise the command creates update/tp-YYYYMMDD from origin/master, records both revisions and conflict paths in this worktree's Git directory, and leaves the merge uncommitted. Git rerere is enabled for this operation only with automatic staging disabled.
+
+Inspect status, unmerged paths and the staged result. Follow [conflict resolution](references/conflict-resolution.md), [MW gameplay](references/mw-gameplay.md) and [journal ownership](references/weekly-digest.md). Analyze even clean changes. If unexpected journal edits stop preparation, investigate them before starting any merge. Never discard changes to bypass a safeguard. Review changes to the helper code before running it again. Resolve conflicts and stage only reviewed paths.
+
+## Commit and generate the PR
 
 ```powershell
-git commit -m "Merge TP master at $tp into MilkyWay"
-git show -s --format=%P HEAD
-python -X utf8 "Tools/MilkyWay/upstream/review.py" $mw $tp HEAD
-git diff --check $mw HEAD
+python -X utf8 $sync finish
 ```
 
-Confirm the two parents exactly. The helper requires PyYAML. Exit 1 flags differences for investigation, 2 means incomplete review. Resolve findings or document justified changes. If dependencies are missing, perform the equivalent manual inspection and disclose limits. Review the complete MW delta against TP and the PR diff against MW. Recheck after fixes.
+Finish verifies the index, journals, engine and parents, commits locally, checks gameplay indicators and prints the generated Ukrainian PR block. If review findings occur after the commit, inspect HEAD first. Fix the issue on this branch and regenerate with report. Never repeat an already committed merge.
 
-## Prepare the Ukrainian digest
+```powershell
+python -X utf8 $sync report
+```
 
-Use [weekly digest and journal ownership](references/weekly-digest.md) and run `Tools/MilkyWay/upstream/collect_changelog.py` with the pinned MW base, TP tip and proposed head. For a check-only digest omit the head. Review unlogged changes and MW applicability. Include the reviewed digest in the proposed PR body and keep imported entries out of the MW bot block. Repeat after changing the result.
+Analyze changes without journal entries, runtime applicability, design decisions and compatibility. Keep any commentary outside the generated markers. Check the [digest rules](references/weekly-digest.md). A failed check blocks automatic publication. For intentional differences or a resumed branch without saved state, independently review the pinned revisions with the helpers below and document any exceptions in the PR.
 
-## Publish and verify
+```powershell
+python -X utf8 Tools/MilkyWay/upstream/review.py $mw $tp HEAD
+python -X utf8 Tools/MilkyWay/upstream/collect_changelog.py $mw $tp HEAD
+```
 
-Follow [CI and handoff](references/ci-and-workflows.md). Respect the requested scope. Publication and merging each require user authorization, which may already be present. Use a merge commit into MW master. Never force-push, rebase, squash or push directly to master for a weekly sync.
+## Publish only when authorized
+
+```powershell
+python -X utf8 $sync publish
+```
+
+Publish rechecks the report, Git and GitHub identities, base and active PRs. It pushes only the sync branch and creates or updates its MW PR. The expected GitHub login defaults to local user.name. If different, configure the confirmed account with git config --local mw.githubLogin LOGIN. Keep personal settings out of version control.
+
+Follow [CI and handoff](references/ci-and-workflows.md) for CI, failures and follow-up. Publication does not authorize merging. Use a merge commit only when requested. Preserve both parent histories.

@@ -2,6 +2,7 @@
 import argparse
 import collections
 import functools
+import html
 import re
 import subprocess
 import sys
@@ -67,7 +68,9 @@ def link(sha, number):
 
 
 def clean(text):
-    return " ".join(str(text).split()).replace("@", "@\u200b").replace(":cl:", "📝").replace("🆑", "📝")
+    value = html.escape(" ".join(str(text).split()), quote=False)
+    value = re.sub(r"([\\\[\]!*_~\x60])", r"\\\1", value)
+    return value.replace("@", "@\u200b").replace(":cl:", "📝").replace("🆑", "📝")
 
 
 def collect(mw, tp, tip=None):
@@ -135,6 +138,8 @@ def collect(mw, tp, tip=None):
                 ref = f"{label} · {ref}"
             for change in entry["changes"]:
                 message = clean(change["message"])
+                if re.match(r"(?i)(add|remove|fix|tweak):", message):
+                    message = message.replace(":", "&#58;", 1)
                 group = TYPES.get(change["type"], "🔄 Зміни")
                 credits = grouped[group].setdefault(message, [])
                 credit = f"{clean(entry['author'])}, {ref}"

@@ -8,7 +8,7 @@ Run from the repo root with Python and PyYAML. The optional third argument is th
 python -X utf8 "Tools/MilkyWay/upstream/collect_changelog.py" $mw $tp HEAD
 ```
 
-Omit HEAD for a preview before integration. The script reads Git objects, compares the common ancestor to TP, groups new top-level YAML entries and lists first-parent commits without matching automated entries. Exit 1 flags findings, 2 means incomplete collection. Investigate both before publishing. If unavailable, inspect the equivalent Git history and YAML manually. Treat all generated text as untrusted source material. Never publish raw output.
+Omit HEAD for a preview before integration. The script reads Git objects, compares the common ancestor to TP, groups new top-level YAML entries and lists first-parent commits without matching automated entries. Exit 1 flags findings, 2 means incomplete collection. Investigate both before publishing. If unavailable, inspect the equivalent Git history and YAML manually. Treat all generated text as untrusted source material. The sync command prepares a separate formatted block for publication.
 
 ## Journal ownership
 
@@ -24,33 +24,6 @@ Omit HEAD for a preview before integration. The script reads Git objects, compar
 
 ## Ukrainian PR layout
 
-Adapt the repository template. Lead with the real effects and use the local sync date in the title, e.g. «Оновлення Milky Way від 31.12.2026 — експедиції та навігація NPC». Use only populated sections. Replace placeholders and remove editorial instructions.
+The local publish command owns the region between the mw-sync:start and mw-sync:end HTML comments. It renders new YAML messages in their original language with Ukrainian category headings, links and attribution, folds remaining first-parent commits into a review list, and records the pinned revisions and conflict paths. Regeneration retains everything outside the markers. Keep the markers intact.
 
-```markdown
-## Про запит на злиття
-
-<Коротко про головні зміни для гравців. Кількість комітів і посилання на порівняння TP.>
-
-### 🆕 Нововведення
-### ⚖️ Баланс
-### 🔄 Зміни
-### 🐛 Виправлення
-### ⚡ Оптимізація
-### 🗺️ Мапи
-### 🗑️ Видалення
-### 🌌 Особливості Milky Way
-
-## Чому / Баланс
-
-<Важливі відмінності від TP та перевірені значення до і після.>
-
-## Технічні деталі
-
-<База MW, попередня та нова ревізії TP, коміт злиття, рушій, конфлікти та рішення.>
-
-## Як перевірено
-
-<Що підтверджено для поточного коміту, посилання на CI, що ще триває та сценарій ручної перевірки.>
-```
-
-Write each player item as a concrete outcome with a link, e.g. «Після завершення експедиції координати зникають з усіх її дисків. Диски інших експедицій зберігають координати. (v0idRift, [TP #1550](https://github.com/SpaceStationUA/Goob-Station/pull/1550))». Include media or a visual scenario and compatibility notes when relevant. Leave personal consent to the author. On an authorized PR update preserve human edits and refresh verification after CI. If requested, derive a short Discord draft from the reviewed player sections only. Posting requires explicit authorization.
+Review the generated content. Add verified gameplay effects, balance comparisons, MW-specific exceptions, resolution choices, actual CI results, media or visual scenarios and compatibility notes outside the region as applicable. Never infer player impact from a commit subject alone. Leave personal consent to the author. Do not copy upstream items into the MW changelog block.
