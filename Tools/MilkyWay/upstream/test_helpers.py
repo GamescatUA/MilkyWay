@@ -210,8 +210,9 @@ class SyncTests(unittest.TestCase):
             sync.finish(mw, upstream)
             state = json.loads(sync.state_path().read_text())
             state[preflight.LEGACY_REMOTE] = state.pop("upstream")
-            sync.state_path().write_text(json.dumps(state))
             self.git("branch", "-m", sync.PREFIXES[1] + branch[-8:])
+            legacy = Path(".git") / f"mw-{preflight.LEGACY_REMOTE}-{branch[-8:]}.json"
+            legacy.write_text(json.dumps(state), encoding="utf-8")
             self.assertEqual(sync.main("report"), 0)
 
     def test_conflict_requires_resolution(self):
