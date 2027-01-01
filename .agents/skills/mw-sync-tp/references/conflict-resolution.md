@@ -1,7 +1,0 @@
-# Merge review
-
-- Inspect unmerged paths with `git diff --name-only --diff-filter=U`. Compare index stages 1 (base), 2 (MW) and 3 (TP) where present. Trace renames and deletions. Optional repo-local rerere with autoupdate disabled can save recurring resolutions. Review any reused edits before staging.
-- Preserve TP fixes and APIs while retaining MW intent. Avoid blanket ours/theirs resolutions. Prefer _MilkyWay files for new content. Mark new shared edits with MW and a reason. Keep existing MilkyWay, Pirate and Goobstation attribution. Review overlapping files and upstream additions that can bypass MW overrides.
-- Compare `git ls-tree <ref> RobustToolbox`, .gitmodules and .github/workflows/no-submodule-update.yml at MW, TP and the proposed result. A coordinated upstream engine bump should carry the matching TP gitlink, expected SHA, path, URL and branch. Never stage a local submodule checkout by accident or weaken the pin check. Investigate mismatches before publication.
-- Stage resolved paths individually. Check `git ls-files -u` is empty, inspect `git diff --cached` and `git diff --cached --check`. Distinguish upstream whitespace from new resolution errors. Keep unresolved design choices on the branch and report paths and competing behaviors.
-- Inspect `git diff $tp HEAD` for lost MW overrides and `git diff $mw HEAD` for incoming behavior. For later fixes confirm both pinned revisions remain ancestors of the proposed tip.

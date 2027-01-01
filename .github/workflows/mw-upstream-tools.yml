@@ -4,7 +4,7 @@ on:
   pull_request:
     paths:
       - 'Tools/MilkyWay/upstream/**'
-      - '.agents/skills/mw-sync-tp/**'
+      - '.agents/skills/mw-sync-upstream/**'
       - '.github/workflows/mw-upstream-tools.yml'
 permissions:
   contents: read

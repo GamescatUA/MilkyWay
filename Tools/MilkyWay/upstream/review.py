@@ -1,4 +1,4 @@
-"""Compare committed MW lobby settings, shared paths and Fluent keys without checkout."""
+"""Compare lobby settings, file paths and Fluent keys in Git commits."""
 import collections
 import re
 import subprocess
@@ -7,7 +7,7 @@ import sys
 try:
     import yaml
 except ImportError:
-    print("Incomplete review: PyYAML unavailable", file=sys.stderr)
+    print("The review requires PyYAML.", file=sys.stderr)
     sys.exit(2)
 
 
@@ -27,7 +27,7 @@ def blobs(names):
     if not names:
         return
     if any("\n" in name for name in names):
-        raise ValueError("Unexpected newline in prototype path")
+        raise ValueError("A prototype path contains a newline.")
     data = subprocess.check_output(["git", "cat-file", "--batch"],
                                    input=("\n".join(names) + "\n").encode())
     pos = 0
@@ -57,10 +57,10 @@ def selected(ref):
             if doc is None:
                 continue
             if not isinstance(doc, yaml.SequenceNode):
-                raise ValueError(f"Unexpected prototype format in {path}")
+                raise ValueError(f"Expected a YAML sequence in {path}.")
             for item in doc.value:
                 if not isinstance(item, yaml.MappingNode):
-                    raise ValueError(f"Unexpected prototype in {path}")
+                    raise ValueError(f"Expected a YAML mapping in {path}.")
                 pairs = [(k.value, v.value) for k, v in item.value]
                 row = dict(pairs)
                 kind = row.get("type")
@@ -71,12 +71,12 @@ def selected(ref):
                 value = row.get(field, "false" if kind == "gamePreset" else None)
                 if (not name or (kind, name) in seen or len(row) != len(pairs)
                         or "parent" in row or "<<" in row or str(value).lower() not in ("true", "false")):
-                    raise ValueError(f"Inspect ambiguous {kind} {name} in {path}")
+                    raise ValueError(f"Check the fields for {kind} {name} in {path}.")
                 seen.add((kind, name))
                 if value.lower() == "true":
                     flags[field].add(name)
     if {kind for kind, _ in seen} != set(fields):
-        raise ValueError(f"Missing prototype category at {ref}")
+        raise ValueError(f"Check the species and game presets at {ref}.")
     return flags
 
 
@@ -94,12 +94,12 @@ def main(base, upstream, tip):
         return set(git("diff", "--no-renames", "--name-only", "-z", start, end).split("\0")) - {""}
 
     common = git("merge-base", base, upstream).strip()
-    print("Changed on both sides since", common[:12])
+    print("Both branches changed these files since", common[:12])
     for path in sorted(files(common, upstream) & files(common, base)):
         print(" ", path)
     issues = duplicates(tip) - duplicates(base)
     for path, key in sorted(issues):
-        print("New duplicate Fluent key:", path, key)
+        print("The file contains a new duplicate Fluent key.", path, key)
     before, after = selected(base), selected(tip)
     for field, names in after.items():
         print(f"{field} ({len(names)}):", ", ".join(sorted(names)))
@@ -109,7 +109,7 @@ def main(base, upstream, tip):
 
 if __name__ == "__main__":
     if len(sys.argv) != 4:
-        print("Usage: python review.py MW_BASE TP_TIP MERGE_TIP")
+        print("Usage: python review.py MW_BASE UPSTREAM_TIP MERGE_TIP")
         sys.exit(2)
     try:
         result = main(*(git("rev-parse", "--verify", "--end-of-options", ref + "^{commit}").strip()

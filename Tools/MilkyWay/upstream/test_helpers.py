@@ -23,7 +23,7 @@ class SyncTests(unittest.TestCase):
         self.git("config", "user.email", "maintainer@example.invalid")
         self.git("config", "commit.gpgsign", "false")
         self.git("remote", "add", "origin", "https://github.com/MilkyWaySS14/MilkyWay.git")
-        self.git("remote", "add", "tp", "git@github.com:SpaceStationUA/Goob-Station.git")
+        self.git("remote", "add", "upstream", "git@github.com:SpaceStationUA/Goob-Station.git")
 
     def git(self, *args):
         return subprocess.check_output(["git", *args], cwd=self.root, text=True).strip()
@@ -41,6 +41,15 @@ class SyncTests(unittest.TestCase):
                               cwd=self.root, capture_output=True, encoding="utf-8")
         self.assertEqual(proc.returncode, status, proc.stderr + proc.stdout)
         return proc.stdout
+
+    def test_remote_names(self):
+        with contextlib.chdir(self.root):
+            self.assertEqual(preflight.remotes(), "upstream")
+            self.git("remote", "rename", "upstream", preflight.LEGACY_REMOTE)
+            self.assertEqual(preflight.remotes(), preflight.LEGACY_REMOTE)
+            self.git("remote", "add", "upstream", "https://github.com/example/other")
+            with self.assertRaisesRegex(ValueError, "upstream"):
+                preflight.remotes()
 
     def test_identity(self):
         self.git("config", "mw.githubLogin", "test-login")
@@ -64,14 +73,14 @@ class SyncTests(unittest.TestCase):
         base = self.commit(pirate, "Entries: []")
         mw = self.commit("Changelog/changelogMilkyWay.yml", entry)
         self.git("checkout", "-q", "--detach", base)
-        tp = self.commit(pirate, entry.replace("local", "incoming"), "Automated changelog - (#32)")
+        upstream = self.commit(pirate, entry.replace("local", "incoming"), "Automated changelog - (#32)")
         self.git("merge", "-qm", "merge", mw)
-        report = self.helper("collect_changelog.py", mw, tp, "HEAD")
+        report = self.helper("collect_changelog.py", mw, upstream, "HEAD")
         self.assertIn("pull/32", report)
         self.assertEqual(report.count("incoming"), 1)
         self.assertNotIn("local", report)
         self.commit(pirate, "Entries: []")
-        self.assertIn("ID 1", self.helper("collect_changelog.py", mw, tp, "HEAD", status=1))
+        self.assertIn("ID 1", self.helper("collect_changelog.py", mw, upstream, "HEAD", status=1))
 
     def test_nested_upstream_journals(self):
         entry = "Entries:\n- author: Test\n  id: 1\n  changes: [{type: Fix, message: local}]\n"
@@ -85,9 +94,9 @@ class SyncTests(unittest.TestCase):
         url = "https://github.com/space-wizards/space-station-14/pull/42"
         self.commit(vanilla, entry.replace("local", "shared change") + f"  url: {url}\n")
         self.commit(goob, entry.replace("local", "shared change"), "Automated changelog - (#77)")
-        tp = self.commit(pirate, entry.replace("local", "pirate fix"), "Automated changelog - (#12)")
+        upstream = self.commit(pirate, entry.replace("local", "pirate fix"), "Automated changelog - (#12)")
         self.git("merge", "-qm", "merge", mw)
-        report = self.helper("collect_changelog.py", mw, tp, "HEAD")
+        report = self.helper("collect_changelog.py", mw, upstream, "HEAD")
         self.assertIn(url, report)
         self.assertIn("Goob", report)
         self.assertNotIn("pull/77", report)
@@ -95,12 +104,12 @@ class SyncTests(unittest.TestCase):
         self.assertIn("pull/12", report)
         self.assertNotIn("local", report)
 
-        # Even when TP has no new entries, detect damaged history and MW contamination.
+        # Check both histories when upstream has no new entries.
         merged = self.git("rev-parse", "HEAD")
         self.commit(goob, "Entries: []")
         self.commit(vanilla, "Entries: []")
         self.commit(local, entry.replace("local", "pirate fix"))
-        report = self.helper("collect_changelog.py", merged, tp, "HEAD", status=1)
+        report = self.helper("collect_changelog.py", merged, upstream, "HEAD", status=1)
         self.assertIn(goob, report)
         self.assertIn(vanilla, report)
         self.assertIn("журнал MW", report)
@@ -130,19 +139,19 @@ class SyncTests(unittest.TestCase):
         base = self.commit("Changelog/changelogPirate.yml", "Entries: []")
         mw = self.commit("Changelog/changelogMilkyWay.yml", "Entries: []")
         self.git("switch", "--detach", base)
-        tp = self.commit("Changelog/changelogPirate.yml",
+        upstream = self.commit("Changelog/changelogPirate.yml",
                          "Entries:\n- id: 1\n  author: Test\n  changes: [{type: Fix, message: 'fix: item'}]")
         self.git("switch", "--detach", mw)
-        return mw, tp
+        return mw, upstream
 
     def test_prepare_finish_report_and_publish(self):
-        mw, tp = self.sync_base()
+        mw, upstream = self.sync_base()
         with contextlib.chdir(self.root):
-            self.assertEqual(sync.prepare(mw, tp), 0)
+            self.assertEqual(sync.prepare(mw, upstream), 0)
             self.assertEqual(sync.main("finish"), 0)
             head = self.git("rev-parse", "HEAD")
-            self.assertEqual(self.git("show", "-s", "--format=%P", head), f"{mw} {tp}")
-            status, body = sync.render(mw, tp, head, [])
+            self.assertEqual(self.git("show", "-s", "--format=%P", head), f"{mw} {upstream}")
+            status, body = sync.render(mw, upstream, head, [])
             self.assertEqual(status, 0)
             self.assertIn("item", body)
             self.assertNotIn("- fix:", body)
@@ -151,19 +160,19 @@ class SyncTests(unittest.TestCase):
             self.assertTrue(updated.endswith("Manual notes"))
             with self.assertRaises(ValueError):
                 sync.replace_block(sync.START, body)
-            with patch.object(sync, "fetch", return_value=tp), patch.object(preflight, "check"):
+            with patch.object(sync, "fetch", return_value=upstream), patch.object(preflight, "check"):
                 with self.assertRaisesRegex(ValueError, "advanced"):
                     sync.publish(mw, head, body)
 
     def test_publication_creates_then_updates_one_pr(self):
-        mw, tp = self.sync_base()
+        mw, upstream = self.sync_base()
         # Push only to a disposable local bare repository. Simulate the GitHub CLI.
         with tempfile.TemporaryDirectory() as repo:
             remote = Path(repo) / "origin.git"
             self.git("init", "--bare", str(remote))
             with contextlib.chdir(self.root):
-                self.assertEqual(sync.prepare(mw, tp), 0)
-                sync.finish(mw, tp)
+                self.assertEqual(sync.prepare(mw, upstream), 0)
+                sync.finish(mw, upstream)
                 self.git("remote", "set-url", "origin", str(remote))
                 self.git("push", "origin", f"{mw}:refs/heads/master")
                 head = self.git("rev-parse", "HEAD")
@@ -192,24 +201,37 @@ class SyncTests(unittest.TestCase):
                 self.assertEqual(self.git("rev-parse", "origin/master"), mw)
                 self.assertEqual(self.git("rev-parse", "origin/" + branch), head)
 
+    def test_previous_branch_and_saved_state(self):
+        mw, upstream = self.sync_base()
+        with contextlib.chdir(self.root):
+            self.assertEqual(sync.prepare(mw, upstream), 0)
+            branch = self.git("branch", "--show-current")
+            self.assertTrue(branch.startswith("update/upstream-"))
+            sync.finish(mw, upstream)
+            state = json.loads(sync.state_path().read_text())
+            state[preflight.LEGACY_REMOTE] = state.pop("upstream")
+            sync.state_path().write_text(json.dumps(state))
+            self.git("branch", "-m", sync.PREFIXES[1] + branch[-8:])
+            self.assertEqual(sync.main("report"), 0)
+
     def test_conflict_requires_resolution(self):
-        mw, tp = self.sync_base()
-        self.git("switch", "--detach", tp)
-        tp = self.commit("shared", "TP")
+        mw, upstream = self.sync_base()
+        self.git("switch", "--detach", upstream)
+        upstream = self.commit("shared", "upstream")
         self.git("switch", "--detach", mw)
         mw = self.commit("shared", "MW")
         with contextlib.chdir(self.root):
-            self.assertEqual(sync.prepare(mw, tp), 1)
+            self.assertEqual(sync.prepare(mw, upstream), 1)
             with self.assertRaisesRegex(ValueError, "Resolve conflicts"):
-                sync.finish(mw, tp)
+                sync.finish(mw, upstream)
             self.assertEqual(self.git("rev-parse", "HEAD"), mw)
             self.assertTrue(self.git("ls-files", "-u"))
 
     def test_unexpected_journal_edit_stops_before_merge(self):
-        mw, tp = self.sync_base()
+        mw, upstream = self.sync_base()
         mw = self.commit("Changelog/changelogPirate.yml", "Entries: []\n# local edit")
         with contextlib.chdir(self.root):
             with self.assertRaisesRegex(ValueError, "Local edits"):
-                sync.prepare(mw, tp)
+                sync.prepare(mw, upstream)
             self.assertEqual(self.git("rev-parse", "HEAD"), mw)
             self.assertEqual(self.git("status", "--porcelain"), "")

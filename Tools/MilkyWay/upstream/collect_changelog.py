@@ -1,4 +1,4 @@
-"""Read pinned Git objects and prepare Ukrainian review notes for a TP sync."""
+"""Create a Ukrainian digest from the upstream history."""
 import argparse
 import collections
 import functools
@@ -9,12 +9,14 @@ import sys
 
 import yaml
 
+from preflight import UPSTREAM_REPO
+
 ROOT = "Resources/Changelog/"
 LOCAL = ROOT + "changelogMilkyWay.yml"
-TP = ROOT + "changelogPirate.yml"
-URL = "https://github.com/SpaceStationUA/Goob-Station"
+PRIMARY = ROOT + "changelogPirate.yml"
+URL = f"https://github.com/{UPSTREAM_REPO}"
 UPSTREAM = {
-    TP: ("TP", URL),
+    PRIMARY: ("Апстрім", URL),
     ROOT + "GoobChangelog.yml": ("Goob", "https://github.com/Goob-Station/Goob-Station"),
     ROOT + "Changelog.yml": ("Ваніла", "https://github.com/space-wizards/space-station-14"),
 }
@@ -47,14 +49,14 @@ def entries(ref, path):
 
 
 def sources(span, path):
-    # Attribute added IDs only when the introducing commit identifies a TP PR.
+    # Use a PR number only when the upstream bot identifies the PR.
     patch = git("log", "--first-parent", "--reverse", "--diff-merges=first-parent",
                 "--format=@@commit %H %s", "-U0", span, "--", path)
     result = {}
     for line in patch.splitlines():
         if line.startswith("@@commit "):
             _, sha, subject = line.split(" ", 2)
-            match = BOT.fullmatch(subject) if path == TP else None
+            match = BOT.fullmatch(subject) if path == PRIMARY else None
             source = (sha, match[1] if match else None)
         elif match := re.fullmatch(r"\+\s*(?:-\s+)?id:\s*(\d+)\s*", line):
             result[int(match[1])] = source
@@ -63,7 +65,7 @@ def sources(span, path):
 
 def link(sha, number):
     if number:
-        return f"[TP #{number}]({URL}/pull/{number})"
+        return f"[Апстрім #{number}]({URL}/pull/{number})"
     return f"[{sha[:10]}]({URL}/commit/{sha})"
 
 
@@ -73,12 +75,12 @@ def clean(text):
     return value.replace("@", "@\u200b").replace(":cl:", "📝").replace("🆑", "📝")
 
 
-def collect(mw, tp, tip=None):
-    bases = git("merge-base", "--all", mw, tp).splitlines()
+def collect(mw, upstream, tip=None):
+    bases = git("merge-base", "--all", mw, upstream).splitlines()
     if len(bases) != 1:
-        raise ValueError("Потрібна однозначна спільна база MW і TP")
+        raise ValueError("MW та апстрім повинні мати одну спільну базу.")
     old, = bases
-    span = f"{old}..{tp}"
+    span = f"{old}..{upstream}"
     count = git("rev-list", "--count", span).strip()
     n = int(count)
     noun = "комітів"
@@ -87,36 +89,36 @@ def collect(mw, tp, tip=None):
             noun = "коміт"
         elif 2 <= n % 10 <= 4:
             noun = "коміти"
-    print(f"**{count} {noun} TP** · [Порівняння]({URL}/compare/{old}...{tp})")
+    print(f"**{count} {noun} з апстріму** · [Порівняння]({URL}/compare/{old}...{upstream})")
     warnings = []
     if tip:
-        for parent in (mw, tp):
+        for parent in (mw, upstream):
             if git("merge-base", parent, tip).strip() != parent:
                 raise ValueError("Результат не містить обох закріплених ревізій")
         if LOCAL not in files(mw):
             warnings.append("У базі MW ще немає окремого журналу. Перевірте базову ревізію.")
         if git("diff", "--name-only", mw, tip, "--", LOCAL):
             warnings.append("Змінено власний журнал MW. Звірте з базою MW.")
-        # Compare whole files, including historical records outside this week's delta.
-        for path in git("diff", "--no-renames", "--name-only", tp, tip, "--", *UPSTREAM).splitlines():
-            warnings.append(f"{path} відрізняється від версії в TP. Перевірте перенесення записів.")
+        # Check all records, including records from earlier updates.
+        for path in git("diff", "--no-renames", "--name-only", upstream, tip, "--", *UPSTREAM).splitlines():
+            warnings.append(f"{path} відрізняється від версії в апстрімі. Перевірте перенесення записів.")
     else:
         print("Попередній огляд без перевірки результату злиття.")
 
     grouped = collections.defaultdict(dict)
     covered = set()
     changed = set(git("diff", "--name-only", "--no-renames", span, "--", ROOT).splitlines())
-    for path in sorted(changed & (files(old) | files(tp))):
+    for path in sorted(changed & (files(old) | files(upstream))):
         if path == LOCAL:
-            warnings.append("TP торкається власного журналу MW.")
+            warnings.append("Апстрім змінює журнал MW.")
             continue
-        before, after = entries(old, path), entries(tp, path)
+        before, after = entries(old, path), entries(upstream, path)
         current = entries(mw, path)
         merged = entries(tip, path) if tip else after
         origin = sources(span, path)
         for key in before:
             if after.get(key) != before[key]:
-                warnings.append(f"{path} ID {key} змінено або вилучено у TP.")
+                warnings.append(f"{path} ID {key} змінився або зник в апстрімі.")
         for key, entry in after.items():
             if key in before or current.get(key) == entry:
                 continue
@@ -128,13 +130,13 @@ def collect(mw, tp, tip=None):
             sha, number = origin.get(key, (None, None))
             if number:
                 covered.add(number)
-            ref = link(sha, number) if sha else f"[{path} #{key}]({URL}/blob/{tp}/{path})"
+            ref = link(sha, number) if sha else f"[{path} #{key}]({URL}/blob/{upstream}/{path})"
             label, repo = UPSTREAM.get(path, (path, URL))
-            # A TP import commit is a fallback when the original PR is unknown.
+            # Use the upstream commit if the entry has no link to the original PR.
             url = entry.get("url") or ""
             if re.fullmatch(re.escape(repo) + r"/pull/[0-9]+", url, re.IGNORECASE):
                 ref = f"[{label} #{url.rsplit('/', 1)[1]}]({url})"
-            elif path != TP:
+            elif path != PRIMARY:
                 ref = f"{label} · {ref}"
             for change in entry["changes"]:
                 message = clean(change["message"])
@@ -176,7 +178,7 @@ def collect(mw, tp, tip=None):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mw_base")
-    parser.add_argument("tp_tip")
+    parser.add_argument("upstream_tip")
     parser.add_argument("merge_tip", nargs="?")
     args = parser.parse_args()
     try:

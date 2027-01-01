@@ -1,4 +1,4 @@
-"""Local weekly TP sync. Only publish writes to GitHub. Never merge a PR."""
+"""Update MW from upstream. Only the publish command writes to GitHub. This script never merges a PR."""
 import argparse
 import contextlib
 import datetime
@@ -15,6 +15,7 @@ import preflight
 import review
 
 REPO = "MilkyWaySS14/MilkyWay"
+PREFIXES = ("update/upstream-", f"update/{preflight.LEGACY_REMOTE}-")
 START = "<!-- mw-sync:start -->"
 END = "<!-- mw-sync:end -->"
 ENGINE = ("RobustToolbox", ".gitmodules", ".github/workflows/no-submodule-update.yml")
@@ -38,122 +39,123 @@ def fetch(remote):
     previous = git("for-each-ref", "--format=%(objectname)", ref)
     git("fetch", "--no-tags", "--no-recurse-submodules", remote, f"refs/heads/master:{ref}")
     tip = git("rev-parse", "--verify", ref)
-    require(not previous or ancestor(previous, tip), f"Review rewritten {remote}/master")
+    require(not previous or ancestor(previous, tip), f"Check the history of {remote}/master. The previous revision is no longer an ancestor.")
     return tip
 
 
 def pending():
-    return json.loads(preflight.read("gh", "pr", "list", "--repo", REPO, "--base", "master",
+    prs = json.loads(preflight.read("gh", "pr", "list", "--repo", REPO, "--base", "master",
                                      "--state", "open", "--limit", "1000", "--json",
-                                     "headRefName,url", "--jq",
-                                     '[.[] | select(.headRefName | startswith("update/tp-"))]'))
+                                     "headRefName,url"))
+    return [pr for pr in prs if pr["headRefName"].startswith(PREFIXES)]
 
 
 def state_path():
     branch = git("branch", "--show-current")
-    require(re.fullmatch(r"update/tp-[0-9]{8}", branch), "Expected update/tp-YYYYMMDD branch")
+    require(any(re.fullmatch(re.escape(prefix) + r"[0-9]{8}", branch) for prefix in PREFIXES),
+            "Use the branch that prepare created.")
     return Path(git("rev-parse", "--git-path", f"mw-{branch.split('/')[-1]}.json"))
 
 
 def clean():
-    require(not git("status", "--porcelain", "--ignore-submodules=all"), "Preserve existing work in a separate clean checkout")
+    require(not git("status", "--porcelain", "--ignore-submodules=all"), "Use a clean worktree. Preserve your current changes.")
     for marker in ("MERGE_HEAD", "CHERRY_PICK_HEAD", "REVERT_HEAD", "rebase-merge", "rebase-apply", "sequencer"):
-        require(not Path(git("rev-parse", "--git-path", marker)).exists(), f"Git operation active: {marker}")
+        require(not Path(git("rev-parse", "--git-path", marker)).exists(), f"Git has an active operation. Check {marker}.")
 
 
-def ownership(mw, tp):
-    bases = git("merge-base", "--all", mw, tp).splitlines()
-    require(len(bases) == 1, "Review ambiguous merge base")
+def ownership(mw, upstream):
+    bases = git("merge-base", "--all", mw, upstream).splitlines()
+    require(len(bases) == 1, "Check the history. The branches must have one merge base.")
     old = bases[0]
     changed = git("diff", "--no-renames", "--name-only", old, mw, "--", *journal.UPSTREAM)
-    require(not changed, f"Local edits to inherited journals need review before merging:\n{changed}")
-    require(journal.LOCAL in journal.files(mw), "Missing MW journal")
-    require(not git("diff", "--name-only", old, tp, "--", journal.LOCAL),
-            "TP changed the MW journal. Review ownership before merging.")
+    require(not changed, f"Local edits affect these upstream journals. Check the edits before the merge.\n{changed}")
+    require(journal.LOCAL in journal.files(mw), "The MW journal is missing.")
+    require(not git("diff", "--name-only", old, upstream, "--", journal.LOCAL),
+            "Upstream changed the MW journal. Review ownership before merging.")
 
 
-def prepare(mw, tp):
+def prepare(mw, upstream):
     clean()
-    require(not git("status", "--porcelain"), "Review local submodule changes first")
-    ownership(mw, tp)
-    branch = "update/tp-" + datetime.date.today().strftime("%Y%m%d")
+    require(not git("status", "--porcelain"), "Check local changes to the submodules.")
+    ownership(mw, upstream)
+    branch = PREFIXES[0] + datetime.date.today().strftime("%Y%m%d")
     git("switch", "--no-track", "-c", branch, mw)
     result = subprocess.run(["git", "-c", "rerere.enabled=true", "-c", "rerere.autoupdate=false",
-                             "merge", "--no-ff", "--no-commit", tp])
-    require(git("rev-parse", "--verify", "MERGE_HEAD") == tp, "Merge did not start")
+                             "merge", "--no-ff", "--no-commit", upstream])
+    require(git("rev-parse", "--verify", "MERGE_HEAD") == upstream, "Git did not start the expected merge.")
     conflicts = git("diff", "--name-only", "--diff-filter=U").splitlines()
-    state_path().write_text(json.dumps(dict(mw=mw, tp=tp, conflicts=conflicts)), encoding="utf-8")
+    state_path().write_text(json.dumps(dict(mw=mw, upstream=upstream, conflicts=conflicts)), encoding="utf-8")
     if conflicts:
-        print("Review and stage each conflict, including reused resolutions:", *conflicts, sep="\n")
+        print("Check each conflict. Check any resolution that Git reused. Stage each resolved file.", *conflicts, sep="\n")
         return 1
     result.check_returncode()
-    print("Inspect git diff --cached and run finish after review.")
+    print("Check the changes with git diff --cached. Then run finish.")
     return 0
 
 
 def start(action):
-    preflight.remotes()
-    mw, tp = fetch("origin"), fetch("tp")
-    print("MW", mw, "TP", tp, "MW-only / TP-only", git("rev-list", "--left-right", "--count", f"{mw}...{tp}"))
-    if ancestor(tp, mw):
-        print("Already up to date.")
+    source = preflight.remotes()
+    mw, upstream = fetch("origin"), fetch(source)
+    print("MW", mw, "upstream", upstream, "MW-only / upstream-only", git("rev-list", "--left-right", "--count", f"{mw}...{upstream}"))
+    if ancestor(upstream, mw):
+        print("MW already contains the upstream revision.")
         return 0
     if action == "check":
-        preview = subprocess.run(["git", "merge-tree", "--write-tree", "--name-only", mw, tp])
-        require(preview.returncode in (0, 1), "Conflict preview failed")
-        return max(preview.returncode, journal.collect(mw, tp))
+        preview = subprocess.run(["git", "merge-tree", "--write-tree", "--name-only", mw, upstream])
+        require(preview.returncode in (0, 1), "Git could not preview the merge.")
+        return max(preview.returncode, journal.collect(mw, upstream))
     preflight.check(False)
     existing = pending()
-    require(not existing, f"Review existing sync PRs: {existing}")
-    branches = git("ls-remote", "--heads", "origin", "refs/heads/update/tp-*")
-    local = git("branch", "--list", "update/tp-*", "--no-merged", mw)
-    require(not branches and not local, f"Check existing sync branches:\n{branches}\n{local}")
-    return prepare(mw, tp)
+    require(not existing, f"Check the existing PRs.\n{existing}")
+    branches = git("ls-remote", "--heads", "origin", *(f"refs/heads/{prefix}*" for prefix in PREFIXES))
+    local = git("branch", "--list", "--no-merged", mw, *(prefix + "*" for prefix in PREFIXES))
+    require(not branches and not local, f"Check the existing update branches.\n{branches}\n{local}")
+    return prepare(mw, upstream)
 
 
-def verify_tree(mw, tp, tree):
-    for owner, paths in ((mw, [journal.LOCAL]), (tp, [*journal.UPSTREAM, *ENGINE])):
+def verify_tree(mw, upstream, tree):
+    for owner, paths in ((mw, [journal.LOCAL]), (upstream, [*journal.UPSTREAM, *ENGINE])):
         changed = git("diff", "--name-only", "--no-renames", owner, tree, "--", *paths)
-        require(not changed, f"Unexpected journal or engine changes relative to {owner}:\n{changed}")
+        require(not changed, f"The journal or engine files differ from {owner}.\n{changed}")
     engine = git("rev-parse", f"{tree}:RobustToolbox")
-    require(engine in git("show", f"{tree}:{ENGINE[2]}"), "Engine workflow pin mismatch")
+    require(engine in git("show", f"{tree}:{ENGINE[2]}"), "The engine revision differs from the revision in the workflow.")
     subprocess.run(["git", "diff", "--check", mw, tree], check=True)
     return engine
 
 
-def finish(mw, tp):
+def finish(mw, upstream):
     preflight.check(False)
-    require(git("rev-parse", "HEAD") == mw and git("rev-parse", "MERGE_HEAD") == tp,
-            "Unexpected merge parents")
-    require(not git("ls-files", "-u"), "Resolve conflicts before finish")
+    require(git("rev-parse", "HEAD") == mw and git("rev-parse", "MERGE_HEAD") == upstream,
+            "The merge parents differ from the saved revisions.")
+    require(not git("ls-files", "-u"), "Resolve conflicts before you run finish.")
     require(not git("diff", "--name-only", "--ignore-submodules=all") and not git("ls-files", "--others", "--exclude-standard"),
-            "Review unstaged and untracked files")
-    verify_tree(mw, tp, git("write-tree"))
+            "Check the unstaged and untracked files.")
+    verify_tree(mw, upstream, git("write-tree"))
     git("-c", "rerere.enabled=true", "-c", "rerere.autoupdate=false", "rerere")
-    git("commit", "-m", f"Merge TP master at {tp} into MilkyWay")
-    require(git("show", "-s", "--format=%P", "HEAD") == f"{mw} {tp}", "Unexpected merge commit")
+    git("commit", "-m", f"Merge upstream master at {upstream} into MilkyWay")
+    require(git("show", "-s", "--format=%P", "HEAD") == f"{mw} {upstream}", "The commit has incorrect parents.")
 
 
-def render(mw, tp, head, conflicts):
-    engine = verify_tree(mw, tp, head)
-    require(ancestor(mw, head) and ancestor(tp, head), "Missing sync parent")
+def render(mw, upstream, head, conflicts):
+    engine = verify_tree(mw, upstream, head)
+    require(ancestor(mw, head) and ancestor(upstream, head), "HEAD must contain both revisions.")
     merge = git("rev-list", "--first-parent", "--merges", "--reverse", f"{mw}..{head}").splitlines()
-    require(merge and git("show", "-s", "--format=%P", merge[0]) == f"{mw} {tp}", "Wrong sync merge")
-    findings = review.main(mw, tp, head)
+    require(merge and git("show", "-s", "--format=%P", merge[0]) == f"{mw} {upstream}", "The first merge has incorrect parents.")
+    findings = review.main(mw, upstream, head)
     output = io.StringIO()
     with contextlib.redirect_stdout(output):
-        issues = journal.collect(mw, tp, head)
+        issues = journal.collect(mw, upstream, head)
     digest, _, extra = output.getvalue().partition("\n### Для рев’ю перед публікацією\n")
-    body = f"{START}\n## Оновлення з TP\n\n{digest.strip()}\n\n"
+    body = f"{START}\n## Оновлення з апстріму\n\n{digest.strip()}\n\n"
     if extra.strip():
         body += ("<details><summary>Коміти для окремого огляду</summary>\n\n"
                  + extra.strip() + "\n\n</details>\n\n")
     paths = ", ".join(f"\x60{journal.clean(p)}\x60" for p in conflicts) or "немає"
-    body += (f"### Технічні деталі\n\n- База MW — {mw}\n- Ревізія TP — {tp}\n"
+    body += (f"### Технічні деталі\n\n- База MW — {mw}\n- Ревізія апстріму — {upstream}\n"
              f"- Злиття — {merge[0]}\n- RobustToolbox — {engine}\n- Конфлікти — {paths}\n"
              f"- [Перевірки GitHub Actions](https://github.com/{REPO}/commit/{head}/checks)\n\n{END}")
     require(not re.search(r"(?im)^\s*(?::cl:|🆑|[-*]?\s*(?:add|remove|fix|tweak):)", body),
-            "Unsafe changelog directive in generated content")
+            "The digest contains a command for the MW journal.")
     return max(findings, issues), body
 
 
@@ -161,29 +163,29 @@ def replace_block(original, block):
     if START not in original and END not in original:
         return block + ("\n\n" + original if original else "")
     require(original.count(START) == original.count(END) == 1 and original.index(START) < original.index(END),
-            "Review malformed digest markers")
+            "Check the start and end markers in the PR description.")
     return original[:original.index(START)] + block + original[original.index(END) + len(END):]
 
 
 def publish(mw, head, block):
     preflight.check(True)
-    require(fetch("origin") == mw, "MW advanced. Reassess the new base before publishing.")
+    require(fetch("origin") == mw, "MW advanced. Check the new base before publication.")
     branch = git("branch", "--show-current")
     existing = pending()
     require(not existing or (len(existing) == 1 and existing[0]["headRefName"] == branch),
-            "Check other active sync PRs")
+            "Check the other open PRs for this update.")
     args = ["gh", "pr"]
     if existing:
         url = existing[0]["url"]
         info = json.loads(preflight.read(*args, "view", url, "--json", "body,isCrossRepository"))
-        require(not info["isCrossRepository"], "Unexpected fork")
+        require(not info["isCrossRepository"], "The PR comes from a fork.")
         body = replace_block(info["body"], block)
         args.extend(["edit", url])
     else:
         body = block
         args.extend(["create", "--base", "master", "--head", branch, "--title",
-                     f"Оновлення Milky Way з TP від {datetime.datetime.strptime(branch[-8:], '%Y%m%d'):%d.%m.%Y}"])
-    require(len(body) <= 65536, "Review oversized PR body")
+                     f"Оновлення Milky Way від {datetime.datetime.strptime(branch[-8:], '%Y%m%d'):%d.%m.%Y}"])
+    require(len(body) <= 65536, "Shorten the PR description to 65536 characters or fewer.")
     git("push", "origin", f"{head}:refs/heads/{branch}")
     with tempfile.TemporaryDirectory() as folder:
         path = Path(folder) / "body.md"
@@ -193,7 +195,7 @@ def publish(mw, head, block):
 
 def watch():
     branch = git("branch", "--show-current")
-    require(branch.startswith("update/tp-"), "Expected a TP sync branch")
+    require(branch.startswith(PREFIXES), "Use the branch that prepare created.")
     args = ["gh", "pr", "view", branch, "--repo", REPO, "--json",
             "number,headRefOid,baseRefName,isCrossRepository,state,mergeStateStatus,url"]
     head = git("rev-parse", "HEAD")
@@ -201,7 +203,7 @@ def watch():
         info = json.loads(preflight.read(*args))
         require(info["headRefOid"] == head and info["baseRefName"] == "master"
                 and not info["isCrossRepository"] and info["state"] == "OPEN",
-                "PR state changed or local HEAD differs from the open MW PR")
+                "Check the PR state, repository, base branch and HEAD.")
         if step == "before":
             subprocess.run(["gh", "pr", "checks", str(info["number"]), "--repo", REPO,
                             "--watch", "--interval", "45", "--fail-fast"], check=True)
@@ -210,21 +212,21 @@ def watch():
 
 
 def main(action):
-    require(not git("rev-parse", "--show-prefix"), "Run from the repository root")
+    require(not git("rev-parse", "--show-prefix"), "Run this command from the repository root.")
     if action == "watch":
         return watch()
     if action in ("check", "prepare"):
         return start(action)
     state = json.loads(state_path().read_text(encoding="utf-8"))
-    mw, tp = state["mw"], state["tp"]
+    mw, upstream = state["mw"], state.get("upstream") or state[preflight.LEGACY_REMOTE]
     if action == "finish":
-        finish(mw, tp)
+        finish(mw, upstream)
     clean()
     head = git("rev-parse", "HEAD")
-    result, body = render(mw, tp, head, state["conflicts"])
+    result, body = render(mw, upstream, head, state["conflicts"])
     print(body)
     if action == "publish":
-        require(not result, "Review findings before publishing")
+        require(not result, "Resolve the findings before publication.")
         publish(mw, head, body)
     return result
 
