@@ -191,8 +191,28 @@ def publish(mw, head, block):
         subprocess.run([*args, "--repo", REPO, "--body-file", path], check=True)
 
 
+def watch():
+    branch = git("branch", "--show-current")
+    require(branch.startswith("update/tp-"), "Expected a TP sync branch")
+    args = ["gh", "pr", "view", branch, "--repo", REPO, "--json",
+            "number,headRefOid,baseRefName,isCrossRepository,state,mergeStateStatus,url"]
+    head = git("rev-parse", "HEAD")
+    for step in ("before", "after"):
+        info = json.loads(preflight.read(*args))
+        require(info["headRefOid"] == head and info["baseRefName"] == "master"
+                and not info["isCrossRepository"] and info["state"] == "OPEN",
+                "PR state changed or local HEAD differs from the open MW PR")
+        if step == "before":
+            subprocess.run(["gh", "pr", "checks", str(info["number"]), "--repo", REPO,
+                            "--watch", "--interval", "45", "--fail-fast"], check=True)
+    print(info["url"], info["mergeStateStatus"])
+    return int(info["mergeStateStatus"] != "CLEAN")
+
+
 def main(action):
     require(not git("rev-parse", "--show-prefix"), "Run from the repository root")
+    if action == "watch":
+        return watch()
     if action in ("check", "prepare"):
         return start(action)
     state = json.loads(state_path().read_text(encoding="utf-8"))
@@ -211,7 +231,7 @@ def main(action):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["check", "prepare", "finish", "report", "publish"])
+    parser.add_argument("action", choices=["check", "prepare", "finish", "report", "publish", "watch"])
     try:
         sys.exit(main(parser.parse_args().action))
     except (OSError, ValueError, KeyError, subprocess.CalledProcessError) as error:

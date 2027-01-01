@@ -1,4 +1,6 @@
 """Exercise the helpers on isolated histories without a live GitHub account."""
+import contextlib
+import json
 import os
 from pathlib import Path
 import subprocess
@@ -9,7 +11,6 @@ from unittest.mock import patch
 
 import preflight
 import sync
-import contextlib
 
 
 class SyncTests(unittest.TestCase):
@@ -153,6 +154,43 @@ class SyncTests(unittest.TestCase):
             with patch.object(sync, "fetch", return_value=tp), patch.object(preflight, "check"):
                 with self.assertRaisesRegex(ValueError, "advanced"):
                     sync.publish(mw, head, body)
+
+    def test_publication_creates_then_updates_one_pr(self):
+        mw, tp = self.sync_base()
+        # Push only to a disposable local bare repository. Simulate the GitHub CLI.
+        with tempfile.TemporaryDirectory() as repo:
+            remote = Path(repo) / "origin.git"
+            self.git("init", "--bare", str(remote))
+            self.git("remote", "set-url", "origin", str(remote))
+            self.git("push", "origin", f"{mw}:refs/heads/master")
+            with contextlib.chdir(self.root):
+                self.assertEqual(sync.prepare(mw, tp), 0)
+                sync.finish(mw, tp)
+                head = self.git("rev-parse", "HEAD")
+                branch = self.git("branch", "--show-current")
+                url = "https://github.com/MilkyWaySS14/MilkyWay/pull/42"
+                body = f"{sync.START}\nOld digest\n{sync.END}\nManual notes"
+                new = f"{sync.START}\nUpdated digest\n{sync.END}"
+                calls = []
+                real_run = subprocess.run
+
+                def fake_run(args, **kwargs):
+                    if args[0] != "gh":
+                        return real_run(args, **kwargs)
+                    text = Path(args[args.index("--body-file") + 1]).read_text(encoding="utf-8")
+                    calls.append((args[:3], text))
+
+                existing = [{"headRefName": branch, "url": url}]
+                with (patch.object(preflight, "check"),
+                      patch.object(preflight, "read", return_value=json.dumps({"body": body, "isCrossRepository": False})),
+                      patch.object(sync, "pending", side_effect=[[], existing]),
+                      patch.object(subprocess, "run", side_effect=fake_run)):
+                    sync.publish(mw, head, new)
+                    sync.publish(mw, head, new)
+                self.assertEqual(calls, [(["gh", "pr", "create"], new),
+                                         (["gh", "pr", "edit"], new + "\nManual notes")])
+                self.assertEqual(self.git("rev-parse", "origin/master"), mw)
+                self.assertEqual(self.git("rev-parse", "origin/" + branch), head)
 
     def test_conflict_requires_resolution(self):
         mw, tp = self.sync_base()

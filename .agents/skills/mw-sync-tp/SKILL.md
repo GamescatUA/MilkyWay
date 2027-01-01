@@ -53,4 +53,4 @@ python -X utf8 $sync publish
 
 Publish rechecks the report, Git and GitHub identities, base and active PRs. It pushes only the sync branch and creates or updates its MW PR. The expected GitHub login defaults to local user.name. If different, configure the confirmed account with git config --local mw.githubLogin LOGIN. Keep personal settings out of version control.
 
-Follow [CI and handoff](references/ci-and-workflows.md) for CI, failures and follow-up. Publication does not authorize merging. Use a merge commit only when requested. Preserve both parent histories.
+Run `python -X utf8 $sync watch` to monitor the published revision and recheck mergeability. Follow [CI and handoff](references/ci-and-workflows.md) for CI, failures and follow-up. Publication does not authorize merging. Use a merge commit only when requested. Preserve both parent histories.
