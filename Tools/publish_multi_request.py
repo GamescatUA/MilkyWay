@@ -9,6 +9,7 @@
 import requests
 import os
 import re
+import time  # MW: server updates
 import xml.etree.ElementTree as ET
 from typing import Iterable
 
@@ -25,6 +26,16 @@ RELEASE_DIR = "release"
 ROBUST_CDN_URL = os.environ["ROBUST_CDN_URL"].rstrip("/") + "/"
 FORK_ID = os.environ["FORK_ID"]
 
+# MW: server updates
+def is_published(session: requests.Session) -> bool:
+    manifest = session.get(f"{ROBUST_CDN_URL}fork/{FORK_ID}/manifest", timeout=30)
+    if manifest.status_code == 404:
+        # A new fork has no cached manifest until the first build is available.
+        return False
+    manifest.raise_for_status()
+    return VERSION in manifest.json()["builds"]
+
+
 def main():
     session = requests.Session()
     session.headers = {
@@ -32,9 +43,7 @@ def main():
     }
 
     # Pirate: scheduled runs can revisit a commit that is already published.
-    manifest = session.get(f"{ROBUST_CDN_URL}fork/{FORK_ID}/manifest", timeout=30)
-    manifest.raise_for_status()
-    if VERSION in manifest.json()["builds"]:
+    if is_published(session):  # MW: server updates
         print(f"Version {VERSION} is already published; skipping publish successfully.")
         return
 
@@ -74,7 +83,13 @@ def main():
     resp = session.post(f"{ROBUST_CDN_URL}fork/{FORK_ID}/publish/finish", json=data, headers=headers)
     resp.raise_for_status()
 
-    print("SUCCESS!")
+    # MW: server updates. The CDN processes the uploaded files asynchronously.
+    deadline = time.monotonic() + 600
+    while not is_published(session):
+        if time.monotonic() >= deadline:
+            raise TimeoutError(f"Version {VERSION} did not appear in the CDN manifest")
+        time.sleep(10)
+    print(f"Version {VERSION} is available in the CDN manifest.")
 
 
 def get_files_to_publish() -> Iterable[str]:

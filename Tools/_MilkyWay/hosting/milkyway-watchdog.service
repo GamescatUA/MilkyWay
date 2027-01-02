@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+[Unit]
+Description=MilkyWay SS14 Watchdog
+Wants=network-online.target milkyway-cdn.service
+After=network-online.target milkyway-cdn.service
+
+[Service]
+User=mw-game
+WorkingDirectory=/srv/milkyway/watchdog
+ExecStart=/usr/bin/dotnet /srv/milkyway/watchdog/bin/SS14.Watchdog.dll
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=45
+UMask=0077
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target
