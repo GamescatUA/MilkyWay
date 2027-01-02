@@ -32,8 +32,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install publish dependencies
-        run: python -m pip install requests
+      # MW: server updates
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: Tools/MilkyWay/go.mod
+          cache-dependency-path: Tools/MilkyWay/go.sum
+      - name: Build mw
+        run: go -C Tools/MilkyWay build -o "$RUNNER_TEMP/mw" ./cmd/mw
       - name: Restore
         run: dotnet restore
       - name: Build packaging
@@ -63,25 +68,5 @@ jobs:
           PUBLISH_SSH_EXTRA_KNOWN_HOSTS: ${{ vars.PUBLISH_SSH_EXTRA_KNOWN_HOSTS }}
           PUBLISH_SSH_HOST: ${{ vars.PUBLISH_SSH_HOST }}
           PUBLISH_SSH_PORT: ${{ vars.PUBLISH_SSH_PORT || '22' }} # MW: server updates
-          ROBUST_CDN_URL: http://127.0.0.1:27691/
-          FORK_ID: milkyway # MW: server updates
-        run: |
-          set -euo pipefail
-          : "${PUBLISH_TOKEN:?Missing PUBLISH_TOKEN}"
-          : "${PUBLISH_SSH_KEY:?Missing PUBLISH_SSH_KEY}"
-          : "${PUBLISH_SSH_KNOWN_HOSTS:?Missing PUBLISH_SSH_KNOWN_HOSTS}"
-          : "${PUBLISH_SSH_HOST:?Missing PUBLISH_SSH_HOST}"
-          key="$RUNNER_TEMP/publish.key"
-          hosts="$RUNNER_TEMP/publish.known_hosts"
-          control="$RUNNER_TEMP/publish.sock"
-          umask 077
-          printf '%s\n' "$PUBLISH_SSH_KEY" > "$key"
-          printf '%s\n' "$PUBLISH_SSH_KNOWN_HOSTS" "$PUBLISH_SSH_EXTRA_KNOWN_HOSTS" > "$hosts"
-          target="ss14-publish@$PUBLISH_SSH_HOST"
-          trap 'ssh -S "$control" -O exit "$target" || true; rm -f "$key" "$hosts"' EXIT
-          # MW: server updates
-          ssh -fNM -S "$control" -i "$key" -p "$PUBLISH_SSH_PORT" \
-            -o BatchMode=yes -o IdentitiesOnly=yes -o ExitOnForwardFailure=yes \
-            -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$hosts" \
-            -L 127.0.0.1:27691:127.0.0.1:27691 "$target"
-          python Tools/publish_multi_request.py
+        # MW: server updates
+        run: '"$RUNNER_TEMP/mw" publish'

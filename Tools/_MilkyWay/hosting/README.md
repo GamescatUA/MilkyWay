@@ -8,7 +8,9 @@ Watchdog завантажує нову збірку й запускає серв
 
 ## Підготовка Linux x64
 
-Приклад для одного сервера із systemd, OpenSSH, OpenSSL, Git і .NET SDK 10.
+Приклад для одного сервера із systemd, OpenSSH, Git, Go 1.25+ і .NET SDK 10.
+Для резервних копій SQLite встановіть `sqlite3`. Якщо вже маєте `mw-linux-amd64`
+з артефакту `mw-cli`, використайте його замість збірки Go.
 Перевірте наявність ASP.NET Core 10 через `dotnet --list-runtimes`. CDN орієнтований на .NET 9.
 Параметр `--roll-forward Major` дозволяє запустити його на .NET 10 за відсутності .NET 9.
 Служби використовують `/usr/bin/dotnet`.
@@ -27,11 +29,14 @@ git -C "$work/watchdog" checkout --detach d62e1ade00ff7483fd78a6f104fa20cacbd4e0
 dotnet publish "$work/cdn/Robust.Cdn" -c Release -o "$work/cdn-out"
 dotnet add "$work/watchdog/SS14.Watchdog" package YamlDotNet --version 18.1.2
 dotnet publish "$work/watchdog/SS14.Watchdog" -c Release -o "$work/watchdog-out"
-sudo bash Tools/_MilkyWay/hosting/install.sh cdn.example.org "$work/cdn-out" "$work/watchdog-out"
+go -C Tools/MilkyWay build -o "$work/mw" ./cmd/mw
+sudo install -m 755 "$work/mw" /usr/local/bin/mw
+sudo /usr/local/bin/mw server install cdn.example.org "$work/cdn-out" "$work/watchdog-out"
 ```
 
-Скрипт створює службові облікові записи `mw-cdn` і `mw-game`, два незалежні токени та служби.
-Він залишає служби вимкненими. Для наявної інсталяції він припиняє роботу без перезапису.
+Команда створює облікові записи `mw-cdn` і `mw-game`, два незалежні токени та служби.
+Вона залишає служби вимкненими. За наявності інсталяції команда припиняє роботу без перезапису.
+Для оновлення самої CLI достатньо замінити `/usr/local/bin/mw`.
 
 ## Доступ до CDN
 
@@ -90,10 +95,26 @@ restrict,port-forwarding,permitopen="127.0.0.1:27691",command="/bin/false" ssh-e
    про відключення й автоматичний запуск з новим SHA у відповіді `/info`. Повторна публікація
    того самого SHA має пропустити завантаження без нового перезапуску.
 
-Успіх Publish підтверджує наявність SHA в маніфесті. Якщо оголошення немає, перевірте журнали
-обох служб. Після усунення проблеми повторіть сповіщення з хоста через
-`curl -fsS -u milkyway -X POST http://127.0.0.1:5000/instances/milkyway/update`.
-На запит пароля введіть токен із `/srv/milkyway/watchdog/token`.
+## Керування
+
+GitHub Actions викликає `mw publish` із кореня репозиторію. Команда використовує `GITHUB_SHA`,
+секрети й параметри SSH з таблиці. Вона передає лише `release/SS14.Client.zip` і
+`release/SS14.Server_linux-x64.zip`. Успіх підтверджує появу SHA в маніфесті.
+
+На хості після переходу на Watchdog доступні такі команди.
+
+| Команда | Дія |
+| --- | --- |
+| `mw server status` | Показує раунд, кількість гравців і збірку з локального порту 1212. |
+| `sudo -u mw-game mw server update` | Повторює запит перевірки оновлень, якщо CDN не зміг сповістити Watchdog. |
+| `sudo -u mw-game mw server backup /srv/milkyway/watchdog/backup-001` | Копіює конфігурацію та дані в новий каталог. Створює знімок SQLite через `.backup` і перевіряє його цілісність. |
+| `sudo -u mw-game mw server rollback SHA` | Просить Watchdog встановити вказану збірку під час перезапуску. Вкажіть повний 40-символьний SHA з маніфесту. |
+
+Перед відкатом вимкніть розклад і перевірте сумісність схеми БД. Відкат збірки не змінює БД.
+Команда резервного копіювання розрахована на `data/preferences.db`. Для PostgreSQL створіть
+окрему копію через `pg_dump`. Використовуйте копію лише після успішного завершення команди.
+
+## Повернення до ручного запуску
 
 Для відновлення вимкніть розклад. Виконайте `sudo systemctl disable --now milkyway-watchdog`.
 Перевірте сумісність схеми БД зі старою збіркою перед її запуском. За потреби відновіть базу з копії,
