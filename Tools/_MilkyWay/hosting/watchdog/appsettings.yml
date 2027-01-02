@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+Serilog:
+  Using: [Serilog.Sinks.Console]
+  MinimumLevel:
+    Default: Information
+    Override:
+      Microsoft: Warning
+  WriteTo:
+    - Name: Console
+AllowedHosts: localhost;127.0.0.1
+Urls: http://127.0.0.1:5000/
+BaseUrl: http://127.0.0.1:5000/
+Process:
+  Mode: Basic
+  PersistServers: false
+Servers:
+  Instances:
+    milkyway:
+      Name: MilkyWay
+      ApiTokenFile: /srv/milkyway/watchdog/token
+      ApiPort: 1212
+      UpdateType: Manifest
+      Updates:
+        ManifestUrl: http://127.0.0.1:27691/fork/milkyway/manifest
+      TimeoutSeconds: 300

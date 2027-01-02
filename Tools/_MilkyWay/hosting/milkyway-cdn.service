@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+[Unit]
+Description=MilkyWay Robust.Cdn
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=notify
+User=mw-cdn
+WorkingDirectory=/srv/milkyway/cdn
+EnvironmentFile=/etc/milkyway/cdn.env
+ExecStart=/usr/bin/dotnet --roll-forward Major /srv/milkyway/cdn/bin/Robust.Cdn.dll
+Restart=on-failure
+RestartSec=10
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

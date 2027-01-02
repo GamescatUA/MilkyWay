@@ -27,6 +27,9 @@ jobs:
         with:
           go-version-file: Tools/MilkyWay/go.mod
           cache-dependency-path: Tools/MilkyWay/go.sum
+      # MW: server updates
+      - name: Ensure SQLite backup tests can run
+        run: command -v sqlite3 || (sudo apt-get update && sudo apt-get install -y sqlite3)
       - name: Check formatting and test the CLI
         working-directory: Tools/MilkyWay
         run: |

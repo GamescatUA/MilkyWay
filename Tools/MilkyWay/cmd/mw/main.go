@@ -68,6 +68,16 @@ func (c cli) run(args []string) (code int) {
 	}()
 	if len(args) == 0 || slices.Contains(args, "--help") {
 		fmt.Fprintln(c.out, usage)
+		fmt.Fprintln(c.out, serverUsage)
+		return 0
+	}
+	switch args[0] {
+	case "publish":
+		require(len(args) == 1, serverUsage)
+		c.release()
+		return 0
+	case "server":
+		c.server(args[1:])
 		return 0
 	}
 	require(len(args) >= 2 && args[0] == "upstream", usage)
